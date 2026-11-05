@@ -1,0 +1,36 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.app h1 {
+  font-size: 42px;
+  color: #2563eb;
+}
+
+.card {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 32px;
+  border-radius: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.status {
+  display: inline-block;
+  margin-top: 16px;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.error {
+  color: #dc2626;
+}
