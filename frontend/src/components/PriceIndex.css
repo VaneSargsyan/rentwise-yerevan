@@ -1,0 +1,178 @@
+.price-index {
+  max-width: 1180px;
+  margin: 80px auto;
+  padding: 48px;
+  color: #f4f7ff;
+  background: linear-gradient(145deg, #101e35, #172b47);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+}
+
+.price-index-heading {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.price-index-eyebrow {
+  color: #6ed5c0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.price-index-heading h2 {
+  margin: 14px 0;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.25;
+}
+
+.price-index-heading p {
+  color: #a9b9ce;
+  line-height: 1.7;
+}
+
+.price-index-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 350px;
+  margin-bottom: 28px;
+}
+
+.price-index-toolbar label {
+  font-size: 13px;
+  color: #b7c6d9;
+}
+
+.price-index-toolbar select {
+  width: 100%;
+  padding: 13px 16px;
+  color: #fff;
+  background: #223853;
+  border: 1px solid #45617f;
+  border-radius: 12px;
+  font: inherit;
+}
+
+.price-index-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.price-index-stat {
+  min-width: 0;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+}
+
+.price-index-stat span {
+  display: block;
+  margin-bottom: 14px;
+  color: #a9b9ce;
+  font-size: 13px;
+}
+
+.price-index-stat strong {
+  display: block;
+  font-size: clamp(17px, 1.7vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.price-index-chart {
+  padding: 28px;
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 20px;
+}
+
+.price-index-chart h3 {
+  margin: 0 0 26px;
+  font-size: 19px;
+}
+
+.price-index-bar-row {
+  margin-bottom: 22px;
+}
+
+.price-index-bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.price-index-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.price-index-bar-label strong {
+  font-size: 13px;
+  color: #c4d3e7;
+}
+
+.price-index-track {
+  height: 12px;
+  overflow: hidden;
+  background: #2a3b53;
+  border-radius: 20px;
+}
+
+.price-index-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #487ca9, #78a8ce);
+  border-radius: inherit;
+  transition: width 0.5s ease, background 0.3s ease;
+}
+
+.price-index-fill.active {
+  background: linear-gradient(90deg, #39adac, #83e0bd);
+}
+
+.price-index-warning {
+  margin-top: 24px;
+  padding: 16px 20px;
+  color: #f2d5a1;
+  background: rgba(225, 171, 81, 0.08);
+  border: 1px solid rgba(225, 171, 81, 0.2);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.price-index-message {
+  padding: 30px;
+  text-align: center;
+  color: #c4d3e7;
+}
+
+@media (max-width: 768px) {
+  .price-index {
+    margin: 45px 16px;
+    padding: 25px 18px;
+    border-radius: 20px;
+  }
+
+  .price-index-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .price-index-stat {
+    padding: 16px;
+  }
+
+  .price-index-chart {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .price-index-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,3 +8,62 @@ __pycache__/
 .DS_Store
 node_modules/
 dist/
+data/raw/osm/
+data/cache/
+ml/models/
+ml/plots/
+.pytest_cache/
+.coverage
+
+# Unverified rental listings
+data/raw/new_listings.csv
+data/raw/yerevan_rentals.csv
+data/raw/yerevan_rentals_pending.csv
+data/raw/yerevan_rentals_verified.csv
+data/processed/yerevan_rentals_clean.csv
+
+# Listing review and audit records
+data/processed/listing_audit_log.csv
+data/processed/listings_review_report.csv
+data/processed/review_history/
+
+# Backup files
+*.bak
+*.before-*.bak
+
+# Temporary frontend backups
+*.fix-backup
+*.popup-backup
+*.schools-backup
+*.zoom-backup
+
+# Temporary data review and translation files
+amenity_name_overrides_reviewed.json
+rentwise_amenity_overrides_batch.json
+rentwise_ru_missing_patch.json
+rentwise_safe_translation_patch.json
+data/processed/amenity_names_remaining.json
+data/processed/amenity_names_still_to_review.json
+data/processed/amenity_names_to_review.json
+data/processed/amenity_translation_audit.json
+data/processed/missing_russian_names.json
+
+# External datasets - publication rights not yet confirmed
+data/processed/wse_rent_index_*.csv
+data/processed/wse_sale_index_*.csv
+data/processed/yerevanestate_rent_index_*.csv
+data/raw/wse-am-rent-index-*.csv
+data/raw/yerevanestate-rent-*.csv
+
+# Location datasets - publication rights to be reviewed
+data/processed/yerevan_schools.json
+data/processed/yerevan_kindergartens.json
+data/processed/yerevan_pharmacies.json
+data/processed/yerevan_universities.json
+
+# Amenity translations - publication review pending
+data/processed/amenity_name_overrides.json
+data/processed/amenity_name_overrides_additional.json
+
+# Frontend amenity translations - publication review pending
+frontend/src/data/amenity_name_overrides.json
