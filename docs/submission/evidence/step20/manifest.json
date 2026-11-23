@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/submission/evidence/step20/backend.log": "efd194fd93eea252b6c233faab79ce379e828cf5fb29662e0d8cff77212b9743",
+    "docs/submission/evidence/step20/browser_availability.txt": "3a8af1ccc2e5d77b04e13e93b8b88adac70c02ff8518519d094435e2c8ff9467",
+    "docs/submission/evidence/step20/build.log": "237203702fb706aa66d5052abafd78cf70388714dec91b1e470bded2d2e889c2",
+    "docs/submission/evidence/step20/contrast.json": "6f20d31ef33d83daa31736d4630d2eb1936d7a1ebd3a82a9742fd287bd1a78a1",
+    "docs/submission/evidence/step20/frontend.log": "3b996b57bb6f1d2bda2b3c5bf119a1c1266cd9db904de51bbd3e3e5685a0aba8",
+    "docs/submission/evidence/step20/http.log": "5f5c9a0b3e8783e1874aff5a4742a0a16b1492519ca6108360767ee29022d788",
+    "docs/submission/evidence/step20/initialization.log": "55d93c9bef3f5d069f911638d2e8b5bfe2bb4558dbd3bbf549a6267dad70d266",
+    "docs/submission/evidence/step20/results.json": "af79df613e5f276573bba697642d92b8bf9821e7a185117da5f65fed720dea26",
+    "docs/submission/website_acceptance.md": "581c24b930bec37f6ea33073100bce203165889fb3c60e856b342613230ec474"
+  },
+  "step": 20
+}

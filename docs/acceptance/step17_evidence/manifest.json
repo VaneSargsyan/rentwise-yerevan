@@ -1,0 +1,41 @@
+{
+  "backend_tests": 980,
+  "build": "passed",
+  "created": [
+    "backend/tests/test_wse_published_csv.py",
+    "docs/acceptance/wse_real_csv_validation.md",
+    "docs/acceptance/wse_step17_approval_DRAFT.json",
+    "docs/acceptance/wse_step17_metadata_DRAFT.json"
+  ],
+  "failures": 0,
+  "files": {
+    "backend/app/ingestion/wse_aggregate_csv.py": "d540dd9085e065ac8d11f99480c3beccd4b1967b4b331ba60e57d3b31bf30792",
+    "backend/app/ingestion/wse_file_approval.py": "633e094d8065cd6d4e3b44c0dd9aac2e58faa74c912fda10fb00baf6672a77a3",
+    "backend/tests/test_wse_published_csv.py": "41e5233bd575ae09b321311596d2e9e98089223d70961bf1fd0f6c17b3f8b655",
+    "docs/acceptance/assignment_traceability.md": "b592403c8f839e58c1250b0b6e9345b6ee777379aaab6a9a23fef65d45cbd683",
+    "docs/acceptance/step17_evidence/approval_status.json": "292fc33ecdeeffab98c57dde2cc169a7c5c7afe26707f12f910af739b8c8ff49",
+    "docs/acceptance/step17_evidence/backend.log": "fb36c11197088a54bdb1c424f5e26e9de0ff7aa5b7edfbb0004b103d47d4979a",
+    "docs/acceptance/step17_evidence/build.log": "1b4e73027826158fb2abc0c4bc73fa77559fb896e188719db650ca4e8e5c107d",
+    "docs/acceptance/step17_evidence/focused.log": "228cd779fe8cc5d773c0d7975fff420ca19d248ccee7e6a51076c2f38299d4bc",
+    "docs/acceptance/step17_evidence/frontend.log": "e2423815b77d048f8d6989f655948a2e0860e0507e71e81d6eb227f8b996ccd2",
+    "docs/acceptance/step17_evidence/security.log": "e5837d7d007c4301d2f88ee87899a348b75314730e9f88b277c64e56ea897c69",
+    "docs/acceptance/wse_real_csv_validation.md": "03737b942beb3dab20575b4f6e8dd60f4109715148253614a82bbb91c0c79000",
+    "docs/acceptance/wse_step17_approval_DRAFT.json": "233d785f47d97a2663590e0a29b94401e3fd5fe0350b9c337a0f499aeec00129",
+    "docs/acceptance/wse_step17_metadata_DRAFT.json": "935a5be1c45aa30f19ac44f22703be7c7dfb970da3a7afc3e968467746003c66",
+    "scripts/inspect_approved_wse_csv.py": "9a7e0489d2cca96e6dcc5493f0ee6cd407c12ed46f2b592cd669103d9e40c9a2"
+  },
+  "focused_tests": 62,
+  "frontend_tests": 248,
+  "modified": [
+    "backend/app/ingestion/wse_aggregate_csv.py",
+    "backend/app/ingestion/wse_file_approval.py",
+    "scripts/inspect_approved_wse_csv.py",
+    "docs/acceptance/assignment_traceability.md"
+  ],
+  "new_tests": 14,
+  "real_csv_content_opened": false,
+  "requirement_status_changes": [],
+  "security_tests": 86,
+  "skips": 0,
+  "step": 17
+}

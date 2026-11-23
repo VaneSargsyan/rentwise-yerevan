@@ -1,8 +1,6 @@
 from pathlib import Path
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-DATA_PATH = BASE_DIR / "data/processed/wse_rent_index_2026_11.csv"
 
 DISTRICTS = {
     "Арабкир": "Arabkir",
@@ -19,7 +17,8 @@ DISTRICTS = {
     "Нубарашен": "Nubarashen"
 }
 
-def calculate_price_index(data_path=DATA_PATH):
+def calculate_price_index(data_path):
+    """Parse an explicit caller-provided file; this utility confers no authorization."""
     data_path = Path(data_path)
 
     if not data_path.is_file():

@@ -15,6 +15,7 @@ def calculate_distance(lat1, lon1, lat2, lon2):
         * sin(dlon / 2) ** 2
     )
 
+    a = min(1.0, max(0.0, a))
     c = 2 * atan2(sqrt(a), sqrt(1 - a))
 
     return round(radius * c, 3)

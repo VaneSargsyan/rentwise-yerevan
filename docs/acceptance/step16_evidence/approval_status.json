@@ -1,0 +1,21 @@
+{
+  "actual_real_headers_verified": false,
+  "approval_status": "missing_exact_file_owner_approval",
+  "assessment_date": "2026-11-21",
+  "decision": {
+    "decision": "deny",
+    "import_authorized": false,
+    "ml_authorized": false,
+    "operational_acquisition": "DENY",
+    "reason_codes": [
+      "missing_owner_file_approval"
+    ]
+  },
+  "exact_local_path_supplied": false,
+  "file_hash_supplied": false,
+  "import_executed": false,
+  "publication_date_evidence_supplied": false,
+  "real_csv_read": false,
+  "real_dry_run_executed": false,
+  "source_url": "https://wse.am/indeks-arendy-erevana/2026-11.csv"
+}

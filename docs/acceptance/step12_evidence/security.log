@@ -1,0 +1,8 @@
+COMMAND: backend/venv/bin/python -B -m unittest backend.tests.test_operational_authorization backend.tests.test_acquisition_authorization backend.tests.test_permission_enforcement
+FINAL RESULT: passed; captured output follows
+
+......................................................................................
+----------------------------------------------------------------------
+Ran 86 tests in 1.258s
+
+OK

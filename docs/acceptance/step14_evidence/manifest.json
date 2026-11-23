@@ -1,0 +1,31 @@
+{
+  "assessment_date": "2026-11-21",
+  "backend_tests": 918,
+  "build": "passed",
+  "datasets_downloaded": 0,
+  "failures": 0,
+  "files": {
+    "backend/app/ingestion/dataset_readiness.py": "d9c9cd2f2cb86e57961304906cde8b97e00971504d0c5f7c08cabc4a9eb90676",
+    "backend/tests/test_dataset_readiness.py": "24a8d7e472795aaab8ec6f211859d9023ddb236889afa1f19ebe15669275a8ed",
+    "docs/acceptance/real_data_import_plan.md": "9aa41a50971dd7b0004fcd136974e56649a89f946f547afe2d76cb49f66ba28d",
+    "docs/acceptance/real_dataset_license_evidence.md": "aef8ec7454c3dadbfca5649b54d8dc5f2650a84c0e8ab22c1de2c77c5f2dc127",
+    "docs/acceptance/real_dataset_source_comparison.md": "fc79ec0f4aa9995f5decc26879e03583e046d29c368a9d6dc98f5d49ebd9dc73",
+    "docs/acceptance/step14_evidence/backend.log": "3152a37e4a4a3562a23eac3dd923959a815f23cc586b8547fe8875a6d4c89f19",
+    "docs/acceptance/step14_evidence/build.log": "49281b3b8965ab7266e8c62d1f5b68e56db1601fd46f6aeea339f230261ed3a1",
+    "docs/acceptance/step14_evidence/focused.log": "eea909e80cac976e042df6bc3545b70fb14ff6a007d31081c1e4a83f66f1a024",
+    "docs/acceptance/step14_evidence/frontend.log": "5a94f73becbaf35714afdd896b5c8302e3a4c3acfaf6e7df9261c460f571b78e",
+    "docs/acceptance/step14_evidence/lint.log": "b3aa6096751b20cdba701fa11ca1e9fde78d974ece3cbd2a56667a5c0ff526b3",
+    "docs/acceptance/step14_evidence/preview.json": "d4f7a7203c57f5635eaecb29e51cab9dc6dd71132c37f0dccbffd1c452b8c7dd",
+    "docs/acceptance/step14_evidence/security.log": "2bc900c24174b30c29eb2f1af697fc3d1ce5fce778e2c31b54f08a8c8e152cef",
+    "scripts/preview_dataset_readiness.py": "f672115b99a9495d7d211bb06b46a1d1b2ecc2bad7e7261caf5d3f55341fd395"
+  },
+  "focused_tests": 25,
+  "frontend_tests": 248,
+  "lint_existing_warnings": 10,
+  "operational_acquisition": "DENY",
+  "real_rows_imported": 0,
+  "requirement_status_changes": [],
+  "security_tests": 86,
+  "skips": 0,
+  "step": 14
+}

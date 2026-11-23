@@ -1,0 +1,42 @@
+{
+  "actual_real_headers_verified": false,
+  "backend_tests": 966,
+  "build": "passed",
+  "created": [
+    "backend/app/ingestion/wse_file_approval.py",
+    "backend/tests/test_wse_file_approval.py",
+    "scripts/inspect_approved_wse_csv.py",
+    "docs/acceptance/wse_first_real_csv_read.md"
+  ],
+  "failures": 0,
+  "files": {
+    "backend/app/ingestion/wse_file_approval.py": "edb72e7315cc4904b253e6bffb9b34fd50f8c3d5cb7a7c7b8a14a708aac8e6a0",
+    "backend/tests/test_wse_file_approval.py": "edab0b091c1f2cc9ff849ebb4379da7c34eef50f0568a6507b60ea309bfa32d0",
+    "docs/acceptance/assignment_traceability.md": "f98d584d72b8a3667462062b4d50bbe4b0c191eda20d8cb12c6e2b4d0dd87dcf",
+    "docs/acceptance/december_1_completion_plan.md": "6f0e3669805f2bdd96d1e99594ff4258e271085e01021bcd871b928e01d5d38a",
+    "docs/acceptance/step16_evidence/approval_status.json": "969ad6d4d936e06de16dd943361a2bb0d52aa5114b014132c636ddea74e6fab7",
+    "docs/acceptance/step16_evidence/backend.log": "041dff02a52819ea689548d1c94cd4da45f8344cb474b9735e3eb213bf7e1487",
+    "docs/acceptance/step16_evidence/build.log": "015628d9a848555d090d1db6eb2ea9a2b097b2f36e3a63ecc83f4f2d76ee0723",
+    "docs/acceptance/step16_evidence/focused.log": "586ec8105e203e565b04e621932ff3e94b948f06ae4f516efd42337217225b2a",
+    "docs/acceptance/step16_evidence/frontend.log": "4beeb1ca25d000c0aa050a82dad84ec608920cd108381c56bb68e4779a5eebf3",
+    "docs/acceptance/step16_evidence/lint.log": "b3aa6096751b20cdba701fa11ca1e9fde78d974ece3cbd2a56667a5c0ff526b3",
+    "docs/acceptance/step16_evidence/security.log": "cf1d8a19dde9b9943ae48561010c198350e3a3494ef7d326aad6c8f2ac01cc5f",
+    "docs/acceptance/wse_aggregate_csv_adapter.md": "632135694c05b0aec868343571c8de01af020ff1ae91eb434d3188884f40b976",
+    "docs/acceptance/wse_first_real_csv_read.md": "d624c8b2554b79176a98bc7185d26ffed8aae30808dacf9fce016e3a252e80ea",
+    "scripts/inspect_approved_wse_csv.py": "9ba6e7f2500eefe89075c91bec3cb9684e43612c87dd853409230d49ed4c1891"
+  },
+  "focused_tests": 24,
+  "frontend_tests": 248,
+  "lint_existing_warnings": 10,
+  "modified": [
+    "docs/acceptance/wse_aggregate_csv_adapter.md",
+    "docs/acceptance/december_1_completion_plan.md",
+    "docs/acceptance/assignment_traceability.md"
+  ],
+  "operational_acquisition": "DENY",
+  "real_csv_read": false,
+  "requirement_status_changes": [],
+  "security_tests": 86,
+  "skipped": 0,
+  "step": 16
+}

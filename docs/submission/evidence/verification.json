@@ -1,0 +1,35 @@
+{
+  "backend": 980,
+  "concurrency_executions": 40,
+  "failures": 0,
+  "frontend": 248,
+  "legacy_37_counts": {
+    "BLOCKED": 4,
+    "COMPLETE": 4,
+    "MISSING": 1,
+    "NOT VERIFIED": 4,
+    "PARTIAL": 9,
+    "SYNTHETIC DEMO ONLY": 15
+  },
+  "lint_existing_warnings": 10,
+  "mandatory_18_counts": {
+    "BLOCKED": 0,
+    "COMPLETE": 1,
+    "MISSING": 1,
+    "NOT VERIFIED": 1,
+    "PARTIAL": 7,
+    "SYNTHETIC DEMO ONLY": 8
+  },
+  "operational_acquisition": "DENY",
+  "preexisting_status_entries": 121,
+  "production_build": "passed",
+  "rdf_subset": 32,
+  "real_csv_hashed": false,
+  "real_csv_read": false,
+  "release_created": false,
+  "security_subset": 86,
+  "skipped": 0,
+  "step": 18,
+  "submission_ready_for_full_real_market_assignment": false,
+  "temporary_cli_operations_passed": 7
+}

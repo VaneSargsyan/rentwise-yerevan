@@ -1,80 +1,19 @@
+"""Shared, typed amenity endpoints for map development and submission."""
+from fastapi import APIRouter
 
-import requests
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
-
-from app.services.amenities_analyzer import find_nearby_schools, find_nearby_kindergartens, find_nearby_pharmacies, find_nearby_universities
-
-router = APIRouter(prefix="/api/amenities", tags=["Amenities"])
+from ..map_contracts import Coordinates, MapRoute
+from ..services.amenities_analyzer import AmenityResult, CATEGORIES, Category, lookup
 
 
-class AmenitiesInput(BaseModel):
-    latitude: float = Field(ge=-90, le=90)
-    longitude: float = Field(ge=-180, le=180)
+def create_amenities_router(provider=None):
+    router = APIRouter(prefix="/api/amenities", tags=["Amenities"], route_class=MapRoute)
 
+    @router.post("/nearby", response_model=dict[Category, AmenityResult])
+    async def nearby(location: Coordinates):
+        return await lookup(location, CATEGORIES, provider)
 
-@router.post("/schools")
-def analyze_schools(location: AmenitiesInput):
-    try:
-        return find_nearby_schools(
-            location.latitude,
-            location.longitude
-        )
+    @router.post("/{category}", response_model=AmenityResult)
+    async def by_category(category: Category, location: Coordinates):
+        return (await lookup(location, (category,), provider))[category]
 
-    except requests.HTTPError as error:
-        print("OVERPASS HTTP ERROR:", repr(error), flush=True)
-
-        response = error.response
-
-        if response is not None and response.status_code == 429:
-            headers = {}
-            retry_after = response.headers.get("Retry-After")
-
-            if retry_after:
-                headers["Retry-After"] = retry_after
-
-            raise HTTPException(
-                status_code=503,
-                detail="Overpass API rate limit reached. Please try later.",
-                headers=headers
-            )
-
-        raise HTTPException(
-            status_code=503,
-            detail="Overpass API returned an error"
-        )
-
-    except requests.RequestException as error:
-        print("OVERPASS CONNECTION ERROR:", repr(error), flush=True)
-
-        raise HTTPException(
-            status_code=503,
-            detail="Unable to connect to Overpass API"
-        )
-
-
-
-@router.post("/kindergartens")
-def analyze_kindergartens(location: AmenitiesInput):
-    return find_nearby_kindergartens(
-        location.latitude,
-        location.longitude
-    )
-
-
-
-@router.post("/pharmacies")
-def analyze_pharmacies(location: AmenitiesInput):
-    return find_nearby_pharmacies(
-        location.latitude,
-        location.longitude
-    )
-
-
-
-@router.post("/universities")
-def analyze_universities(location: AmenitiesInput):
-    return find_nearby_universities(
-        location.latitude,
-        location.longitude
-    )
+    return router

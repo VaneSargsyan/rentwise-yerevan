@@ -1,0 +1,30 @@
+{
+  "actual_file_headers_verified": false,
+  "approval_status": "conditional_owner_consent_received_publication_evidence_missing",
+  "consent_recorded_at": "2026-11-21T12:09:29Z",
+  "csv_content_opened": false,
+  "dry_run_executed": false,
+  "filesystem_metadata_verified": {
+    "byte_size": 2666,
+    "exists": true,
+    "regular_file": true,
+    "symlink": false
+  },
+  "import_executed": false,
+  "owner_conditional_read_consent": true,
+  "owner_reported_sha256": "a35c8f6af094038f41c6c020f6e72501887c1e7c3fb4d036201ffd091456045c",
+  "real_excluded_rows": null,
+  "real_quarantined_rows": null,
+  "real_valid_rows": null,
+  "recording_time_is_approval_event_time": false,
+  "resolver_result": {
+    "decision": "deny",
+    "import_authorized": false,
+    "ml_authorized": false,
+    "operational_acquisition": "DENY",
+    "reason_codes": [
+      "invalid_approval_or_metadata"
+    ]
+  },
+  "sha256_independently_verified": false
+}

@@ -1,10 +1,10 @@
 from pathlib import Path
 import pandas as pd
 
-DATA_PATH = Path(__file__).resolve().parents[3] / "data/processed/yerevanestate_rent_index_2026_11.csv"
 
-def get_yerevanestate_index():
-    data_path = Path(DATA_PATH)
+def get_yerevanestate_index(data_path):
+    """Parse an explicit caller-provided file; this utility confers no authorization."""
+    data_path = Path(data_path)
 
     if not data_path.is_file():
         return []

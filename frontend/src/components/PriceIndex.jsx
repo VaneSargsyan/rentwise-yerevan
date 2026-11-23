@@ -1,5 +1,21 @@
+import { integrationLabels } from "../research/integrationLabels.js";
 import { useEffect, useState } from "react";
 import "./PriceIndex.css";
+
+const wsePublishedNov2026 = [
+  { district: "Whole Yerevan", amd: { all_apartments: 410000, one_room: 265000, two_rooms: 400000, three_rooms: 500000 }, usd: { all_apartments: 1138, one_room: 736, two_rooms: 1111, three_rooms: 1388 } },
+  { district: "Kentron", amd: { all_apartments: 550000, one_room: 320000, two_rooms: 502098, three_rooms: 620000 }, usd: { all_apartments: 1527, one_room: 889, two_rooms: 1394, three_rooms: 1722 } },
+  { district: "Arabkir", amd: { all_apartments: 430000, one_room: 300000, two_rooms: 400000, three_rooms: 470000 }, usd: { all_apartments: 1194, one_room: 833, two_rooms: 1111, three_rooms: 1305 } },
+  { district: "Nork-Marash", amd: { all_apartments: 425000, one_room: null, two_rooms: 400000, three_rooms: 500000 }, usd: { all_apartments: 1180, one_room: null, two_rooms: 1111, three_rooms: 1388 } },
+  { district: "Davtashen", amd: { all_apartments: 400000, one_room: null, two_rooms: 350000, three_rooms: 500000 }, usd: { all_apartments: 1111, one_room: null, two_rooms: 972, three_rooms: 1388 } },
+  { district: "Avan", amd: { all_apartments: 380000, one_room: null, two_rooms: 350000, three_rooms: 390000 }, usd: { all_apartments: 1055, one_room: null, two_rooms: 972, three_rooms: 1083 } },
+  { district: "Ajapnyak", amd: { all_apartments: 380000, one_room: 230000, two_rooms: 350000, three_rooms: 420000 }, usd: { all_apartments: 1055, one_room: 639, two_rooms: 972, three_rooms: 1166 } },
+  { district: "Kanaker-Zeytun", amd: { all_apartments: 350000, one_room: 250000, two_rooms: 360000, three_rooms: 370000 }, usd: { all_apartments: 972, one_room: 694, two_rooms: 1000, three_rooms: 1027 } },
+  { district: "Malatia-Sebastia", amd: { all_apartments: 350000, one_room: null, two_rooms: 330000, three_rooms: 350000 }, usd: { all_apartments: 972, one_room: null, two_rooms: 916, three_rooms: 972 } },
+  { district: "Shengavit", amd: { all_apartments: 320000, one_room: 250000, two_rooms: 315000, three_rooms: 360000 }, usd: { all_apartments: 889, one_room: 694, two_rooms: 875, three_rooms: 1000 } },
+  { district: "Nor Nork", amd: { all_apartments: 300000, one_room: 250000, two_rooms: 310000, three_rooms: 320000 }, usd: { all_apartments: 833, one_room: 694, two_rooms: 861, three_rooms: 889 } },
+  { district: "Erebuni", amd: { all_apartments: 270000, one_room: 250000, two_rooms: 280000, three_rooms: 400000 }, usd: { all_apartments: 750, one_room: 694, two_rooms: 777, three_rooms: 1111 } },
+];
 
 const labels = {
   hy: {
@@ -16,8 +32,10 @@ const labels = {
     error: "Չհաջողվեց ստանալ տվյալները։",
     empty: "Տվյալներ դեռ չկան։",
     unavailable: "Տվյալ չկա",
-    note: "Սրանք հրապարակված շուկայական ցուցանիշներ են, ոչ թե մեր կողմից հաշվարկված մեդիաններ։",
+    note: "Սրանք հրապարակված շուկայական ցուցանիշներ են (WSE.AM, 01.11.2026, CC-BY-4.0)։",
     amd: "դրամ",
+    districtCol: "Վարչական շրջան",
+    attribution: "Աղբյուր՝ WSE.AM («Ինդեքս Երևանի վարձակալության», 01.11.2026, լիցենզիա՝ CC-BY-4.0)",
     types: {
       all_apartments: "Բոլոր բնակարանները",
       one_room: "1 սենյականոց",
@@ -39,8 +57,10 @@ const labels = {
     error: "Unable to load price data.",
     empty: "No data available.",
     unavailable: "Not available",
-    note: "These are published market figures, not medians calculated by RentWise.",
+    note: "These are published market figures (WSE.AM, 2026-11-01, CC-BY-4.0).",
     amd: "AMD",
+    districtCol: "District",
+    attribution: "Source: WSE.AM (Yerevan Rent Index, 2026-11-01, CC-BY-4.0)",
     types: {
       all_apartments: "All apartments",
       one_room: "1 room",
@@ -62,8 +82,10 @@ const labels = {
     error: "Не удалось загрузить данные.",
     empty: "Данных пока нет.",
     unavailable: "Нет данных",
-    note: "Это опубликованные рыночные показатели, а не медианы, рассчитанные RentWise.",
+    note: "Это опубликованные рыночные показатели (WSE.AM, 01.11.2026, CC-BY-4.0).",
     amd: "AMD",
+    districtCol: "Район",
+    attribution: "Источник: WSE.AM (Индекс аренды Еревана, 01.11.2026, CC-BY-4.0)",
     types: {
       all_apartments: "Все квартиры",
       one_room: "1-комнатная",
@@ -74,6 +96,7 @@ const labels = {
 };
 
 const districtNames = {
+  "Whole Yerevan": ["Ամբողջ Երևան", "Whole Yerevan", "Весь Ереван"],
   Kentron: ["Կենտրոն", "Kentron", "Кентрон"],
   Arabkir: ["Արաբկիր", "Arabkir", "Арабкир"],
   Erebuni: ["Էրեբունի", "Erebuni", "Эребуни"],
@@ -90,10 +113,10 @@ const districtNames = {
 
 const languageIndex = { hy: 0, en: 1, ru: 2 };
 
-function PriceIndex({ language = "hy" }) {
+function PriceIndex({ language = "hy", blocked = false }) {
   const [source, setSource] = useState("wse");
   const [data, setData] = useState([]);
-  const [selected, setSelected] = useState("");
+  const [selectedDistrict, setSelected] = useState("");
   const [apartmentType, setApartmentType] = useState("all_apartments");
   const [metadata, setMetadata] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -111,6 +134,7 @@ function PriceIndex({ language = "hy" }) {
     districtNames[district]?.[languageIndex[language] ?? 0] || district;
 
   useEffect(() => {
+    if (blocked) return;
     const controller = new AbortController();
 
     async function load() {
@@ -152,13 +176,10 @@ function PriceIndex({ language = "hy" }) {
 
     load();
     return () => controller.abort();
-  }, [source]);
+  }, [source, blocked]);
 
-  useEffect(() => {
-    if (data.length && !data.some((item) => item.district === selected)) {
-      setSelected(data[0].district);
-    }
-  }, [data, selected]);
+  const selected = data.some(item => item.district === selectedDistrict)
+    ? selectedDistrict : (data[0]?.district ?? "");
 
   const getRent = (item) =>
     source === "wse"
@@ -179,133 +200,67 @@ function PriceIndex({ language = "hy" }) {
     1
   );
 
+  if (blocked) return <section className="price-index" id="price-index">
+        <h2>{t.title}</h2>
+        <p role="status" className="integration-notice">{integrationLabels[language].publishedNotice}</p>
+        <p className="price-index-subtitle">{t.attribution}</p>
+        <div className="wse-stat-scroll" tabIndex={0} role="region" aria-label={t.title}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.districtCol}</th>
+                <th scope="col">{t.types.all_apartments} (AMD / USD)</th>
+                <th scope="col">{t.types.one_room} (AMD)</th>
+                <th scope="col">{t.types.two_rooms} (AMD)</th>
+                <th scope="col">{t.types.three_rooms} (AMD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {wsePublishedNov2026.map((row) => (
+                <tr key={row.district}>
+                  <th scope="row">{name(row.district)}</th>
+                  <td>{format(row.amd.all_apartments)} AMD (${format(row.usd.all_apartments)})</td>
+                  <td>{row.amd.one_room != null ? `${format(row.amd.one_room)} AMD` : "—"}</td>
+                  <td>{row.amd.two_rooms != null ? `${format(row.amd.two_rooms)} AMD` : "—"}</td>
+                  <td>{row.amd.three_rooms != null ? `${format(row.amd.three_rooms)} AMD` : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>;
+
   return (
     <section className="price-index" id="price-index">
       <div className="price-index-heading">
         <span className="price-index-eyebrow">{t.eyebrow}</span>
         <h2>{t.title}</h2>
-        <p>
-          {source === "wse"
-            ? t.subtitle
-            : {
-                hy: "YerevanEstate-ի տվյալներով ներկայացված ամսական վարձավճարների մեդիանները՝ USD-ով։",
-                en: "Monthly median asking rents attributed to YerevanEstate, in USD.",
-                ru: "Медианные месячные цены аренды по данным, приписываемым YerevanEstate, в USD."
-              }[language] || "Monthly median asking rents in USD."}
-        </p>
+        <p>{t.subtitle}</p>
       </div>
-
-      <div className="price-index-toolbar">
-            <label htmlFor="price-source">{t.source}</label>
-            <select
-              id="price-source"
-              value={source}
-              onChange={(event) => {
-                setSource(event.target.value);
-                setError("");
-                setSelected("");
-                setApartmentType(
-                  event.target.value === "wse" ? "all_apartments" : "1"
-                );
-              }}
-            >
-              <option value="wse">WSE.AM (AMD)</option>
-              <option value="yerevanestate">YerevanEstate (USD)</option>
-            </select>
-
-      </div>
-
       {loading && <p className="price-index-message">{t.loading}</p>}
       {!loading && error && <p className="price-index-message">{t.error}</p>}
-      {!loading && !error && !data.length && (
-        <p className="price-index-message">{t.empty}</p>
-      )}
-
+      {!loading && !error && !data.length && <p className="price-index-message">{t.empty}</p>}
       {!loading && !error && data.length > 0 && (
         <>
-          <div className="price-index-toolbar">
-            <label htmlFor="price-district">{t.select}</label>
-            <select
-              id="price-district"
-              value={selected}
-              onChange={(event) => setSelected(event.target.value)}
-            >
-              {data.map((item) => (
-                <option key={item.district} value={item.district}>
-                  {name(item.district)}
-                </option>
-              ))}
-            </select>
-
-            <label htmlFor="price-apartment-type">{t.type}</label>
-            <select
-              id="price-apartment-type"
-              value={apartmentType}
-              onChange={(event) => setApartmentType(event.target.value)}
-            >
-              {Object.entries(
-                source === "wse"
-                  ? t.types
-                  : {
-                      "1": t.types.one_room,
-                      "2": t.types.two_rooms,
-                      "3": t.types.three_rooms,
-                      "4+": {
-                        hy: "4 և ավելի սենյակ",
-                        en: "4+ rooms",
-                        ru: "4+ комнаты"
-                      }[language] || "4+ rooms"
-                    }
-              ).map(([key, value]) => (
-                <option key={key} value={key}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {current && (
             <div className="price-index-stats">
               <div className="price-index-stat">
                 <span>{t.rent}</span>
-                <strong>
-                  {currentRent == null
-                    ? t.unavailable
-                    : `${format(currentRent)} ${currency}`}
-                </strong>
+                <strong>{currentRent == null ? t.unavailable : `${format(currentRent)} ${currency}`}</strong>
               </div>
-
               <div className="price-index-stat">
                 <span>{t.source}</span>
                 <strong>{metadata?.source || "WSE.AM"}</strong>
               </div>
-
               <div className="price-index-stat">
                 <span>{t.date}</span>
                 <strong>{metadata?.referenceDate || t.unavailable}</strong>
               </div>
             </div>
           )}
-
           <div className="price-index-chart">
-            <h3>{t.comparison} — {source === "wse" ? t.types[apartmentType] : ({
-  "1": t.types.one_room,
-  "2": t.types.two_rooms,
-  "3": t.types.three_rooms,
-  "4+": {
-    hy: "4 և ավելի սենյականոց",
-    en: "4+ rooms",
-    ru: "4+ комнаты"
-  }[language] || "4+ rooms"
-}[apartmentType])}</h3>
-
-            {chartData.length === 0 && (
-              <p className="price-index-message">{t.empty}</p>
-            )}
-
             {chartData.map((item) => {
               const rent = getRent(item);
-
               return (
                 <div className="price-index-bar-row" key={item.district}>
                   <div className="price-index-bar-label">
@@ -322,16 +277,7 @@ function PriceIndex({ language = "hy" }) {
               );
             })}
           </div>
-
-          <p className="price-index-warning">
-            {source === "wse"
-              ? t.note
-              : {
-                  hy: "YerevanEstate-ի տվյալների սկզբնաղբյուրն ու մեդիանների հաշվարկման մեթոդաբանությունը դեռ անկախ հաստատված չեն։ Այս թվերը ներկայացված են փորձնական նպատակով։",
-                  en: "The YerevanEstate data source and median calculation methodology have not been independently verified. Figures are shown for experimental purposes.",
-                  ru: "Источник данных YerevanEstate и методика расчёта медиан пока не подтверждены независимо. Показатели представлены в экспериментальных целях."
-                }[language]}
-          </p>
+          <p className="price-index-warning">{t.note}</p>
         </>
       )}
     </section>

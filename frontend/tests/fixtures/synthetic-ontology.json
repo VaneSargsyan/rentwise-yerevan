@@ -1,0 +1,396 @@
+{
+  "categories": [
+    "apartment",
+    "district",
+    "metro",
+    "university",
+    "city_center",
+    "value_tier"
+  ],
+  "coordinate_valuation_enabled": false,
+  "entities": [
+    {
+      "coordinate_status": "synthetic",
+      "hypothesis_only": false,
+      "id": "apartment:a",
+      "labels": {
+        "en": "Invented apartment A",
+        "hy": "Հորինված բնակարան A",
+        "ru": "Вымышленная квартира A"
+      },
+      "relationships": [
+        {
+          "distance_km": 31.183,
+          "method": "Haversine straight-line",
+          "path": [
+            "hasProximityObservation",
+            "proximityTarget"
+          ],
+          "target_id": "center:demo",
+          "target_labels": {
+            "en": "Invented center A",
+            "hy": "Հորինված կենտրոն Ա",
+            "ru": "Вымышленный центр А"
+          },
+          "target_type": "city_center",
+          "type": "hasProximityObservation",
+          "unit": "km"
+        },
+        {
+          "distance_km": 0.0,
+          "method": "Haversine straight-line",
+          "path": [
+            "hasProximityObservation",
+            "proximityTarget"
+          ],
+          "target_id": "metro:demo",
+          "target_labels": {
+            "en": "Invented metro A",
+            "hy": "Հորինված մետրո Ա",
+            "ru": "Вымышленное метро А"
+          },
+          "target_type": "metro",
+          "type": "hasProximityObservation",
+          "unit": "km"
+        },
+        {
+          "distance_km": 15.593,
+          "method": "Haversine straight-line",
+          "path": [
+            "hasProximityObservation",
+            "proximityTarget"
+          ],
+          "target_id": "university:demo",
+          "target_labels": {
+            "en": "Invented university A",
+            "hy": "Հորինված համալսարան Ա",
+            "ru": "Вымышленный университет А"
+          },
+          "target_type": "university",
+          "type": "hasProximityObservation",
+          "unit": "km"
+        },
+        {
+          "distance_km": null,
+          "method": null,
+          "path": [
+            "hasValueTier"
+          ],
+          "target_id": "tier:UnassessedLocationTier",
+          "target_labels": {
+            "en": "UnassessedLocationTier"
+          },
+          "target_type": "value_tier",
+          "type": "hasValueTier",
+          "unit": null
+        },
+        {
+          "distance_km": null,
+          "method": null,
+          "path": [
+            "locatedInDistrict"
+          ],
+          "target_id": "district:arabkir",
+          "target_labels": {
+            "hy": "Արաբկիր"
+          },
+          "target_type": "district",
+          "type": "locatedInDistrict",
+          "unit": null
+        },
+        {
+          "distance_km": null,
+          "method": null,
+          "path": [
+            "nearestMetro"
+          ],
+          "target_id": "metro:demo",
+          "target_labels": {
+            "en": "Invented metro A",
+            "hy": "Հորինված մետրո Ա",
+            "ru": "Вымышленное метро А"
+          },
+          "target_type": "metro",
+          "type": "nearestMetro",
+          "unit": null
+        },
+        {
+          "distance_km": null,
+          "method": null,
+          "path": [
+            "nearestUniversity"
+          ],
+          "target_id": "university:demo",
+          "target_labels": {
+            "en": "Invented university A",
+            "hy": "Հորինված համալսարան Ա",
+            "ru": "Вымышленный университет А"
+          },
+          "target_type": "university",
+          "type": "nearestUniversity",
+          "unit": null
+        }
+      ],
+      "type": "apartment"
+    },
+    {
+      "coordinate_status": "unavailable",
+      "hypothesis_only": false,
+      "id": "apartment:b",
+      "labels": {
+        "en": "Invented apartment B",
+        "hy": "Հորինված բնակարան B",
+        "ru": "Вымышленная квартира B"
+      },
+      "relationships": [
+        {
+          "distance_km": null,
+          "method": null,
+          "path": [
+            "locatedInDistrict"
+          ],
+          "target_id": "district:kentron",
+          "target_labels": {
+            "hy": "Կենտրոն"
+          },
+          "target_type": "district",
+          "type": "locatedInDistrict",
+          "unit": null
+        }
+      ],
+      "type": "apartment"
+    },
+    {
+      "coordinate_status": "synthetic",
+      "hypothesis_only": false,
+      "id": "center:demo",
+      "labels": {
+        "en": "Invented center A",
+        "hy": "Հորինված կենտրոն Ա",
+        "ru": "Вымышленный центр А"
+      },
+      "relationships": [],
+      "type": "city_center"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:ajapnyak",
+      "labels": {
+        "hy": "Աջափնյակ"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:arabkir",
+      "labels": {
+        "hy": "Արաբկիր"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:avan",
+      "labels": {
+        "hy": "Ավան"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:davtashen",
+      "labels": {
+        "hy": "Դավթաշեն"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:erebuni",
+      "labels": {
+        "hy": "Էրեբունի"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:kanaker-zeytun",
+      "labels": {
+        "hy": "Քանաքեռ-Զեյթուն"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:kentron",
+      "labels": {
+        "hy": "Կենտրոն"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:malatia-sebastia",
+      "labels": {
+        "hy": "Մալաթիա-Սեբաստիա"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:nor-nork",
+      "labels": {
+        "hy": "Նոր Նորք"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:nork-marash",
+      "labels": {
+        "hy": "Նորք-Մարաշ"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:nubarashen",
+      "labels": {
+        "hy": "Նուբարաշեն"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": false,
+      "id": "district:shengavit",
+      "labels": {
+        "hy": "Շենգավիթ"
+      },
+      "relationships": [],
+      "type": "district"
+    },
+    {
+      "coordinate_status": "synthetic",
+      "hypothesis_only": false,
+      "id": "metro:demo",
+      "labels": {
+        "en": "Invented metro A",
+        "hy": "Հորինված մետրո Ա",
+        "ru": "Вымышленное метро А"
+      },
+      "relationships": [],
+      "type": "metro"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": true,
+      "id": "tier:CentralityResearchTier",
+      "labels": {
+        "en": "CentralityResearchTier"
+      },
+      "relationships": [],
+      "type": "value_tier"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": true,
+      "id": "tier:MetroProximityResearchTier",
+      "labels": {
+        "en": "MetroProximityResearchTier"
+      },
+      "relationships": [],
+      "type": "value_tier"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": true,
+      "id": "tier:UnassessedLocationTier",
+      "labels": {
+        "en": "UnassessedLocationTier"
+      },
+      "relationships": [],
+      "type": "value_tier"
+    },
+    {
+      "coordinate_status": "not_applicable",
+      "hypothesis_only": true,
+      "id": "tier:UniversityProximityResearchTier",
+      "labels": {
+        "en": "UniversityProximityResearchTier"
+      },
+      "relationships": [],
+      "type": "value_tier"
+    },
+    {
+      "coordinate_status": "synthetic",
+      "hypothesis_only": false,
+      "id": "university:demo",
+      "labels": {
+        "en": "Invented university A",
+        "hy": "Հորինված համալսարան Ա",
+        "ru": "Вымышленный университет А"
+      },
+      "relationships": [],
+      "type": "university"
+    }
+  ],
+  "filters": {
+    "category": "all",
+    "entity_id": null,
+    "limit": 40,
+    "relationship": "all",
+    "sort": "id"
+  },
+  "fixture_version": "1.0.0",
+  "geographic_coordinates_verified": false,
+  "graph_sha256": "9c7f3b5bd4665ae002cc70bbd1a861babace9708bb06da0f9b6367111890c179",
+  "input_kind": "synthetic_only",
+  "limitations": [
+    "invented_entities_and_coordinates",
+    "district_assignment_is_synthetic",
+    "straight_line_not_travel",
+    "uncalibrated_value_tiers",
+    "real_references_not_loaded"
+  ],
+  "ontology_version": "0.1.0",
+  "operational_authorization": false,
+  "outcome": "ready",
+  "provenance": "existing_schema_with_invented_explorer_fixture",
+  "real_data_eligible": false,
+  "relationship_types": [
+    "locatedInDistrict",
+    "nearestMetro",
+    "nearestUniversity",
+    "nearbyAmenity",
+    "hasValueTier",
+    "hasProximityObservation"
+  ],
+  "returned_count": 21,
+  "schema_version": "1.0.0",
+  "total_count": 21,
+  "truncated": false,
+  "verified_fair_market_rent": false
+}

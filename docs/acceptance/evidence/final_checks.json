@@ -1,0 +1,23 @@
+{
+  "browser_accessibility": "NOT VERIFIED",
+  "existing_regression_tests_modified": false,
+  "git_diff_check_exit": 0,
+  "matrix_rows": 37,
+  "matrix_status_counts": {
+    "BLOCKED": 4,
+    "COMPLETE": 4,
+    "MISSING": 3,
+    "NOT VERIFIED": 4,
+    "PARTIAL": 8,
+    "SYNTHETIC DEMO ONLY": 14
+  },
+  "operational_acquisition": "DENY",
+  "product_logic_modified": false,
+  "scheduler_enabled": false,
+  "secret_scan_scope": "Step 11 additions and roadmap only; high-confidence key formats, not all credentials or datasets",
+  "step11_high_confidence_secret_pattern_files": [],
+  "step11_personal_absolute_path_files": [],
+  "step11_source_markdown_trailing_whitespace_files": [],
+  "tracked_runtime_database_check_exit": 0,
+  "tracked_runtime_database_paths": []
+}

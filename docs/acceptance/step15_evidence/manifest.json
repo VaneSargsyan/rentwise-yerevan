@@ -1,0 +1,46 @@
+{
+  "backend_tests": 942,
+  "build": "passed",
+  "created": [
+    "backend/app/ingestion/wse_aggregate_csv.py",
+    "backend/tests/test_wse_aggregate_csv.py",
+    "scripts/preview_wse_aggregate_csv.py",
+    "docs/acceptance/wse_permission_evidence_review.md",
+    "docs/acceptance/wse_aggregate_csv_adapter.md"
+  ],
+  "failures": 0,
+  "files": {
+    "backend/app/ingestion/wse_aggregate_csv.py": "8bd2414605ae4ae66314febba052cdeb8446aae6412fe4b135421b0cd250295c",
+    "backend/tests/test_wse_aggregate_csv.py": "b3824868c67fdf052a52b9b391fb55b8ddc4b28b07b8e4fcbbab741a664a5185",
+    "docs/acceptance/assignment_traceability.md": "0af9f3f392a41e5ee6ccf26f9d107e2d56382d1340b9f80dcbba9833fc88e8ae",
+    "docs/acceptance/december_1_completion_plan.md": "8c9341d4b851d5693fc9b88f9bcef576f717a5fd9cf6d18b262a5e670b52f471",
+    "docs/acceptance/step15_evidence/backend.log": "15e875015fda2521afc9f28a2cc7217fdbe95f06e6bb05a9daf4e95e54d6c37e",
+    "docs/acceptance/step15_evidence/build.log": "f968dcc7bfcc557271d80698d2bb7f6e2be864a1d0957880dc3d9134d2695559",
+    "docs/acceptance/step15_evidence/focused.log": "586ec8105e203e565b04e621932ff3e94b948f06ae4f516efd42337217225b2a",
+    "docs/acceptance/step15_evidence/frontend.log": "8412d684e6143cc3d21bef63147037f3b24d681ccec318ae0101667205b386d1",
+    "docs/acceptance/step15_evidence/lint.log": "b3aa6096751b20cdba701fa11ca1e9fde78d974ece3cbd2a56667a5c0ff526b3",
+    "docs/acceptance/step15_evidence/preview.json": "cd1d8718606af3fe570a831849cbfac7a49b3e604cea143197560514c277ad98",
+    "docs/acceptance/step15_evidence/security.log": "f85ad49de3cef0ed4fb4907c559e3ad0529b5242797dd6d5b068c23441915261",
+    "docs/acceptance/wse_aggregate_csv_adapter.md": "aba9231cd7174c7536a0391fc7846b6d771f6c8c79785f586a0c98c540209683",
+    "docs/acceptance/wse_permission_evidence_review.md": "bc6d95675cfa5a8b0dbe9c645698a281a0a9ec00f2181508becbaacf255d73f8",
+    "docs/acceptance/wse_permission_request.md": "1e8218288368fe644c159004d4c1ab71739ddad6141b63b62f2aeb9b839c5638",
+    "docs/acceptance/wse_real_data_readiness.md": "657c66c55e4e8e57e421615d8da54540ebb3974abd1717bef61adf6615d86415",
+    "scripts/preview_wse_aggregate_csv.py": "fa4d8ae5bf83bcada8c973baef0f1d9486a569fd0d5c0b0a9918e9f2d116bbac"
+  },
+  "focused_tests": 24,
+  "frontend_tests": 248,
+  "lint_existing_warnings": 10,
+  "modified": [
+    "docs/acceptance/december_1_completion_plan.md",
+    "docs/acceptance/assignment_traceability.md",
+    "docs/acceptance/wse_real_data_readiness.md",
+    "docs/acceptance/wse_permission_request.md"
+  ],
+  "operational_acquisition": "DENY",
+  "real_datasets_read": 0,
+  "real_rows_imported": 0,
+  "review_date": "2026-11-21",
+  "security_tests": 86,
+  "skips": 0,
+  "step": 15
+}

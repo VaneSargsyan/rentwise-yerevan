@@ -1,0 +1,23 @@
+{"path": "/research-demo/", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/estimate", "status": 200, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 200, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 200, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 422, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 422, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 422, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 422, "method": "POST"}
+{"path": "/api/research/synthetic/estimate", "status": 422, "method": "POST"}
+{"path": "/api/research/synthetic/district-statistics", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/risk-indicators", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/coordinate-valuation", "status": 200, "method": "POST"}
+{"path": "/api/research/synthetic/ontology/explore", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/ontology/explore?query=SELECT", "status": 422, "method": "GET"}
+{"path": "/api/research/synthetic/outlier-reviews", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/outlier-reviews/synthetic-review-02adba38728f9e2ddf43640fed20792097b37d126de2ff5762afb8c327da264c", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/outlier-reviews/synthetic-review-02adba38728f9e2ddf43640fed20792097b37d126de2ff5762afb8c327da264c", "status": 200, "method": "PATCH"}
+{"path": "/api/research/synthetic/outlier-reviews/synthetic-review-02adba38728f9e2ddf43640fed20792097b37d126de2ff5762afb8c327da264c/history", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/inventory", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/workflow/attempts", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/workflow/summary", "status": 200, "method": "GET"}
+{"path": "/api/research/synthetic/inventory", "status": 403, "method": "GET"}
+HTTP-only checks passed; no mounted UI or visual result is inferred.

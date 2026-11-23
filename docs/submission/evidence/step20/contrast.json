@@ -1,0 +1,54 @@
+{
+  "method": "WCAG_sRGB_luminance_for_selected_declared_color_pairs",
+  "computed_style_or_browser_verified": false,
+  "pairs": [
+    {
+      "name": "primary_text",
+      "foreground": "18342e",
+      "background": "ffffff",
+      "ratio": 13.38,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "muted_text",
+      "foreground": "536a64",
+      "background": "f3f6f5",
+      "ratio": 5.344,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "button_text",
+      "foreground": "ffffff",
+      "background": "155e4c",
+      "ratio": 7.672,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "control_boundary",
+      "foreground": "6d8b7d",
+      "background": "fcfdfc",
+      "ratio": 3.652,
+      "minimum": 3,
+      "passed": true
+    },
+    {
+      "name": "focus_outline",
+      "foreground": "26846e",
+      "background": "ffffff",
+      "ratio": 4.557,
+      "minimum": 3,
+      "passed": true
+    },
+    {
+      "name": "review_focus",
+      "foreground": "246bcb",
+      "background": "ffffff",
+      "ratio": 5.197,
+      "minimum": 3,
+      "passed": true
+    }
+  ]
+}

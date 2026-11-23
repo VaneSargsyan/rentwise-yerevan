@@ -1,0 +1,457 @@
+{
+  "input_kind": "synthetic_only",
+  "coordinate_based_valuation_supported": false,
+  "mode": "report-only",
+  "rules": {
+    "version": 2,
+    "minimum_peers": 5,
+    "score_threshold": 3.5,
+    "stale_after_days": 30,
+    "maximum_fx_age_days": 7
+  },
+  "snapshot": {
+    "ingestion_run_id": "synthetic-run-001",
+    "authorization_id": "synthetic-build-001",
+    "evaluated_at": "2026-11-02T12:00:00.000000+00:00"
+  },
+  "input_count": 10,
+  "candidate_input_count": 10,
+  "result_count": 10,
+  "excluded_reason_counts": {},
+  "outcome_counts": {
+    "no_detected_indicators": 6,
+    "review_recommended": 2,
+    "insufficient_evidence": 1,
+    "invalid_input": 1
+  },
+  "results": [
+    {
+      "source": "synthetic",
+      "source_id": "1",
+      "listing_id": "synthetic:1",
+      "observation_id": "synthetic-observation-1",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "190000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4100.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": -1.011736,
+        "lower_threshold_amd_per_sqm": 3062.18,
+        "upper_threshold_amd_per_sqm": 5137.82,
+        "monthly_rent_per_sqm_amd": 3800.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "10",
+      "listing_id": "synthetic:10",
+      "observation_id": "synthetic-observation-10",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "200000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "invalid_input",
+      "signals": [
+        {
+          "code": "invalid_area_sqm",
+          "category": "data_quality",
+          "effect": "invalid",
+          "evidence": {
+            "field": "area_sqm",
+            "numeric_value": 0.0
+          }
+        }
+      ],
+      "price_comparison": null,
+      "reason_codes": [
+        "invalid_area_sqm"
+      ]
+    },
+    {
+      "source": "synthetic",
+      "source_id": "2",
+      "listing_id": "synthetic:2",
+      "observation_id": "synthetic-observation-2",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "195000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4100.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": -0.674491,
+        "lower_threshold_amd_per_sqm": 3062.18,
+        "upper_threshold_amd_per_sqm": 5137.82,
+        "monthly_rent_per_sqm_amd": 3900.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "3",
+      "listing_id": "synthetic:3",
+      "observation_id": "synthetic-observation-3",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "200000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4100.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": -0.337245,
+        "lower_threshold_amd_per_sqm": 3062.18,
+        "upper_threshold_amd_per_sqm": 5137.82,
+        "monthly_rent_per_sqm_amd": 4000.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "4",
+      "listing_id": "synthetic:4",
+      "observation_id": "synthetic-observation-4",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "205000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4000.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": 0.337245,
+        "lower_threshold_amd_per_sqm": 2962.18,
+        "upper_threshold_amd_per_sqm": 5037.82,
+        "monthly_rent_per_sqm_amd": 4100.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "5",
+      "listing_id": "synthetic:5",
+      "observation_id": "synthetic-observation-5",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "210000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4000.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": 0.674491,
+        "lower_threshold_amd_per_sqm": 2962.18,
+        "upper_threshold_amd_per_sqm": 5037.82,
+        "monthly_rent_per_sqm_amd": 4200.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "6",
+      "listing_id": "synthetic:6",
+      "observation_id": "synthetic-observation-6",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "215000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "no_detected_indicators",
+      "signals": [],
+      "price_comparison": {
+        "classification": "normal",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4000.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": 1.011736,
+        "lower_threshold_amd_per_sqm": 2962.18,
+        "upper_threshold_amd_per_sqm": 5037.82,
+        "monthly_rent_per_sqm_amd": 4300.0,
+        "reason_codes": [
+          "within_robust_threshold"
+        ]
+      },
+      "reason_codes": []
+    },
+    {
+      "source": "synthetic",
+      "source_id": "7",
+      "listing_id": "synthetic:7",
+      "observation_id": "synthetic-observation-7",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "600000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "review_recommended",
+      "signals": [
+        {
+          "code": "unusually_high_price",
+          "category": "statistical_price_anomaly",
+          "effect": "review",
+          "evidence": {
+            "score": 26.97963,
+            "reference_sample_size": 7,
+            "comparison_scope": "same_district_leave_one_out"
+          }
+        }
+      ],
+      "price_comparison": {
+        "classification": "unusually_high",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4000.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": 26.97963,
+        "lower_threshold_amd_per_sqm": 2962.18,
+        "upper_threshold_amd_per_sqm": 5037.82,
+        "monthly_rent_per_sqm_amd": 12000.0,
+        "reason_codes": [
+          "above_robust_threshold"
+        ]
+      },
+      "reason_codes": [
+        "unusually_high_price"
+      ]
+    },
+    {
+      "source": "synthetic",
+      "source_id": "8",
+      "listing_id": "synthetic:8",
+      "observation_id": "synthetic-observation-8",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Արաբկիր",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "50000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "review_recommended",
+      "signals": [
+        {
+          "code": "unusually_low_price",
+          "category": "statistical_price_anomaly",
+          "effect": "review",
+          "evidence": {
+            "score": -10.454607,
+            "reference_sample_size": 7,
+            "comparison_scope": "same_district_leave_one_out"
+          }
+        }
+      ],
+      "price_comparison": {
+        "classification": "unusually_low",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 7,
+        "reference_median_amd_per_sqm": 4100.0,
+        "reference_mad_amd_per_sqm": 200.0,
+        "robust_scale_amd_per_sqm": 296.52,
+        "score": -10.454607,
+        "lower_threshold_amd_per_sqm": 3062.18,
+        "upper_threshold_amd_per_sqm": 5137.82,
+        "monthly_rent_per_sqm_amd": 1000.0,
+        "reason_codes": [
+          "below_robust_threshold"
+        ]
+      },
+      "reason_codes": [
+        "unusually_low_price"
+      ]
+    },
+    {
+      "source": "synthetic",
+      "source_id": "9",
+      "listing_id": "synthetic:9",
+      "observation_id": "synthetic-observation-9",
+      "ingestion_run_id": "synthetic-run-001",
+      "authorization_id": "synthetic-build-001",
+      "observed_at": "2026-11-01T12:00:00.000000+00:00",
+      "district": "Կենտրոն",
+      "currency_provenance": {
+        "original_currency": "AMD",
+        "original_price": "200000",
+        "fx_rate": null,
+        "fx_unit": null,
+        "fx_date": null,
+        "fx_source": null
+      },
+      "outcome": "insufficient_evidence",
+      "signals": [
+        {
+          "code": "price_comparison_unavailable",
+          "category": "evidence_gap",
+          "effect": "missing",
+          "evidence": {
+            "reference_sample_size": 0,
+            "reason_codes": [
+              "insufficient_district_peers"
+            ]
+          }
+        }
+      ],
+      "price_comparison": {
+        "classification": "insufficient_data",
+        "comparison_scope": "same_district_leave_one_out",
+        "reference_sample_size": 0,
+        "reference_median_amd_per_sqm": null,
+        "reference_mad_amd_per_sqm": null,
+        "robust_scale_amd_per_sqm": null,
+        "score": null,
+        "lower_threshold_amd_per_sqm": null,
+        "upper_threshold_amd_per_sqm": null,
+        "monthly_rent_per_sqm_amd": 4000.0,
+        "reason_codes": [
+          "insufficient_district_peers"
+        ]
+      },
+      "reason_codes": [
+        "price_comparison_unavailable"
+      ]
+    }
+  ],
+  "reference_eligible_count": 9,
+  "price_reference_sha256": "45dd89395401bf8fa83694516825b15c0f14355caf4a7af279bce346f84313ab",
+  "rules_semantics": {
+    "aggregate_score": false,
+    "priority": [
+      "invalid_input",
+      "review_recommended",
+      "insufficient_evidence",
+      "no_detected_indicators"
+    ],
+    "currency_tolerance_amd": 0.01,
+    "quality_policy_version": 1,
+    "reference_coordinates_status": "unverified",
+    "fraud_related_evidence_assessed": false
+  },
+  "limitations": [
+    "synthetic_only",
+    "not_a_fraud_probability_or_verdict",
+    "not_a_fair_market_valuation",
+    "no_detected_indicators_does_not_prove_safety_or_authenticity",
+    "physical_property_identity_unknown",
+    "no_citywide_fallback",
+    "geographic_envelope_is_not_district_boundary_verification"
+  ],
+  "currency_conversion_performed": false,
+  "real_data_authorized": false,
+  "database_accessed": false,
+  "network_accessed": false,
+  "files_written": false,
+  "report_sha256": "aaa3a0f7f9d098484c3987bf4e7a8b238ede89d7f73d997321ba5e7c07d3bd6b"
+}

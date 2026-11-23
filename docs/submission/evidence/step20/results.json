@@ -1,0 +1,23 @@
+{
+  "acceptance_status": "partial_browser_blocked",
+  "application_defects_confirmed": 0,
+  "application_files_changed": 0,
+  "backend_tests": 983,
+  "declared_color_pairs_passed": 6,
+  "failures": 0,
+  "frontend_tests": 248,
+  "http_proxy_checks": "passed",
+  "manual_keyboard_verified": false,
+  "mounted_browser_verified": false,
+  "operational_acquisition": "DENY",
+  "production_build": "passed",
+  "real_csv_accessed": false,
+  "rendered_contrast_verified": false,
+  "responsive_viewports_verified": [],
+  "review_store_scope": "new_temporary_synthetic_journal",
+  "screen_reader_verified": false,
+  "skips": 0,
+  "step": 20,
+  "synthetic_review_updated": true,
+  "temporary_servers_stopped": true
+}

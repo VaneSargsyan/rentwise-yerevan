@@ -1,0 +1,33 @@
+{
+  "assessment_date": "2026-11-21",
+  "authorization_evidence_changed": false,
+  "backend_tests": 893,
+  "build": "passed",
+  "completion_target": "2026-12-01",
+  "created": [
+    "backend/app/ingestion/wse_import_readiness.py",
+    "backend/tests/test_wse_import_readiness.py",
+    "scripts/preview_wse_readiness.py",
+    "docs/acceptance/wse_real_data_readiness.md",
+    "docs/acceptance/wse_permission_request.md"
+  ],
+  "external_requests_executed": false,
+  "focused_security_tests": 86,
+  "frontend_tests": 248,
+  "git_diff_check_exit": 0,
+  "high_confidence_secret_patterns": [],
+  "lint_existing_warnings": 10,
+  "modified": [
+    "backend/app/ingestion/wse_client.py"
+  ],
+  "new_tests": 23,
+  "operational_authorization": "DENY",
+  "permission_request_sent": false,
+  "personal_absolute_paths": [],
+  "real_import_executed": false,
+  "roadmap_statuses_changed": false,
+  "skipped_tests": 0,
+  "source_whitespace_errors": [],
+  "step": 13,
+  "tracked_runtime_databases": []
+}

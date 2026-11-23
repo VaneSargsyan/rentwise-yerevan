@@ -1,0 +1,28 @@
+{
+  "files": {
+    "README.md": "0e843cc3457fdf61799ae2a04bb053b1346ec831e462b71629ae506802608f22",
+    "docs/acceptance/assignment_traceability.md": "658f1aed0549c10b3222a7e05c3740bda192ac816ebe2235434c7a25384910f0",
+    "docs/submission/README.md": "3b3ac4f44ddacdf8061668078d5f05bd642c642585984659e307dbb6aa6db086",
+    "docs/submission/architecture.md": "5339b1b8be197b52e9a4d9e611c68afd95c17c8e4cc018c077aefae900592763",
+    "docs/submission/data_sources_and_permissions.md": "403859b0cf19cf638db6a1f8eb32ece2aef84fb67e319f409895943d057b1c8d",
+    "docs/submission/december_1_action_plan.md": "83eefe8806b9c2bd046dd3aeaff149daa0a86e5657f21ee62280f89be493795c",
+    "docs/submission/demo_scenarios.md": "fae030bbf4a197aef1b8f3c3ebae8838aec7c7dfcf2b17a1c897b12a23342527",
+    "docs/submission/evidence/backend.log": "639b1f96f9ae06daaaab4fdaed7b0ace6f59735ba8ccb05540465137b3f6055b",
+    "docs/submission/evidence/build.log": "7c70ebb4ab5404afb6c66d5701757931c1fb319434f198c19452ac25a73709de",
+    "docs/submission/evidence/concurrency.log": "64a87d7d786cca51445a64bcb9e8f7fb0bb4fb118ecd8551d48fe90962d557b8",
+    "docs/submission/evidence/demo-rejected.log": "1f29b0b6741703b4d8e56c039eafeec8f8c33dd5fa1ac83d9f23d36d84e6863b",
+    "docs/submission/evidence/demo-smoke.log": "cf7fe1815327d9111f58178ddd0da6745bd9ca357beb5cc41580b0d95528fc80",
+    "docs/submission/evidence/environment.json": "ecfecf583937cadb3eb3028cd72f99339a368b9896de21cf9994163dbbedab1c",
+    "docs/submission/evidence/frontend.log": "b0b9c11a9c2c743640ab04c4e2bbe68f8b7633739c939b596c51f00d3fde2391",
+    "docs/submission/evidence/lint.log": "b3aa6096751b20cdba701fa11ca1e9fde78d974ece3cbd2a56667a5c0ff526b3",
+    "docs/submission/evidence/rdf.log": "dfc188a899a6b316ccb19199b539d5e7fe54227b3c8285de90ba012d07ac6849",
+    "docs/submission/evidence/security.log": "f3608d7ca20a7885548e083bbd8c3ac1ccbb6a618b50f81019b40c1f087b016d",
+    "docs/submission/evidence/verification.json": "5056e7c0570b61752666e672fc6fe017bb3480e07edd9ddcff0cfe520039d26a",
+    "docs/submission/limitations.md": "0a9afaf07e433354c4db61ad068491d024fa1c285291e54e041d3b2342898d71",
+    "docs/submission/requirements_traceability.md": "e2166498f5168146e9ad11eb079e12458128e2199f49a7125ae97d52fb279435",
+    "docs/submission/testing_report.md": "4cd9f0fa82b58281d9faff8eb77f8d5619902347f464031cf264cb54c635648d"
+  },
+  "real_data_included": false,
+  "scope": "submission documentation and synthetic verification evidence only",
+  "step": 18
+}

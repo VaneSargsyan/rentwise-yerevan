@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "archive": "/private/tmp/rentwise-step19-handoff/rentwise-yerevan-source.tar.gz",
+    "archive_sha256": "9309c6b87c206871a6e3fed2ad7305c1a0a54363ce3ebad0f0a7b06a56d83d7f",
+    "credential_pattern_scan": "passed",
+    "excluded_dataset_trees_visited": false,
+    "member_count": 291,
+    "source_file_count": 290
+  },
+  "automatic_runtime_db_creation": false,
+  "backend_http": 200,
+  "backend_tests": 983,
+  "clean_bootstrap": "passed_in_second_fresh_extraction",
+  "failures": 0,
+  "frontend_http": 200,
+  "frontend_tests": 248,
+  "linux_tested": false,
+  "mounted_browser_tested": false,
+  "node": "20.20.0",
+  "npm": "9.9.4",
+  "operational_acquisition": "DENY",
+  "packaging_tests": 3,
+  "pip_check": "passed",
+  "platform_tested": "macOS arm64",
+  "production_build": "passed",
+  "proxy_estimate_http": 200,
+  "proxy_statistics_risk_ontology_http": 200,
+  "python": "3.9.6",
+  "real_csv_accessed": false,
+  "servers_stopped": true,
+  "skips": 0,
+  "step": 19
+}

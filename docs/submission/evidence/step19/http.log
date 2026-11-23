@@ -1,0 +1,7 @@
+{"url": "http://127.0.0.1:18191/openapi.json", "status": 200}
+{"url": "http://127.0.0.1:18192/research-demo/", "status": 200}
+{"case": "frontend_proxy_estimate", "status": 200, "rent_amd": 228546.91, "provenance": {"kind": "synthetic_only", "generator_version": "1.0.0", "seed": 42, "dataset_sha256": "7a370fbd2edb68e429f3c05b6ab9f5a8c8071361f1993c1efe2114b946071d8a"}, "verified_fair_market_rent": false}
+{"case": "district-statistics", "status": 200}
+{"case": "risk-indicators", "status": 200}
+{"case": "ontology/explore", "status": 200}
+Startup and proxy demonstration passed; no runtime DB auto-created.

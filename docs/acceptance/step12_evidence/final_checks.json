@@ -1,0 +1,60 @@
+{
+  "autonomous_scheduling_enabled": false,
+  "backend_tests": 870,
+  "browser": "NOT VERIFIED",
+  "concurrency_executions": 40,
+  "created": [
+    "backend/app/analytics/rental_intervals.py",
+    "backend/app/api/interval_research.py",
+    "scripts/preview_rental_intervals.py",
+    "backend/tests/test_rental_intervals.py",
+    "frontend/src/api/intervalAdapter.js",
+    "frontend/src/components/SyntheticIntervalEstimate.jsx",
+    "frontend/tests/interval.test.mjs",
+    "frontend/tests/fixtures/synthetic-interval.json",
+    "docs/acceptance/gap_closure_matrix.md",
+    "docs/acceptance/synthetic_prediction_intervals.md",
+    "docs/acceptance/december_1_completion_plan.md"
+  ],
+  "dependencies_changed": false,
+  "frontend_tests": 248,
+  "git_diff_check_exit": 0,
+  "high_confidence_secret_patterns": [],
+  "library_versions": {
+    "fastapi": "0.128.8",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "rdflib": "7.1.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.13.1"
+  },
+  "matrix_counts": {
+    "BLOCKED": 4,
+    "COMPLETE": 4,
+    "MISSING": 2,
+    "NOT VERIFIED": 4,
+    "PARTIAL": 8,
+    "SYNTHETIC DEMO ONLY": 15
+  },
+  "matrix_rows": 37,
+  "modified": [
+    "backend/app/research.py",
+    "frontend/src/api/researchClient.js",
+    "frontend/src/components/SyntheticResearch.jsx",
+    "frontend/src/research/translations.js",
+    "backend/tests/test_synthetic_acceptance.py",
+    "frontend/tests/build-isolation.test.mjs",
+    "docs/acceptance/assignment_traceability.md",
+    "docs/acceptance/remaining_gaps_and_priorities.md",
+    "docs/assignment_completion_roadmap.md"
+  ],
+  "new_backend_tests": 17,
+  "new_frontend_tests": 9,
+  "only_status_delta": "R34 MISSING -> SYNTHETIC DEMO ONLY",
+  "operational_acquisition": "DENY",
+  "personal_absolute_paths": [],
+  "security_tests": 86,
+  "skipped_tests": 0,
+  "source_whitespace_errors": [],
+  "tracked_runtime_databases": []
+}

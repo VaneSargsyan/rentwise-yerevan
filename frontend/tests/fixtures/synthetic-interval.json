@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "input_kind": "synthetic_only",
+  "estimated_monthly_rent_amd": 223906.03,
+  "currency": "AMD",
+  "interval_lower_amd": 208422.37,
+  "interval_upper_amd": 239389.7,
+  "nominal_coverage": 0.9,
+  "method": "split_conformal_absolute_residual",
+  "coverage_scope": "marginal_synthetic_group_representatives",
+  "exchangeability_verified": false,
+  "model_version": "synthetic-conformal-1.0.0",
+  "selected_model": "linear_regression",
+  "calibration_count": 58,
+  "training_provenance": {
+    "kind": "synthetic_only",
+    "generator_version": "1.0.0",
+    "seed": 42,
+    "dataset_sha256": "af4990b2098ebd7d8e80b486e60f0f47bef5ced2e26e47249cce36ea2ad7e81e"
+  },
+  "report_sha256": "36cbc390232d1934c6c554a245873525c6976763b0684dd69c022bd1fd9193a2",
+  "missing_features": [],
+  "operational_authorization": false,
+  "real_data_eligible": false,
+  "verified_fair_market_rent": false,
+  "real_market_uncertainty_available": false
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "counts": {
+      "quarantined": 1
+    },
+    "currency_conversion_performed": false,
+    "import_executed": false,
+    "input_kind": "constructed_contract_fixture",
+    "mode": "dry_run",
+    "operational_authorization": false,
+    "provenance": {
+      "attribution": "Invented conformance data; no real grant",
+      "authorization_evidence": null,
+      "data_type": "aggregate",
+      "dataset_version": "test-v1",
+      "evaluated_on": "2026-11-21",
+      "input_kind": "constructed_contract_fixture",
+      "license_id": "unverified",
+      "license_reference": "https://example.invalid/license",
+      "license_scope": "aggregate",
+      "mapping_version": "canonical-fields-1.0.0",
+      "observation_end": "2026-11-01",
+      "observation_start": "2026-11-01",
+      "publication_date": "2026-11-02",
+      "schema_version": "dataset-import-contract-1.0.0",
+      "source_identity": "invented-contract-source"
+    },
+    "real_training_eligible": false,
+    "records": [
+      {
+        "material_sha256": "01e529525c453035fa6bd8f091aa222c6cd46825ed876503eb32ec0b39be6783",
+        "outcome": "quarantined",
+        "reason_codes": [
+          "license_review_required",
+          "missing_authorization_evidence",
+          "operational_import_disabled"
+        ],
+        "row_index": 0
+      }
+    ],
+    "report_sha256": "e7fa51689faa241e8433dc19b6b964cd938aace0aea7d26f70484bfce8ae874b",
+    "schema_version": "dataset-import-contract-1.0.0"
+  },
+  {
+    "counts": {
+      "quarantined": 1
+    },
+    "currency_conversion_performed": false,
+    "import_executed": false,
+    "input_kind": "constructed_contract_fixture",
+    "mode": "dry_run",
+    "operational_authorization": false,
+    "provenance": {
+      "attribution": "Invented conformance data; no real grant",
+      "authorization_evidence": null,
+      "data_type": "listing",
+      "dataset_version": "test-v1",
+      "evaluated_on": "2026-11-21",
+      "input_kind": "constructed_contract_fixture",
+      "license_id": "unverified",
+      "license_reference": "https://example.invalid/license",
+      "license_scope": "listing",
+      "mapping_version": "canonical-fields-1.0.0",
+      "observation_end": "2026-11-01",
+      "observation_start": "2026-11-01",
+      "publication_date": "2026-11-02",
+      "schema_version": "dataset-import-contract-1.0.0",
+      "source_identity": "invented-contract-source"
+    },
+    "real_training_eligible": false,
+    "records": [
+      {
+        "material_sha256": "7e59e495ef90fdc62f234b8dfe11fdd9eeb801cc6233879996017d8716beab91",
+        "outcome": "quarantined",
+        "reason_codes": [
+          "license_review_required",
+          "missing_authorization_evidence",
+          "operational_import_disabled"
+        ],
+        "row_index": 0
+      }
+    ],
+    "report_sha256": "4b816785119d8a81191fa83ac4b8d385f30c013c6352adc0a1588173692ee95c",
+    "schema_version": "dataset-import-contract-1.0.0"
+  }
+]

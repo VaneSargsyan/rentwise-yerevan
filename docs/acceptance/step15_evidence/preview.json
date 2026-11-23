@@ -1,0 +1,66 @@
+{
+  "byte_count": 181,
+  "counts": {
+    "quarantined": 1,
+    "valid_for_preview": 1
+  },
+  "currency_conversion_performed": false,
+  "database_accessed": false,
+  "file_sha256": "2b6085422c02240e8280a0ffceb718168b1a2317ba2210da01c508c3fe593096",
+  "import_executed": false,
+  "mode": "local_file_dry_run",
+  "network_accessed": false,
+  "operational_acquisition": "DENY",
+  "provenance": {
+    "attribution": "WSE.AM Yerevan Rent and Sale Index, November 2026",
+    "changes": "Canonical district mapping; separate published currencies; no conversion",
+    "dataset_version": "invented-v1",
+    "evaluated_on": "2026-11-21",
+    "expected_file_sha256": "2b6085422c02240e8280a0ffceb718168b1a2317ba2210da01c508c3fe593096",
+    "input_kind": "constructed_fixture",
+    "license_evidence_url": "https://wse.am/en/indeks-arendy-erevana/2026-11",
+    "license_id": "CC-BY-4.0",
+    "license_scope": "published_aggregate_only",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "observation_date": "2026-11-01",
+    "publication_date": "2026-11-02",
+    "publication_date_evidence": "invented-publication-evidence",
+    "schema_version": "wse-aggregate-csv-1.0.0",
+    "source": "wse_published_rental_aggregate",
+    "source_url": "https://wse.am/en/indeks-arendy-erevana/2026-11"
+  },
+  "real_training_eligible": false,
+  "reason_counts": {
+    "invalid_price": 1
+  },
+  "records": [
+    {
+      "material_sha256": "31ab7dc55cb812b51a6b1efd19fdb95bf69fe32079db3cf20d433ba467dadcac",
+      "outcome": "valid_for_preview",
+      "reason_codes": [],
+      "record": {
+        "currency": "AMD",
+        "district": "Ավան",
+        "median_monthly_rent": "123456.00",
+        "rent_period": "monthly",
+        "sample_count": 7,
+        "segment": "all",
+        "statistic": "median_asking_rent"
+      },
+      "source_line": 2
+    },
+    {
+      "material_sha256": null,
+      "outcome": "quarantined",
+      "reason_codes": [
+        "invalid_price"
+      ],
+      "record": null,
+      "source_line": 3
+    }
+  ],
+  "report_sha256": "8b471565f521714734a204c4f86b4ebffb1107bb951a20e8e6fc00e4ce54fdee",
+  "schema_version": "wse-aggregate-csv-1.0.0",
+  "uncertainty_available": false,
+  "upstream_csv_schema_verified": false
+}

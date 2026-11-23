@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "metro": [
+    {
+      "id": "local:metro:01",
+      "name": "Բարեկամություն",
+      "latitude": 40.19696,
+      "longitude": 44.4944
+    },
+    {
+      "id": "local:metro:02",
+      "name": "Մարշալ Բաղրամյան",
+      "latitude": 40.1915,
+      "longitude": 44.50773
+    },
+    {
+      "id": "local:metro:03",
+      "name": "Երիտասարդական",
+      "latitude": 40.18592,
+      "longitude": 44.51963
+    },
+    {
+      "id": "local:metro:04",
+      "name": "Հանրապետության հրապարակ",
+      "latitude": 40.17767,
+      "longitude": 44.51562
+    },
+    {
+      "id": "local:metro:05",
+      "name": "Զորավար Անդրանիկ",
+      "latitude": 40.17129,
+      "longitude": 44.51215
+    },
+    {
+      "id": "local:metro:06",
+      "name": "Սասունցի Դավիթ",
+      "latitude": 40.15473,
+      "longitude": 44.50712
+    },
+    {
+      "id": "local:metro:07",
+      "name": "Գործարանային",
+      "latitude": 40.14105,
+      "longitude": 44.4985
+    },
+    {
+      "id": "local:metro:08",
+      "name": "Շենգավիթ",
+      "latitude": 40.14503,
+      "longitude": 44.48551
+    },
+    {
+      "id": "local:metro:09",
+      "name": "Գարեգին Նժդեհի հրապարակ",
+      "latitude": 40.15019,
+      "longitude": 44.48243
+    },
+    {
+      "id": "local:metro:10",
+      "name": "Չարբախ",
+      "latitude": 40.14063,
+      "longitude": 44.47072
+    }
+  ],
+  "universities": [
+    {
+      "id": "osm:way:167949735",
+      "name": "\"Eurasia\" International University",
+      "latitude": 40.2084281,
+      "longitude": 44.5308978
+    },
+    {
+      "id": "osm:relation:16017332",
+      "name": "American University of Armenia",
+      "latitude": 40.1934329,
+      "longitude": 44.5039522
+    },
+    {
+      "id": "osm:way:133000055",
+      "name": "Armenian National Agrarian University",
+      "latitude": 40.1887137,
+      "longitude": 44.5217684
+    },
+    {
+      "id": "osm:way:168367917",
+      "name": "Armenian National Agrarian University",
+      "latitude": 40.1884969,
+      "longitude": 44.5224709
+    },
+    {
+      "id": "osm:way:997337669",
+      "name": "Armenian National Agrarian University",
+      "latitude": 40.1909609,
+      "longitude": 44.5256875
+    },
+    {
+      "id": "osm:way:1554294598",
+      "name": "Armenian National Agrarian University",
+      "latitude": 40.1889569,
+      "longitude": 44.5221118
+    },
+    {
+      "id": "osm:node:4377805893",
+      "name": "Armenian State Economics University",
+      "latitude": 40.1843016,
+      "longitude": 44.5247429
+    },
+    {
+      "id": "osm:way:1112724430",
+      "name": "Armenian State Pedagogical University after Khachatur Abovyan",
+      "latitude": 40.1738825,
+      "longitude": 44.5149789
+    },
+    {
+      "id": "osm:node:2318194683",
+      "name": "French University in Armenia",
+      "latitude": 40.2029508,
+      "longitude": 44.5293287
+    },
+    {
+      "id": "osm:way:49734480",
+      "name": "Hrachya Acharyan University",
+      "latitude": 40.1842508,
+      "longitude": 44.5224393
+    },
+    {
+      "id": "osm:node:6632971852",
+      "name": "Komitas State Conservatory of Yerevan",
+      "latitude": 40.1871311,
+      "longitude": 44.5169182
+    },
+    {
+      "id": "osm:way:397090291",
+      "name": "Mkhitar Gosh Armenian-Russian International University",
+      "latitude": 40.1881248,
+      "longitude": 44.464175
+    },
+    {
+      "id": "osm:relation:14884613",
+      "name": "National Polytechnic University of Armenia",
+      "latitude": 40.1914201,
+      "longitude": 44.5222302
+    },
+    {
+      "id": "osm:node:5018473374",
+      "name": "Northern University",
+      "latitude": 40.1748054,
+      "longitude": 44.5229236
+    },
+    {
+      "id": "osm:way:82692877",
+      "name": "Plekhanov Russian University of Economics",
+      "latitude": 40.1920935,
+      "longitude": 44.4763892
+    },
+    {
+      "id": "osm:node:4668675377",
+      "name": "Russian State University of Tourism and Service",
+      "latitude": 40.1861016,
+      "longitude": 44.5234777
+    },
+    {
+      "id": "osm:relation:15349086",
+      "name": "Russian-Armenian State University",
+      "latitude": 40.2106605,
+      "longitude": 44.5034111
+    },
+    {
+      "id": "osm:node:6687621320",
+      "name": "University of International Economic Relations",
+      "latitude": 40.1936578,
+      "longitude": 44.5331536
+    },
+    {
+      "id": "osm:node:4801780188",
+      "name": "University of Traditional Medicine",
+      "latitude": 40.2198589,
+      "longitude": 44.5630985
+    },
+    {
+      "id": "osm:node:7469512392",
+      "name": "Yerevan Agricultural University",
+      "latitude": 40.210737,
+      "longitude": 44.4748862
+    },
+    {
+      "id": "osm:way:503931139",
+      "name": "Yerevan Branch of Lomonosov Moscow State University",
+      "latitude": 40.1730406,
+      "longitude": 44.5229004
+    },
+    {
+      "id": "osm:node:2269341279",
+      "name": "Yerevan State Institute of Theatre and Cinematography",
+      "latitude": 40.1824663,
+      "longitude": 44.5062495
+    },
+    {
+      "id": "osm:way:488241361",
+      "name": "Yerevan State Medical University",
+      "latitude": 40.1883236,
+      "longitude": 44.5258467
+    },
+    {
+      "id": "osm:way:492129643",
+      "name": "Yerevan State University",
+      "latitude": 40.1815723,
+      "longitude": 44.526432
+    },
+    {
+      "id": "osm:node:6900016998",
+      "name": "Yerevan branch of Ternopl National Economic University",
+      "latitude": 40.2225208,
+      "longitude": 44.5532783
+    },
+    {
+      "id": "osm:node:10180991834",
+      "name": "Ճարտարապետության և շինարարության Հայաստանի ազգային համալսարան",
+      "latitude": 40.1910009,
+      "longitude": 44.5232765
+    }
+  ],
+  "city_center": {
+    "id": "local:center:republic-square",
+    "name": "Republic Square",
+    "latitude": 40.1776,
+    "longitude": 44.5126
+  },
+  "provenance": {
+    "metro": "Existing backend/app/services/location_analyzer.py constants; external provenance and survey date unknown.",
+    "city_center": "Existing CITY_CENTER constant in backend/app/services/location_analyzer.py; Republic Square representative point, not a boundary or official centroid.",
+    "universities": "Inspected subset of data/processed/yerevan_universities.json; scripts/fetch_universities.py queries OpenStreetMap amenity=university via Overpass, using node coordinates or way/relation centers. Snapshot acquisition date unknown.",
+    "university_input_sha256": "35a6c2b18bdae3e4a7533aad149b09732ab36274135b665c6a387ac69a447861",
+    "selection": "26 candidate points: university-named records plus conservatory, theatre institute and architecture university; excludes ambiguous faculties, academies, research facilities and incomplete institution labels. Runtime removes repeated normalized names deterministically. This is not a complete accredited institution inventory.",
+    "audit_manifest": "data/reference/yerevan_geography_v1.audit.json"
+  }
+}

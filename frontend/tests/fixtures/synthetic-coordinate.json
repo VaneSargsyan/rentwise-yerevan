@@ -1,0 +1,1485 @@
+{
+  "interior": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 20.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "synthetic_research_estimate",
+      "synthetic_district": "synthetic-district-alpha",
+      "model_district_category": "Արաբկիր",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 0.0,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 222.39,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 38.978,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": {
+        "outcome": "synthetic_research_estimate",
+        "estimated_monthly_rent_amd": 220530.51,
+        "currency": "AMD",
+        "selected_model": "linear_regression",
+        "model_version": "synthetic-research-1.0.0",
+        "feature_schema_version": "1.0.0",
+        "training_provenance": {
+          "kind": "synthetic_only",
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67"
+        },
+        "uncertainty_available": false,
+        "uncertainty_reason": "not_estimated",
+        "verified_fair_market_rent": false,
+        "missing_features": [],
+        "evaluation": {
+          "split": "GroupShuffleSplit",
+          "preprocessing_fit": "training_only",
+          "selection": "training_only_GroupKFold",
+          "train_records": 72,
+          "test_records": 24,
+          "train_groups": 72,
+          "test_groups": 24,
+          "baseline": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 84602.064167,
+            "rmse_amd": 91650.858095,
+            "r2": -0.027379,
+            "r2_reason": null
+          },
+          "selected": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 5865.126569,
+            "rmse_amd": 7053.937405,
+            "r2": 0.993914,
+            "r2_reason": null
+          },
+          "spatial_validation_available": false,
+          "real_world_accuracy_established": false
+        }
+      },
+      "district_statistics": {
+        "sample_size": 8,
+        "median_monthly_rent_per_sqm_amd": 3478.306787,
+        "monthly_rent_sample_stddev_amd": 79103.615604,
+        "rent_per_sqm_sample_stddev_amd": 632.895755,
+        "relative_rent_per_sqm_index": 98.93201,
+        "standard_deviation_ddof": 1,
+        "reason_codes": []
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "048a04aff1e3114ce1bdc3ba205560bcc080d363879d46a3abb1f0dcde3deee3",
+        "prepared_membership_sha256": "a63de0feb2154394be6a636eb19792f78e27c5eef6bc2ccdf1a5e5184513cd3c",
+        "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67",
+        "dependency_sha256": "89926b3f9241ae60c62669005119499900a2989d1af6b0ce9c878ba66abe5f53",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "university": {
+    "request": {
+      "latitude": 12.5,
+      "longitude": 20.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "synthetic_research_estimate",
+      "synthetic_district": "synthetic-district-alpha",
+      "model_district_category": "Արաբկիր",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 222.39,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 0.0,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 196.487,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": {
+        "outcome": "synthetic_research_estimate",
+        "estimated_monthly_rent_amd": 220530.51,
+        "currency": "AMD",
+        "selected_model": "linear_regression",
+        "model_version": "synthetic-research-1.0.0",
+        "feature_schema_version": "1.0.0",
+        "training_provenance": {
+          "kind": "synthetic_only",
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67"
+        },
+        "uncertainty_available": false,
+        "uncertainty_reason": "not_estimated",
+        "verified_fair_market_rent": false,
+        "missing_features": [],
+        "evaluation": {
+          "split": "GroupShuffleSplit",
+          "preprocessing_fit": "training_only",
+          "selection": "training_only_GroupKFold",
+          "train_records": 72,
+          "test_records": 24,
+          "train_groups": 72,
+          "test_groups": 24,
+          "baseline": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 84602.064167,
+            "rmse_amd": 91650.858095,
+            "r2": -0.027379,
+            "r2_reason": null
+          },
+          "selected": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 5865.126569,
+            "rmse_amd": 7053.937405,
+            "r2": 0.993914,
+            "r2_reason": null
+          },
+          "spatial_validation_available": false,
+          "real_world_accuracy_established": false
+        }
+      },
+      "district_statistics": {
+        "sample_size": 8,
+        "median_monthly_rent_per_sqm_amd": 3478.306787,
+        "monthly_rent_sample_stddev_amd": 79103.615604,
+        "rent_per_sqm_sample_stddev_amd": 632.895755,
+        "relative_rent_per_sqm_index": 98.93201,
+        "standard_deviation_ddof": 1,
+        "reason_codes": []
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "048a04aff1e3114ce1bdc3ba205560bcc080d363879d46a3abb1f0dcde3deee3",
+        "prepared_membership_sha256": "a63de0feb2154394be6a636eb19792f78e27c5eef6bc2ccdf1a5e5184513cd3c",
+        "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67",
+        "dependency_sha256": "89926b3f9241ae60c62669005119499900a2989d1af6b0ce9c878ba66abe5f53",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "beta": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 25.0,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "synthetic_research_estimate",
+      "synthetic_district": "synthetic-district-beta",
+      "model_district_category": "Կենտրոն",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 491.994,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 538.377,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 465.303,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": {
+        "outcome": "synthetic_research_estimate",
+        "estimated_monthly_rent_amd": 224285.74,
+        "currency": "AMD",
+        "selected_model": "linear_regression",
+        "model_version": "synthetic-research-1.0.0",
+        "feature_schema_version": "1.0.0",
+        "training_provenance": {
+          "kind": "synthetic_only",
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67"
+        },
+        "uncertainty_available": false,
+        "uncertainty_reason": "not_estimated",
+        "verified_fair_market_rent": false,
+        "missing_features": [],
+        "evaluation": {
+          "split": "GroupShuffleSplit",
+          "preprocessing_fit": "training_only",
+          "selection": "training_only_GroupKFold",
+          "train_records": 72,
+          "test_records": 24,
+          "train_groups": 72,
+          "test_groups": 24,
+          "baseline": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 84602.064167,
+            "rmse_amd": 91650.858095,
+            "r2": -0.027379,
+            "r2_reason": null
+          },
+          "selected": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 5865.126569,
+            "rmse_amd": 7053.937405,
+            "r2": 0.993914,
+            "r2_reason": null
+          },
+          "spatial_validation_available": false,
+          "real_world_accuracy_established": false
+        }
+      },
+      "district_statistics": {
+        "sample_size": 8,
+        "median_monthly_rent_per_sqm_amd": 3388.279836,
+        "monthly_rent_sample_stddev_amd": 95521.53892,
+        "rent_per_sqm_sample_stddev_amd": 446.040311,
+        "relative_rent_per_sqm_index": 96.371411,
+        "standard_deviation_ddof": 1,
+        "reason_codes": []
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "048a04aff1e3114ce1bdc3ba205560bcc080d363879d46a3abb1f0dcde3deee3",
+        "prepared_membership_sha256": "a63de0feb2154394be6a636eb19792f78e27c5eef6bc2ccdf1a5e5184513cd3c",
+        "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67",
+        "dependency_sha256": "89926b3f9241ae60c62669005119499900a2989d1af6b0ce9c878ba66abe5f53",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "disconnected": {
+    "request": {
+      "latitude": 16.5,
+      "longitude": 20.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "synthetic_research_estimate",
+      "synthetic_district": "synthetic-district-alpha",
+      "model_district_category": "Արաբկիր",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 667.17,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 444.78,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 639.941,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": {
+        "outcome": "synthetic_research_estimate",
+        "estimated_monthly_rent_amd": 220530.51,
+        "currency": "AMD",
+        "selected_model": "linear_regression",
+        "model_version": "synthetic-research-1.0.0",
+        "feature_schema_version": "1.0.0",
+        "training_provenance": {
+          "kind": "synthetic_only",
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67"
+        },
+        "uncertainty_available": false,
+        "uncertainty_reason": "not_estimated",
+        "verified_fair_market_rent": false,
+        "missing_features": [],
+        "evaluation": {
+          "split": "GroupShuffleSplit",
+          "preprocessing_fit": "training_only",
+          "selection": "training_only_GroupKFold",
+          "train_records": 72,
+          "test_records": 24,
+          "train_groups": 72,
+          "test_groups": 24,
+          "baseline": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 84602.064167,
+            "rmse_amd": 91650.858095,
+            "r2": -0.027379,
+            "r2_reason": null
+          },
+          "selected": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 5865.126569,
+            "rmse_amd": 7053.937405,
+            "r2": 0.993914,
+            "r2_reason": null
+          },
+          "spatial_validation_available": false,
+          "real_world_accuracy_established": false
+        }
+      },
+      "district_statistics": {
+        "sample_size": 8,
+        "median_monthly_rent_per_sqm_amd": 3478.306787,
+        "monthly_rent_sample_stddev_amd": 79103.615604,
+        "rent_per_sqm_sample_stddev_amd": 632.895755,
+        "relative_rent_per_sqm_index": 98.93201,
+        "standard_deviation_ddof": 1,
+        "reason_codes": []
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "048a04aff1e3114ce1bdc3ba205560bcc080d363879d46a3abb1f0dcde3deee3",
+        "prepared_membership_sha256": "a63de0feb2154394be6a636eb19792f78e27c5eef6bc2ccdf1a5e5184513cd3c",
+        "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67",
+        "dependency_sha256": "89926b3f9241ae60c62669005119499900a2989d1af6b0ce9c878ba66abe5f53",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "boundary": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 24.0,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "ambiguous_boundary",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [],
+      "reason_codes": [
+        "point_on_boundary_no_assignment"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "hole": {
+    "request": {
+      "latitude": 11.5,
+      "longitude": 21.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "outside_coverage",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [],
+      "reason_codes": [
+        "no_polygon_interior"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "outside": {
+    "request": {
+      "latitude": 15.0,
+      "longitude": 25.0,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "outside_coverage",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [],
+      "reason_codes": [
+        "no_polygon_interior"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "missing-provenance": {
+    "request": {
+      "latitude": 10.7,
+      "longitude": 20.7,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "insufficient_evidence",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "missing_coordinate_provenance"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "missing_coordinate_provenance"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "missing_coordinate_provenance"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [
+        "coordinate_provenance"
+      ],
+      "reason_codes": [
+        "missing_server_owned_synthetic_coordinate_provenance"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "missing-floor": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 20.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": null,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "synthetic_research_estimate",
+      "synthetic_district": "synthetic-district-alpha",
+      "model_district_category": "Արաբկիր",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 0.0,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 222.39,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 38.978,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": {
+        "outcome": "synthetic_research_estimate",
+        "estimated_monthly_rent_amd": 222730.66,
+        "currency": "AMD",
+        "selected_model": "linear_regression",
+        "model_version": "synthetic-research-1.0.0",
+        "feature_schema_version": "1.0.0",
+        "training_provenance": {
+          "kind": "synthetic_only",
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67"
+        },
+        "uncertainty_available": false,
+        "uncertainty_reason": "not_estimated",
+        "verified_fair_market_rent": false,
+        "missing_features": [
+          "floor"
+        ],
+        "evaluation": {
+          "split": "GroupShuffleSplit",
+          "preprocessing_fit": "training_only",
+          "selection": "training_only_GroupKFold",
+          "train_records": 72,
+          "test_records": 24,
+          "train_groups": 72,
+          "test_groups": 24,
+          "baseline": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 84602.064167,
+            "rmse_amd": 91650.858095,
+            "r2": -0.027379,
+            "r2_reason": null
+          },
+          "selected": {
+            "sample_size": 24,
+            "property_groups": 24,
+            "mae_amd": 5865.126569,
+            "rmse_amd": 7053.937405,
+            "r2": 0.993914,
+            "r2_reason": null
+          },
+          "spatial_validation_available": false,
+          "real_world_accuracy_established": false
+        }
+      },
+      "district_statistics": {
+        "sample_size": 8,
+        "median_monthly_rent_per_sqm_amd": 3478.306787,
+        "monthly_rent_sample_stddev_amd": 79103.615604,
+        "rent_per_sqm_sample_stddev_amd": 632.895755,
+        "relative_rent_per_sqm_index": 98.93201,
+        "standard_deviation_ddof": 1,
+        "reason_codes": []
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "048a04aff1e3114ce1bdc3ba205560bcc080d363879d46a3abb1f0dcde3deee3",
+        "prepared_membership_sha256": "a63de0feb2154394be6a636eb19792f78e27c5eef6bc2ccdf1a5e5184513cd3c",
+        "dataset_sha256": "02e3c945ad02f6bf3103e1a66d35b56e2ea185dd6f557e530ee3f9d46a6d3a67",
+        "dependency_sha256": "89926b3f9241ae60c62669005119499900a2989d1af6b0ce9c878ba66abe5f53",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [
+        "floor"
+      ],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "overlap": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 20.5,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "overlapping_districts",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "district_unresolved"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [],
+      "reason_codes": [
+        "multiple_district_interiors"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "small": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 25.0,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "insufficient_data",
+      "synthetic_district": "synthetic-district-beta",
+      "model_district_category": "Կենտրոն",
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": true,
+            "distance_km": 491.994,
+            "reference_id": "synthetic-metro-alpha",
+            "reference_name": "Invented metro representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": true,
+            "distance_km": 538.377,
+            "reference_id": "synthetic-university-alpha",
+            "reference_name": "Invented university representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          },
+          {
+            "feature": "city_center_distance",
+            "available": true,
+            "distance_km": 465.303,
+            "reference_id": "synthetic-center-alpha",
+            "reference_name": "Invented city_center representative",
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "synthetic_verified",
+            "reason_codes": []
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "synthetic_verified",
+        "geometry_status": "synthetic_verified",
+        "reference_status": "synthetic_verified",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": {
+        "sample_size": 1,
+        "median_monthly_rent_per_sqm_amd": 4270.67525,
+        "monthly_rent_sample_stddev_amd": null,
+        "rent_per_sqm_sample_stddev_amd": null,
+        "relative_rent_per_sqm_index": null,
+        "standard_deviation_ddof": 1,
+        "reason_codes": [
+          "insufficient_records_for_index"
+        ]
+      },
+      "asking_price_comparison": null,
+      "dependencies": {
+        "dataset_version": "synthetic-coordinate-cohort-1.0.0",
+        "membership_sha256": "2093931094e14d89a18d36a68cd27b5a11cc93dd6fee37e5821bbe3ffc75293c",
+        "prepared_membership_sha256": "f280a178313684acbce8b6929960624d709c92fc343f027861eeb3adb45b7cb2",
+        "dataset_sha256": "4abe79bb46bacf4f2cc7ee1403d3501191ec608ed9e0b7dfb5503437cc78f359",
+        "dependency_sha256": "b4b6bee2cf9f2bd47baed7f3ce4ef693f5759742ef0b8dce4eea8f7a7b301af6",
+        "boundary_version": "1.0.0",
+        "boundary_geometry_sha256": "3f45b11921958df81e60670713877613b3239d2070c079bd51219156a0934819",
+        "boundary_approval_sha256": "73d96622da935d0c3767181ca6bf8786f152c7c21fd78de632ddbf10ab905132",
+        "reference_version": "1.0.0",
+        "reference_approval_sha256": "7820812055688fb780cd803accfff0bb5b24cdd12386dd991ce1ea3d371070c4",
+        "statistics_version": 1,
+        "outlier_version": 1,
+        "evaluated_at": "2026-11-10T00:00:00.000000+00:00"
+      },
+      "missing_features": [],
+      "reason_codes": [
+        "synthetic_district_resolved",
+        "geography_not_used_as_model_predictors",
+        "insufficient_district_sample"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  },
+  "blocked": {
+    "request": {
+      "latitude": 10.5,
+      "longitude": 25.0,
+      "area_sqm": 60.0,
+      "rooms": 2,
+      "floor": 0,
+      "total_floors": 9
+    },
+    "response": {
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only",
+      "outcome": "blocked_dependency",
+      "synthetic_district": null,
+      "model_district_category": null,
+      "geographic_context": {
+        "features": [
+          {
+            "feature": "nearest_metro_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "dependencies_ineligible"
+            ]
+          },
+          {
+            "feature": "nearest_university_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "dependencies_ineligible"
+            ]
+          },
+          {
+            "feature": "city_center_distance",
+            "available": false,
+            "distance_km": null,
+            "reference_id": null,
+            "reference_name": null,
+            "unit": "km",
+            "method": "straight_line_haversine",
+            "earth_radius_km": 6371.0,
+            "rounding_decimals": 3,
+            "used_by_model": false,
+            "verification_status": "unavailable",
+            "reason_codes": [
+              "dependencies_ineligible"
+            ]
+          }
+        ],
+        "value_tier": "UnassessedLocationTier",
+        "value_tier_status": "uncalibrated_hypothesis_no_distance_thresholds",
+        "coordinate_status": "unavailable",
+        "geometry_status": "unavailable",
+        "reference_status": "unavailable",
+        "feature_schema_version": "1.0.0",
+        "ontology_version": "0.1.0"
+      },
+      "estimate": null,
+      "district_statistics": null,
+      "asking_price_comparison": null,
+      "dependencies": null,
+      "missing_features": [],
+      "reason_codes": [
+        "append_only_history_changed"
+      ],
+      "limitations": [
+        "invented_coordinates_and_district_mapping_only",
+        "distances_are_context_not_trained_predictors",
+        "synthetic_metrics_not_real_world_accuracy",
+        "no_spatial_generalization_or_uncertainty_claim",
+        "not_fair_market_valuation_or_fraud_detection"
+      ],
+      "operational_authorization": false,
+      "real_data_eligible": false,
+      "coordinate_valuation_enabled": false,
+      "verified_fair_market_rent": false,
+      "synthetic_coordinate_demo": true
+    }
+  }
+}

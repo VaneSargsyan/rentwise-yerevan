@@ -1,0 +1,22 @@
+{
+  "files": {
+    "backend/app/ingestion/wse_client.py": "fa77ff9e61e0736dbd6a323d1b8d25dcd5453e7e29894d29ea97118d8a58635b",
+    "backend/app/ingestion/wse_import_readiness.py": "ae9bef95beaeb9d569fb7c8beb0d9ab1a83e799a629c57b63481ea179794c1b3",
+    "backend/tests/test_wse_import_readiness.py": "69b94ccea943afc3372736284b8304c5229c899c7dec0ec05f91b4c2f1d4899c",
+    "docs/acceptance/step13_evidence/backend_focused.log": "ca9cb072bd427cefb9479380b5796e53e1374de9ced5d100e2c981c9ceb3f193",
+    "docs/acceptance/step13_evidence/backend_full.log": "0490bb3d9a9bdc88f8608979f9ee4873414e2e35fdd1273c6c30af4a528e60f8",
+    "docs/acceptance/step13_evidence/build.log": "42ee3c58f026e06c9004f4e98826f3f004d37e93a291fd57eeaf36c538a19c1d",
+    "docs/acceptance/step13_evidence/final_checks.json": "41b29914fece8e7f001e128aea27682f2b6e890170186cb6b2fd81eb0b256b67",
+    "docs/acceptance/step13_evidence/frontend_full.log": "bff1555fb6065f186a383be7a505ca4100eaa99beb4d125715c5a4cf90d7bd51",
+    "docs/acceptance/step13_evidence/lint.log": "3e95d5dff8cc528f1d7adf3d1c0ee0ad2176ef88737f23a87786258a462fc14d",
+    "docs/acceptance/step13_evidence/preview.json": "99a9c4bb5ae1d887fb824c3e59db27d99876711017f8a047cf38e9874995e953",
+    "docs/acceptance/step13_evidence/security.log": "5ee0645707f9c768de0423d607ed10c6122c506de7493d8f1987040d1b48a4fa",
+    "docs/acceptance/wse_permission_request.md": "516888ad1f253bf0dec598271df74ba0b8524c04c717e6ee5c8b0a0a838bf263",
+    "docs/acceptance/wse_real_data_readiness.md": "6310f905414b4c81d72491c108bc335310f5e40fc02f3374b79e123d422e6bf7",
+    "scripts/preview_wse_readiness.py": "24e3ac7ce4f396fe05efc4820883350c8a249889630c7b2b28452dbdfd4c1575"
+  },
+  "hash_algorithm": "SHA-256",
+  "schema_version": "1.0.0",
+  "self_excluded": true,
+  "step": 13
+}

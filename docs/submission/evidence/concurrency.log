@@ -1,0 +1,47 @@
+{"suite": "concurrency", "test_count": 40, "protected_database": "temporary_synthetic_stand_in", "skips_requested": 0}
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_different_concurrent_operations_serialize_or_refuse_safely (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+test_concurrent_same_operation_has_one_mutation (backend.tests.test_weekly_runner.WeeklyRunnerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.454s
+
+OK
+{"suite": "concurrency", "run": 40, "failures": 0, "errors": 0, "skipped": 0}

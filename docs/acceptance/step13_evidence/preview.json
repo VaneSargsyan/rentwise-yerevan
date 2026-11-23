@@ -1,0 +1,574 @@
+{
+  "input_kind": "synthetic_fixture",
+  "operational_authorization": false,
+  "reports": [
+    {
+      "batch_id": "synthetic-wse-valid-amd",
+      "completeness_verified": false,
+      "counts": {
+        "excluded": 0,
+        "quarantined": 1,
+        "rejected": 0
+      },
+      "database_accessed": false,
+      "import_executed": false,
+      "input_kind": "synthetic_fixture",
+      "mode": "report_only",
+      "network_accessed": false,
+      "operational_authorization": false,
+      "parser_contract_verified_live": false,
+      "rate_evidence_kind": null,
+      "real_data_eligible": false,
+      "reason_counts": {
+        "unverified_source_coordinates": 1
+      },
+      "records": [
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-valid-amd",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 0
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 0
+        }
+      ],
+      "report_sha256": "7b36070101930e07d888cd7e54066092e0c90ca0feeedb8c9671e49a34339b35",
+      "schema_version": "wse-normalized-proposal-1.0.0"
+    },
+    {
+      "batch_id": "synthetic-wse-usd-conversion",
+      "completeness_verified": false,
+      "counts": {
+        "excluded": 0,
+        "quarantined": 1,
+        "rejected": 0
+      },
+      "database_accessed": false,
+      "import_executed": false,
+      "input_kind": "synthetic_fixture",
+      "mode": "report_only",
+      "network_accessed": false,
+      "operational_authorization": false,
+      "parser_contract_verified_live": false,
+      "rate_evidence_kind": "synthetic_test_evidence",
+      "real_data_eligible": false,
+      "reason_counts": {
+        "unverified_source_coordinates": 1
+      },
+      "records": [
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": "2026-11-01",
+            "fx_rate": "400",
+            "fx_source": "https://api.cba.am/exchangerates.asmx",
+            "fx_unit": "1",
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 200000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "USD",
+            "original_price": "500",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-usd-conversion",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 0
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 0
+        }
+      ],
+      "report_sha256": "95666161b4dac3d729348feede830d9601ad4a122f4daa87f1d8944c20ec54fe",
+      "schema_version": "wse-normalized-proposal-1.0.0"
+    },
+    {
+      "batch_id": "synthetic-wse-missing-data",
+      "completeness_verified": false,
+      "counts": {
+        "excluded": 0,
+        "quarantined": 1,
+        "rejected": 2
+      },
+      "database_accessed": false,
+      "import_executed": false,
+      "input_kind": "synthetic_fixture",
+      "mode": "report_only",
+      "network_accessed": false,
+      "operational_authorization": false,
+      "parser_contract_verified_live": false,
+      "rate_evidence_kind": null,
+      "real_data_eligible": false,
+      "reason_counts": {
+        "invalid_or_missing_floor": 1,
+        "invalid_or_missing_latitude": 1,
+        "invalid_or_missing_longitude": 1,
+        "missing_coordinates": 1,
+        "nonpositive_area": 1,
+        "normalized_schema_invalid": 1,
+        "unsupported_or_missing_currency": 1,
+        "unverified_source_coordinates": 2
+      },
+      "records": [
+        {
+          "outcome": "rejected",
+          "reason_codes": [
+            "invalid_or_missing_floor",
+            "invalid_or_missing_latitude",
+            "invalid_or_missing_longitude",
+            "missing_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": null,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": null,
+            "listing_status": "active",
+            "longitude": null,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-missing-data",
+              "coordinate_status": "missing",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 0
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 0
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "unsupported_or_missing_currency",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": null,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": null,
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "2",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-missing-data",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 1
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 1
+        },
+        {
+          "outcome": "rejected",
+          "reason_codes": [
+            "nonpositive_area",
+            "normalized_schema_invalid",
+            "unverified_source_coordinates"
+          ],
+          "record": null,
+          "source_row_index": 2
+        }
+      ],
+      "report_sha256": "3d592fd95858467bb2a8846d3d181625d01d85f7f50753df4564af992ac70a16",
+      "schema_version": "wse-normalized-proposal-1.0.0"
+    },
+    {
+      "batch_id": "synthetic-wse-duplicates",
+      "completeness_verified": false,
+      "counts": {
+        "excluded": 0,
+        "quarantined": 4,
+        "rejected": 0
+      },
+      "database_accessed": false,
+      "import_executed": false,
+      "input_kind": "synthetic_fixture",
+      "mode": "report_only",
+      "network_accessed": false,
+      "operational_authorization": false,
+      "parser_contract_verified_live": false,
+      "rate_evidence_kind": null,
+      "real_data_eligible": false,
+      "reason_counts": {
+        "duplicate_source_id": 3,
+        "possible_duplicate_property": 4,
+        "unverified_source_coordinates": 4
+      },
+      "records": [
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "duplicate_source_id",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-duplicates",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 0
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 0
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "duplicate_source_id",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-duplicates",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 1
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 1
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "duplicate_source_id",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 300000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "300000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "1",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-duplicates",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 2
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 2
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "2",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-duplicates",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 3
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 3
+        }
+      ],
+      "report_sha256": "0e65f86b21b13a13779dc57adec81c4c9c954b95e687acab1be386c618996fa2",
+      "schema_version": "wse-normalized-proposal-1.0.0"
+    },
+    {
+      "batch_id": "synthetic-wse-scope-privacy",
+      "completeness_verified": false,
+      "counts": {
+        "excluded": 1,
+        "quarantined": 3,
+        "rejected": 0
+      },
+      "database_accessed": false,
+      "import_executed": false,
+      "input_kind": "synthetic_fixture",
+      "mode": "report_only",
+      "network_accessed": false,
+      "operational_authorization": false,
+      "parser_contract_verified_live": false,
+      "rate_evidence_kind": null,
+      "real_data_eligible": false,
+      "reason_counts": {
+        "missing_or_unsupported_long_term_evidence": 1,
+        "missing_or_unsupported_monthly_period": 1,
+        "nonallowlisted_source_fields_removed": 1,
+        "outside_active_yerevan_apartment_rental_scope": 1,
+        "possible_duplicate_property": 3,
+        "unverified_source_coordinates": 3
+      },
+      "records": [
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "missing_or_unsupported_long_term_evidence",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": null,
+          "source_row_index": 0
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "missing_or_unsupported_monthly_period",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": null,
+          "source_row_index": 1
+        },
+        {
+          "outcome": "quarantined",
+          "reason_codes": [
+            "nonallowlisted_source_fields_removed",
+            "possible_duplicate_property",
+            "unverified_source_coordinates"
+          ],
+          "record": {
+            "area_sqm": 60.0,
+            "authorization_reference": null,
+            "collected_at": "2026-11-01T12:01:00.000000+00:00",
+            "condition": null,
+            "district": "Արաբկիր",
+            "floor": 0,
+            "fx_date": null,
+            "fx_rate": null,
+            "fx_source": null,
+            "fx_unit": null,
+            "latitude": 40.201,
+            "listing_status": "active",
+            "longitude": 44.5,
+            "monthly_rent_amd": 250000.0,
+            "observed_at": "2026-11-01T12:00:00.000000+00:00",
+            "original_currency": "AMD",
+            "original_price": "250000",
+            "rent_period": "monthly",
+            "rental_term": "long_term",
+            "rooms": 2,
+            "schema_version": "wse-normalized-proposal-1.0.0",
+            "source": "wse",
+            "source_listing_id": "3",
+            "source_provenance": {
+              "availability_verified": false,
+              "batch_id": "synthetic-wse-scope-privacy",
+              "coordinate_status": "unverified",
+              "input_kind": "synthetic_fixture",
+              "property_ownership_verified": false,
+              "source_row_index": 2
+            },
+            "source_url": null,
+            "total_floors": 9
+          },
+          "source_row_index": 2
+        },
+        {
+          "outcome": "excluded",
+          "reason_codes": [
+            "outside_active_yerevan_apartment_rental_scope"
+          ],
+          "record": null,
+          "source_row_index": 3
+        }
+      ],
+      "report_sha256": "8b7006e7a778b237a9ed7b071f15cf17526c5253b4fef356fadd5d34351833ac",
+      "schema_version": "wse-normalized-proposal-1.0.0"
+    }
+  ]
+}

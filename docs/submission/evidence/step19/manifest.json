@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "9309c6b87c206871a6e3fed2ad7305c1a0a54363ce3ebad0f0a7b06a56d83d7f",
+  "artifact_members": 291,
+  "files": {
+    "backend/requirements.txt": "72fd7bfb07acd13cbde0776d89ff7190a0b396fcf4499d5ea558e70a55074048",
+    "backend/tests/test_submission_handoff.py": "63c7d0514e4c8b67d5b5c817fe4753bfdb26a55c0c5208f04e535af7a3d804df",
+    "docs/submission/README.md": "6a823b5f9188b157e6a6c460599135f32387d5c7b8257abdcd7e62132400c88a",
+    "docs/submission/architecture.md": "d06211374decc402c81b1306bab1db2354fb81a21c3d65e1ee6d9edecaa97b74",
+    "docs/submission/clean_install.md": "30bf8ff8f1486aa366875d4edb4c1b6b0a51211f813460a8c92f1e6a94d36a8e",
+    "docs/submission/evidence/step19/backend-startup.log": "94af681ebc2ac6ae2e3827230be0473c21ab903431f68b0f7bbfc1b34c4d97f3",
+    "docs/submission/evidence/step19/backend.log": "8cdca358739b29fa8563aa260935fec9da34a25fd8fe9fbf89c06911e8e9dd27",
+    "docs/submission/evidence/step19/bootstrap.log": "8b86a38c57c45562858131768cd90bed38567bd1dc103a86d3cb80ebbc0022c5",
+    "docs/submission/evidence/step19/build.log": "ad155a28d3c302a0a51a543c516332b19340471c0fe834d6c786277133fbbff3",
+    "docs/submission/evidence/step19/frontend-startup.log": "117a997dab8fd4e2946c53e895c1eb708814d669d1aa5c0a35bf4ced66a26049",
+    "docs/submission/evidence/step19/frontend.log": "7ae35d7e957db4c9fb0ed9639e38a4cf149813802427d1d8ff2c70c452cb2e9e",
+    "docs/submission/evidence/step19/http.log": "f8d27904799bc2f3b538aaeed1bdaac64c48a2c77d48a1147ff613e1e5ec09fb",
+    "docs/submission/evidence/step19/npm.log": "595202c7ddecc6decb2c66458c92cb430ad192da382b4c59e68538d549d8514f",
+    "docs/submission/evidence/step19/packaging-tests.log": "7ba600c131d14938fa296eb6eb208c575bf239a15b65439f37d0578df0fff9bf",
+    "docs/submission/evidence/step19/pip.log": "d1d4fe3dc9ca99cad38d3604d6bf51c77836f68e6b48b3af45d65af38ec297ab",
+    "docs/submission/evidence/step19/results.json": "dd9d50390ae68dc89565d87e253b4180818096ed81e299e4b75979450f15cbfb",
+    "docs/submission/handoff_manifest.md": "ec0bb6ca7b8a621c0a8ce92bdd6a5a57e1b14ffd2e1303d48286265ddb5a701d",
+    "docs/submission/limitations.md": "c2481abc8092c231c2647294afe7bc28617302b0809727c71f24d13bddddbb37",
+    "docs/submission/step19_verification.md": "5e5cc5718255afb52ceb7a496175e900196fab3fa3920ae1f37228d6b79dcf4d",
+    "frontend/package-lock.json": "d111c05108fcd332de380251d8bf2dc791cb72d2b466a1a121a9b088ad516de2",
+    "frontend/package.json": "8d5642323d930cdd7c26159649be53359aab10ceccfc5ebea301c7d9bbed30ef",
+    "scripts/bootstrap_submission.sh": "2e03291245222516514e7d4517fdb1448f09f32e75698826a0e8c36e23732780",
+    "scripts/build_submission_handoff.py": "27a1de6fc5ef26ee888e8adf8d608e6792f08e44dc79ca8e077b7592eaecd3ba"
+  },
+  "step": 19
+}

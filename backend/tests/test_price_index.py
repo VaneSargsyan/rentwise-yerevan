@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from backend.app.services.price_index import calculate_price_index
+from backend.app.services.listing_statistics import calculate_listing_statistics
 
 
 class TestPriceIndex(unittest.TestCase):
@@ -15,7 +15,7 @@ class TestPriceIndex(unittest.TestCase):
                 records,
                 columns=["district", "area_sqm", "monthly_rent_amd"]
             ).to_csv(path, index=False)
-            return calculate_price_index(path)
+            return calculate_listing_statistics(path)
 
     def test_valid_statistics(self):
         result = self.calculate([

@@ -1,553 +1,204 @@
-
-import { useEffect, useState } from "react";
-import "./App.css";
+import { useEffect, useLayoutEffect, useState } from "react";
 import ApartmentMap from "./components/ApartmentMap";
+import PublicListingsAvailability from "./components/PublicListingsAvailability.jsx";
 import PriceIndex from "./components/PriceIndex";
+import SyntheticResearch from "./components/SyntheticResearch.jsx";
+import { integrationLabels } from "./research/integrationLabels.js";
+import { productLabels, workspaceLinks } from "./research/productLabels.js";
+import { groupedViews, workspaceRoute } from "./research/workspaceNavigation.js";
+import "./App.css";
+import "./research/research.css";
 
-const API_URL = "http://127.0.0.1:8000/api/predict";
-
-const districts = [
-  "Kentron", "Arabkir", "Davtashen", "Ajapnyak",
-  "Nor Nork", "Shengavit", "Malatia-Sebastia",
-  "Erebuni", "Avan", "Kanaker-Zeytun",
-  "Nork-Marash", "Nubarashen"
-];
-
-const conditions = [
-  "designer_renovated",
-  "capital_renovated",
-  "euro_renovated"
-];
-
-const translations = {
-  hy: {
-    brand: "RentWise",
-    location: "ԵՐԵՎԱՆ · ՀԱՅԱՍՏԱՆ",
-    nav: "AI գնագնահատում",
-    badge: "ԽԵԼԱՑԻ ՎԱՐՁԱԿԱԼՈՒԹՅԱՆ ՎԵՐԼՈՒԾՈՒԹՅՈՒՆ",
-    hero1: "Իմացիր իրական արժեքը։",
-    hero2: "Վարձակալիր խելամիտ։",
-    description: "Գնահատիր Երևանի բնակարանների ամսական վարձավճարը՝ մեքենայական ուսուցման և անշարժ գույքի տվյալների օգնությամբ։",
-    feature1: "Մեքենայական ուսուցում",
-    feature2: "Երևանի վարչական շրջաններ",
-    feature3: "Արագ գնահատում",
-    details: "ԲՆԱԿԱՐԱՆԻ ՏՎՅԱԼՆԵՐ",
-    formTitle: "Պատմիր բնակարանի մասին",
-    formDescription: "Լրացրու տվյալները՝ ամսական վարձավճարի կանխատեսում ստանալու համար։",
-    district: "Վարչական շրջան",
-    area: "Մակերես (մ²)",
-    rooms: "Սենյակների քանակ",
-    floor: "Հարկ",
-    totalFloors: "Ընդհանուր հարկեր",
-    condition: "Բնակարանի վիճակ",
-    askingRent: "Պահանջվող ամսական վարձավճար (AMD)",
-    estimate: "Գնահատել վարձավճարը",
-    calculating: "Հաշվարկվում է...",
-    valuation: "ՎԱՐՁԱՎՃԱՐԻ ԳՆԱՀԱՏՈՒՄ",
-    emptyTitle: "Սկսիր բնակարանի գնահատումը",
-    emptyDescription: "Լրացրու բնակարանի տվյալները և սեղմիր գնահատման կոճակը՝ կանխատեսված վարձավճարը տեսնելու համար։",
-    estimatedRent: "ԿԱՆԽԱՏԵՍՎՈՂ ԱՄՍԱԿԱՆ ՎԱՐՁԱՎՃԱՐ",
-    priceComparison: "ԳՆԵՐԻ ՀԱՄԵՄԱՏՈՒԹՅՈՒՆ",
-    askingPrice: "Պահանջվող գին",
-    priceDifference: "Տարբերություն",
-    potentially_overpriced: "Հնարավոր գերագնահատում",
-    potentially_underpriced: "Հնարավոր թերագնահատում",
-    within_experimental_range: "Փորձնական միջակայքում",
-    perMonth: "ամսական · Երևան, Հայաստան",
-    notice: "Սա փորձնական ML գնահատում է։ Տվյալների բազան դեռ փոքր է, ուստի արդյունքը չի կարելի համարել շուկայական վստահելի գին։",
-    invalid: "Խնդրում ենք լրացնել բնակարանի ճիշտ տվյալներ։",
-    fetchError: "Չհաջողվեց կապ հաստատել սերվերի հետ։",
-    serverError: "Չհաջողվեց հաշվարկել վարձավճարը։",
-    intelligence: "RENTWISE ՎԵՐԼՈՒԾՈՒԹՅՈՒՆ",
-    powered: "Մեքենայական ուսուցում · Փորձնական գնահատումներ",
-    footer: "Ավելի խելամիտ վարձակալության որոշումների համար։",
-    districts: [
-      "Կենտրոն", "Արաբկիր", "Դավթաշեն", "Աջափնյակ",
-      "Նոր Նորք", "Շենգավիթ", "Մալաթիա-Սեբաստիա",
-      "Էրեբունի", "Ավան", "Քանաքեռ-Զեյթուն",
-      "Նորք-Մարաշ", "Նուբարաշեն"
-    ],
-    conditions: [
-      "Դիզայներական վերանորոգում",
-      "Կապիտալ վերանորոգում",
-      "Եվրովերանորոգում"
-    ]
-  },
-  en: {
-    brand: "RentWise",
-    location: "YEREVAN · ARMENIA",
-    nav: "AI Price Estimator",
-    badge: "SMART RENTAL ANALYTICS",
-    hero1: "Know the value.",
-    hero2: "Rent smarter.",
-    description: "Discover estimated monthly rental prices in Yerevan using machine learning and property data.",
-    feature1: "Machine Learning",
-    feature2: "Yerevan Districts",
-    feature3: "Instant Estimates",
-    details: "PROPERTY DETAILS",
-    formTitle: "Tell us about the apartment",
-    formDescription: "Enter the property information to generate a rental price estimate.",
-    district: "District",
-    area: "Area (m²)",
-    rooms: "Rooms",
-    floor: "Floor",
-    totalFloors: "Total Floors",
-    condition: "Apartment Condition",
-    askingRent: "Asking Monthly Rent (AMD)",
-    estimate: "Estimate Rental Price",
-    calculating: "Calculating...",
-    valuation: "RENTAL VALUATION",
-    emptyTitle: "Your estimate starts here",
-    emptyDescription: "Fill in the apartment details and click the estimate button to see the predicted monthly rental price.",
-    estimatedRent: "ESTIMATED MONTHLY RENT",
-    perMonth: "per month · Yerevan, Armenia",
-    notice: "Experimental ML estimate. The current dataset is small, so this value should not be treated as a reliable market price.",
-    invalid: "Please enter valid apartment details.",
-    fetchError: "Could not connect to the server.",
-    serverError: "Unable to calculate rental price.",
-    intelligence: "RENTWISE INTELLIGENCE",
-    powered: "Machine learning · Experimental estimates",
-    footer: "Built for smarter rental decisions.",
-    districts,
-    conditions: [
-      "Designer Renovated",
-      "Capital Renovated",
-      "Euro Renovated"
-    ]
-  },
-  ru: {
-    brand: "RentWise",
-    location: "ЕРЕВАН · АРМЕНИЯ",
-    nav: "AI-оценка аренды",
-    badge: "УМНАЯ АНАЛИТИКА АРЕНДЫ",
-    hero1: "Узнай реальную стоимость.",
-    hero2: "Арендуй разумно.",
-    description: "Оценивай ежемесячную аренду квартир в Ереване с помощью машинного обучения и данных о недвижимости.",
-    feature1: "Машинное обучение",
-    feature2: "Районы Еревана",
-    feature3: "Быстрая оценка",
-    details: "ДАННЫЕ КВАРТИРЫ",
-    formTitle: "Расскажи о квартире",
-    formDescription: "Укажи характеристики квартиры для расчёта примерной стоимости аренды.",
-    district: "Район",
-    area: "Площадь (м²)",
-    rooms: "Количество комнат",
-    floor: "Этаж",
-    totalFloors: "Всего этажей",
-    condition: "Состояние квартиры",
-    askingRent: "Запрашиваемая месячная аренда (AMD)",
-    estimate: "Оценить стоимость аренды",
-    calculating: "Расчёт...",
-    valuation: "ОЦЕНКА АРЕНДЫ",
-    emptyTitle: "Начни оценку квартиры",
-    emptyDescription: "Заполни данные квартиры и нажми кнопку, чтобы увидеть прогноз ежемесячной аренды.",
-    estimatedRent: "ПРОГНОЗ ЕЖЕМЕСЯЧНОЙ АРЕНДЫ",
-    perMonth: "в месяц · Ереван, Армения",
-    notice: "Это экспериментальная ML-оценка. Набор данных пока небольшой, поэтому результат нельзя считать надёжной рыночной ценой.",
-    invalid: "Пожалуйста, введи корректные данные квартиры.",
-    fetchError: "Не удалось подключиться к серверу.",
-    serverError: "Не удалось рассчитать стоимость аренды.",
-    intelligence: "АНАЛИТИКА RENTWISE",
-    powered: "Машинное обучение · Экспериментальные оценки",
-    footer: "Для более разумных решений об аренде.",
-    districts: [
-      "Кентрон", "Арабкир", "Давташен", "Ачапняк",
-      "Нор Норк", "Шенгавит", "Малатия-Себастия",
-      "Эребуни", "Аван", "Канакер-Зейтун",
-      "Норк-Мараш", "Нубарашен"
-    ],
-    conditions: [
-      "Дизайнерский ремонт",
-      "Капитальный ремонт",
-      "Евроремонт"
-    ]
-  }
-};
-
-const initialForm = {
-  district: "Arabkir",
-  area_sqm: "75",
-  rooms: "3",
-  floor: "5",
-  total_floors: "12",
-  condition: "designer_renovated",
-  asking_rent_amd: ""
-};
+const publicTools = new Set(['sr-estimate-title', 'map-context', 'sr-stat-title']);
+const languages = [["hy", "ՀՅ", "Հայերեն"], ["en", "EN", "English"], ["ru", "RU", "Русский"]];
 
 function App() {
+  const [mapMode3D, setMapMode3D] = useState(false);
+  const [selectedCoords, setSelectedCoords] = useState(null);
   const [language, setLanguage] = useState(() => {
     try {
       const saved = localStorage.getItem("rentwise-language");
-      return translations[saved] ? saved : "hy";
+      return languages.some(([code]) => code === saved) ? saved : "hy";
     } catch {
       return "hy";
     }
   });
-
-  const [form, setForm] = useState(initialForm);
-  const [prediction, setPrediction] = useState(null);
-  const [submittedForm, setSubmittedForm] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const t = translations[language];
+  const [navigation, setNavigation] = useState(() => {
+    const current = workspaceRoute(window.location.hash);
+    return { current, visited: [current.view] };
+  });
+  const { current, visited } = navigation;
+  const ui = integrationLabels[language];
+  const copy = productLabels[language];
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = "RentWise Yerevan";
-
     try {
       localStorage.setItem("rentwise-language", language);
     } catch {
-      return;
+      // The selected language still works when browser storage is unavailable.
     }
   }, [language]);
 
-  const updateField = (field, value) => {
-    setForm((previous) => ({ ...previous, [field]: value }));
-    setPrediction(null);
-    setSubmittedForm(null);
-    setError("");
-  };
+  useEffect(() => {
+    function followHash() {
+      const next = workspaceRoute(window.location.hash);
+      setNavigation(previous => ({
+        current: next,
+        visited: previous.visited.includes(next.view) ? previous.visited : [...previous.visited, next.view],
+      }));
+    }
+    window.addEventListener("hashchange", followHash);
+    return () => window.removeEventListener("hashchange", followHash);
+  }, []);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    const payload = {
-      district: form.district,
-      area_sqm: Number(form.area_sqm),
-      rooms: Number(form.rooms),
-      floor: Number(form.floor),
-      total_floors: Number(form.total_floors),
-      condition: form.condition
-    };
-
-    if (
-      !form.area_sqm ||
-      !form.rooms ||
-      !form.floor ||
-      !form.total_floors ||
-      !Number.isFinite(payload.area_sqm) ||
-      payload.area_sqm <= 0 ||
-      !Number.isInteger(payload.rooms) ||
-      payload.rooms < 1 ||
-      !Number.isInteger(payload.floor) ||
-      payload.floor < 0 ||
-      !Number.isInteger(payload.total_floors) ||
-      payload.total_floors < 1 ||
-      payload.floor > payload.total_floors
-    ) {
-      setError("invalid");
+  useLayoutEffect(() => {
+    if (!current.anchor) {
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
-
-    setLoading(true);
-    setError("");
-    setPrediction(null);
-
-    try {
-      const askingRent = form.asking_rent_amd.trim();
-      const hasAskingRent = askingRent !== "";
-
-      if (
-        hasAskingRent &&
-        (!Number.isSafeInteger(Number(askingRent)) || Number(askingRent) <= 0)
-      ) {
-        setError("invalid");
-        setLoading(false);
-        return;
-      }
-
-      const endpoint = hasAskingRent
-        ? "http://127.0.0.1:8000/api/analyze-price"
-        : API_URL;
-
-      const requestPayload = hasAskingRent
-        ? { ...payload, asking_rent_amd: Number(askingRent) }
-        : payload;
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestPayload)
-      });
-
-      if (!response.ok) {
-        throw new Error("serverError");
-      }
-
-      const data = await response.json();
-
-      if (!Number.isFinite(data.predicted_rent_amd)) {
-        throw new Error("serverError");
-      }
-
-      setPrediction(data);
-      setSubmittedForm({ ...form });
-    } catch (err) {
-      setError(err instanceof TypeError ? "fetchError" : "serverError");
-    } finally {
-      setLoading(false);
+    const target = document.getElementById(current.anchor);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    if (["real-listing-data", "published-aggregates", "price-index", "sr-result-title", "how-it-works"].includes(current.anchor)) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-  };
+  }, [current]);
 
-  const districtName = (value) => {
-    const index = districts.indexOf(value);
-    return index >= 0 ? t.districts[index] : value;
-  };
-
-  const formattedPrice = prediction
-    ? new Intl.NumberFormat(
-        language === "hy" ? "hy-AM" : language === "ru" ? "ru-RU" : "en-US"
-      ).format(prediction.predicted_rent_amd)
-    : "";
+  const groupIndex = workspaceLinks.findIndex(link => link.id === current.group);
+  const subviews = groupedViews[current.group];
+  const subviewLabel = id => ui.links.find(([target]) => target === id)?.[1];
+  const overview = current.view === "overview";
 
   return (
     <div className="app">
-      <header className="navbar">
-        <a className="brand" href="/">
-          <span className="brand-icon">R</span>
-          <span>Rent<span className="brand-accent">Wise</span></span>
-        </a>
-
-        <span className="nav-label">{t.location}</span>
-
-        <div className="nav-actions">
-          <span className="nav-status">
-            <span className="status-dot"></span>
-            {t.nav}
-          </span>
-
-          <div className="language-switcher" aria-label="Language">
-            {["hy", "en", "ru"].map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                className={language === lang ? "lang-btn active" : "lang-btn"}
-                onClick={() => setLanguage(lang)}
-                aria-pressed={language === lang}
-              >
-                {lang === "hy" ? "ՀՅ" : lang.toUpperCase()}
-              </button>
+      <a className="integration-skip" href="#main-content" onClick={event => {
+        if (!overview) {
+          event.preventDefault();
+          document.getElementById("main-content").focus();
+        }
+      }}>{ui.skip}</a>
+      <header className="app-header">
+        <div className="navbar">
+          <a className="brand" href="#main-content">
+            <span className="brand-icon" aria-hidden="true">R</span>
+            <span>Rent<span className="brand-accent">Wise</span><small>YEREVAN</small></span>
+          </a>
+          <div className="language-switcher" role="group" aria-label={ui.language}>
+            {languages.map(([code, short, name]) => (
+              <button key={code} type="button" lang={code} aria-label={name}
+                className={language === code ? "lang-btn active" : "lang-btn"}
+                onClick={() => setLanguage(code)} aria-pressed={language === code}>{short}</button>
             ))}
           </div>
         </div>
+        <nav className="integration-nav" aria-label={ui.navigation}>
+          <a href="#main-content" aria-current={overview ? "page" : undefined}>{copy.overview}</a>
+          <a href="#real-listing-data">{copy.exploreMarket}</a>
+          <a href="#how-it-works">{copy.howWorks}</a>
+          <a href="/research-demo/">RentWise Lab</a>
+          {workspaceLinks.map(({ id }, index) => publicTools.has(id) && (
+            <a key={id} href={id === "sr-stat-title" ? "#published-aggregates" : id === "sr-estimate-title" ? "#rw-real-estimator" : id === "map-context" ? "#rw-unified-map" : `#${id}`} aria-current={current.group === id ? "page" : undefined}>
+              {copy.navigation[index]}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <main className="main">
-        <section className="hero">
-          <div className="hero-badge">
-            <span className="badge-dot"></span>
-            {t.badge}
-          </div>
-
-          <h1>
-            {t.hero1}
-            <br />
-            <span>{t.hero2}</span>
-          </h1>
-
-          <p className="hero-description">{t.description}</p>
-
-          <div className="hero-features">
-            <span>✦ {t.feature1}</span>
-            <span>✦ {t.feature2}</span>
-            <span>✦ {t.feature3}</span>
-          </div>
-        </section>
-
-        <section className="workspace">
-          <div className="form-card">
-            <div className="card-header">
-              <div>
-                <span className="section-label">{t.details}</span>
-                <h2>{t.formTitle}</h2>
-                <p>{t.formDescription}</p>
+      <main className="main" id="main-content" tabIndex={-1}>
+        <div hidden={!overview}>
+          <section className="hero" aria-labelledby="hero-title">
+            <div className="hero-content">
+              <p className="nav-label">{copy.location}</p>
+              <h1 id="hero-title">{copy.headline}<span>{copy.headlineAccent}</span></h1>
+              <p className="hero-description">{copy.description}</p>
+              <div className="hero-actions">
+                <a className="hero-action" href="#rw-real-estimator">{copy.estimateAction}<span aria-hidden="true">↗</span></a>
+                <a className="hero-action hero-action-secondary" href="#rw-unified-map">{copy.mapAction}</a>
               </div>
-              <span className="step-number">01 / 02</span>
+              <p className="hero-features"><span aria-hidden="true" />{copy.demo}</p>
             </div>
+          </section>
 
-            <form onSubmit={handleSubmit}>
-              <div className="field">
-                <label htmlFor="district">{t.district}</label>
-                <select
-                  id="district"
-                  value={form.district}
-                  onChange={(e) => updateField("district", e.target.value)}
-                >
-                  {districts.map((district, index) => (
-                    <option key={district} value={district}>
-                      {t.districts[index]}
-                    </option>
-                  ))}
-                </select>
-              </div>
+          <section className="workspace-overview" aria-labelledby="workspace-title">
+            <h2 id="workspace-title">{copy.workspace}</h2>
+            <nav className="workspace-grid" aria-labelledby="workspace-title">
+              {workspaceLinks.map(({ id, mark }, index) => publicTools.has(id) && (
+                <a className="workspace-link" key={id} href={id === "sr-stat-title" ? "#published-aggregates" : id === "sr-estimate-title" ? "#rw-real-estimator" : id === "map-context" ? "#rw-unified-map" : `#${id}`}>
+                  <span className="workspace-icon" aria-hidden="true">{mark}</span>
+                  <span><strong>{copy.tools[index][0]}</strong><small>{copy.tools[index][1]}</small></span>
+                  <span className="workspace-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+          </section>
 
-              <div className="field-grid">
-                {[
-                  ["area_sqm", "area", "0.1", "0.1"],
-                  ["rooms", "rooms", "1", "1"],
-                  ["floor", "floor", "1", "0"],
-                  ["total_floors", "totalFloors", "1", "1"]
-                ].map(([key, label, step, min]) => (
-                  <div className="field" key={key}>
-                    <label htmlFor={key}>{t[label]}</label>
-                    <input
-                      id={key}
-                      type="number"
-                      min={min}
-                      step={step}
-                      required
-                      value={form[key]}
-                      onChange={(e) => updateField(key, e.target.value)}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="field">
-                <label htmlFor="condition">{t.condition}</label>
-                <select
-                  id="condition"
-                  value={form.condition}
-                  onChange={(e) => updateField("condition", e.target.value)}
-                >
-                  {conditions.map((condition, index) => (
-                    <option key={condition} value={condition}>
-                      {t.conditions[index]}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-
-              <div className="field">
-                <label htmlFor="asking_rent_amd">{t.askingRent}</label>
-                <input
-                  id="asking_rent_amd"
-                  type="number"
-                  min="1"
-                  step="1"
-                  placeholder="450000"
-                  value={form.asking_rent_amd}
-                  onChange={(e) => updateField("asking_rent_amd", e.target.value)}
-                />
-              </div>
-
-              {error && (
-                <div className="error-message" role="alert">
-                  {t[error]}
-                </div>
-              )}
-
-              <button
-                className="estimate-button"
-                type="submit"
-                disabled={loading}
-              >
-                {loading ? t.calculating : t.estimate}
-                <span aria-hidden="true">→</span>
-              </button>
-            </form>
+          <section id="how-it-works" tabIndex={-1} className="integration-notice">
+            <h2>{copy.howWorks}</h2><p>{copy.howSummary}</p>
+            <a href="/research-demo/">RentWise Lab</a>
+          </section>
+          <div className="source-grid">
+            <section id="real-listing-data" tabIndex={-1} aria-labelledby="real-listing-data-title" className="integration-notice">
+              <h2 id="real-listing-data-title">{ui.realDataTitle}</h2>
+              <PublicListingsAvailability language={language} fallback={ui.realDataUnavailable} externalCoords={selectedCoords} />
+              <a href="https://wse.am/snyat/kvartiru/erevan" target="_blank" rel="noopener noreferrer">WSE.AM · {copy.rentalCatalog} ↗</a>
+            </section>
+            <section id="published-aggregates" tabIndex={-1} aria-label={ui.published}><PriceIndex language={language} blocked /></section>
           </div>
+        </div>
 
-          <div className="result-card">
-            <div className="result-header">
-              <span className="section-label">{t.valuation}</span>
-              <span className="step-number">02 / 02</span>
-            </div>
-
-            {prediction && submittedForm ? (
-              <div className="result-content">
-                <div className="result-symbol">✦</div>
-
-                <span className="result-caption">
-                  {t.estimatedRent}
-                </span>
-
-                <div className="price">
-                  {formattedPrice}
-                  <span> AMD</span>
-                </div>
-
-                <p className="price-subtitle">{t.perMonth}</p>
-
-
-                {prediction.status && (
-                  <div className={`price-comparison ${prediction.status}`}>
-                    <h3>{t.priceComparison}</h3>
-                    <div className="result-detail">
-                      <span>{t.askingPrice}</span>
-                      <strong>{new Intl.NumberFormat().format(prediction.asking_rent_amd)} AMD</strong>
-                    </div>
-                    <div className="result-detail">
-                      <span>{t.priceDifference}</span>
-                      <strong>
-                        {prediction.difference_amd > 0 ? "+" : ""}
-                        {new Intl.NumberFormat().format(prediction.difference_amd)} AMD
-                        {" ("}{prediction.difference_percent > 0 ? "+" : ""}
-                        {prediction.difference_percent}%{")"}
-                      </strong>
-                    </div>
-                    <div className="price-comparison-status">
-                      {t[prediction.status]}
-                    </div>
-                    <div className="model-notice">{t.notice}</div>
+        {!overview && <header className="feature-heading">
+          <h1>{copy.tools[groupIndex][0]}</h1>
+          <p>{copy.tools[groupIndex][1]}</p>
+          {subviews && <nav className="feature-subnav" aria-label={ui.sections}>
+            {subviews.map(id => <a key={id} href={id === "sr-stat-title" ? "#published-aggregates" : id === "sr-estimate-title" ? "#rw-real-estimator" : id === "map-context" ? "#rw-unified-map" : `#${id}`}
+              aria-current={current.view === id ? "page" : undefined}>{subviewLabel(id)}</a>)}
+          </nav>}
+        </header>}
+        {/* Keep visited views mounted so Back preserves form results, filters and map state. */}
+        {visited.filter(id => id !== "overview").map(id => (
+          <div key={id} hidden={current.view !== id} className="integrated-research">
+            {id === "map-context" ? (
+              <section id="map-context" tabIndex={-1} aria-label={ui.map}>
+                <p className="integration-notice map-reference">{ui.mapNotice}</p>
+                <div className="map-mode-card">
+                  <div className="map-mode-group" role="group" aria-label={copy.mapMode}>
+                    <button type="button" className={!mapMode3D ? "map-mode-active" : ""} onClick={() => setMapMode3D(false)} aria-pressed={!mapMode3D}>2D</button>
+                    <button type="button" className={mapMode3D ? "map-mode-active" : ""} onClick={() => setMapMode3D(true)} aria-pressed={mapMode3D}>3D</button>
                   </div>
-                )}
-
-                <div className="result-divider"></div>
-
-                <div className="result-detail">
-                  <span>{t.district}</span>
-                  <strong>{districtName(submittedForm.district)}</strong>
+                  <p id="map-mode-note">
+                    {mapMode3D
+                      ? (language === "hy" ? "3D ռելիեֆային և հեռանկարային տեսքը միացված է (Երևանի բարձրությունների քարտեզ)։" : language === "ru" ? "Включён 3D-рельеф и перспективный режим карты Еревана." : "3D terrain & perspective tilt mode active for Yerevan.")
+                      : (language === "hy" ? "Ստանդարտ 2D քարտեզ։ Սեղմեք 3D՝ ռելիեֆային և հեռանկարային տեսքի համար։" : language === "ru" ? "Стандартная 2D-карта. Нажмите 3D для рельефного режима." : "Standard 2D map. Switch to 3D for terrain & perspective view.")}
+                  </p>
                 </div>
-
-                <div className="result-detail">
-                  <span>{t.area}</span>
-                  <strong>{submittedForm.area_sqm} մ²</strong>
+                <div className={mapMode3D ? "rw-map-3d-stage" : ""}>
+                  <ApartmentMap language={language} active={current.view === id} mode3d={mapMode3D} onSelectLocation={setSelectedCoords} />
                 </div>
-
-                <div className="result-detail">
-                  <span>{t.rooms}</span>
-                  <strong>{submittedForm.rooms}</strong>
-                </div>
-
-                <div className="result-detail">
-                  <span>{t.floor}</span>
-                  <strong>
-                    {submittedForm.floor} / {submittedForm.total_floors}
-                  </strong>
-                </div>
-
-                <div className="model-notice">{t.notice}</div>
-              </div>
+                <aside className="integration-notice map-valuation-link">
+                  <a href="#rw-real-estimator">
+                    {language === "hy" ? "Հաշվել ընտրված կետի իրական արդար գինը (WSE.AM ML) ↗" : language === "ru" ? "Рассчитать справедливую цену для выбранной точки ↗" : "Calculate real ML fair rent for selected coordinates ↗"}
+                  </a>
+                  <p>
+                    {selectedCoords
+                      ? `${selectedCoords.latitude.toFixed(5)}, ${selectedCoords.longitude.toFixed(5)} — ${language === "hy" ? "կոորդինատները ավտոմատ փոխանցվել են իրական գնահատիչին։" : language === "ru" ? "координаты переданы в калькулятор." : "coordinates synced to real valuation estimator."}`
+                      : (language === "hy" ? "Նշեք կետ քարտեզի վրա՝ կոորդինատները ավտոմատ կփոխանցվեն իրական WSE.AM գնահատիչին։" : language === "ru" ? "Выберите точку на карте, чтобы передать координаты в калькулятор." : "Click any point on the map to sync coordinates with the real WSE.AM estimator.")}
+                  </p>
+                </aside>
+              </section>
             ) : (
-              <div className="empty-result">
-                <div className="empty-icon">⌁</div>
-                <h3>{t.emptyTitle}</h3>
-                <p>{t.emptyDescription}</p>
-
-                <div className="empty-decoration">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
+              <SyntheticResearch embedded language={language} view={id} />
             )}
           </div>
-        </section>
-<ApartmentMap language={language} />
-        <div className="bottom-note">
-          <span>{t.intelligence}</span>
-          <p>{t.powered}</p>
-        </div>
-        <PriceIndex language={language} />
-</main>
+        ))}
+      </main>
 
       <footer className="footer">
         <span>© 2026 RentWise Yerevan</span>
-        <span>{t.footer}</span>
+        <span className="bottom-note">{copy.demo}</span>
       </footer>
     </div>
   );

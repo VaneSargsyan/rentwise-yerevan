@@ -1,0 +1,20 @@
+{
+  "backend_tests": 986,
+  "cross_origin_journal_http": 403,
+  "failures": 0,
+  "frontend_tests": 262,
+  "integrated_root_http": 200,
+  "isolated_entry_http": 200,
+  "lint_warnings": 10,
+  "manual_browser_verified": false,
+  "new_backend_tests": 3,
+  "new_frontend_tests": 14,
+  "operational_acquisition": "DENY",
+  "production_build": "passed",
+  "real_csv_accessed": false,
+  "separate_service_proxy_checks": "passed",
+  "services_stopped": true,
+  "skips": 0,
+  "step": 21,
+  "unavailable_amenities_http": 404
+}

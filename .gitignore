@@ -67,3 +67,16 @@ data/processed/amenity_name_overrides_additional.json
 
 # Frontend amenity translations - publication review pending
 frontend/src/data/amenity_name_overrides.json
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Local WSE/CBA source evidence and ingestion review reports
+data/raw/wse_api_*.json
+data/raw/cba_rate_*.xml
+data/processed/wse_ingestion_*.json
+
+# Mutable synthetic review journal; initialize/seed explicitly, never commit.
+data/research/

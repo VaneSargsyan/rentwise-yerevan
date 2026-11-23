@@ -1,0 +1,69 @@
+COMMAND: backend/venv/bin/python -B scripts/run_offline_tests.py --suite acceptance (initial harness)
+EXIT_CODE: 1
+OUTPUT: normalized captured stdout/stderr; personal paths removed
+
+{"suite": "acceptance", "test_count": 5, "protected_database": "temporary_synthetic_stand_in", "skips_requested": 0}
+test_actual_app_openapi_routes_and_uninitialized_readiness (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... ok
+test_eight_features_and_persistent_lifecycle_end_to_end (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... Synthetic review store unavailable or request refused. No external data was accessed.
+FAIL
+test_negative_http_boundaries_and_sanitized_errors (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... Synthetic review store unavailable or request refused. No external data was accessed.
+FAIL
+test_partial_failed_snapshots_and_review_revision_conflicts (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... Synthetic review store unavailable or request refused. No external data was accessed.
+FAIL
+test_recovery_reconciliation_and_explicit_unresolved_evidence (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... Synthetic review store unavailable or request refused. No external data was accessed.
+FAIL
+
+======================================================================
+FAIL: test_eight_features_and_persistent_lifecycle_end_to_end (backend.tests.test_synthetic_acceptance.SyntheticAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./backend/tests/test_synthetic_acceptance.py", line 78, in test_eight_features_and_persistent_lifecycle_end_to_end
+    self.initialize();c=self.client()
+  File "./backend/tests/test_synthetic_acceptance.py", line 53, in initialize
+    for op in ('init','seed'):self.cli(entry,['--db',str(path),op])
+  File "./backend/tests/test_synthetic_acceptance.py", line 50, in cli
+    self.assertEqual(code,0,capture.getvalue());return json.loads(capture.getvalue())
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_negative_http_boundaries_and_sanitized_errors (backend.tests.test_synthetic_acceptance.SyntheticAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./backend/tests/test_synthetic_acceptance.py", line 150, in test_negative_http_boundaries_and_sanitized_errors
+    self.initialize();c=self.client()
+  File "./backend/tests/test_synthetic_acceptance.py", line 53, in initialize
+    for op in ('init','seed'):self.cli(entry,['--db',str(path),op])
+  File "./backend/tests/test_synthetic_acceptance.py", line 50, in cli
+    self.assertEqual(code,0,capture.getvalue());return json.loads(capture.getvalue())
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_partial_failed_snapshots_and_review_revision_conflicts (backend.tests.test_synthetic_acceptance.SyntheticAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./backend/tests/test_synthetic_acceptance.py", line 138, in test_partial_failed_snapshots_and_review_revision_conflicts
+    self.initialize();c=self.client();rid=self.ok(c.get(PREFIX+'/outlier-reviews'))['reviews'][0]['id'];url=PREFIX+'/outlier-reviews/'+rid
+  File "./backend/tests/test_synthetic_acceptance.py", line 53, in initialize
+    for op in ('init','seed'):self.cli(entry,['--db',str(path),op])
+  File "./backend/tests/test_synthetic_acceptance.py", line 50, in cli
+    self.assertEqual(code,0,capture.getvalue());return json.loads(capture.getvalue())
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_recovery_reconciliation_and_explicit_unresolved_evidence (backend.tests.test_synthetic_acceptance.SyntheticAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./backend/tests/test_synthetic_acceptance.py", line 122, in test_recovery_reconciliation_and_explicit_unresolved_evidence
+    self.initialize()
+  File "./backend/tests/test_synthetic_acceptance.py", line 53, in initialize
+    for op in ('init','seed'):self.cli(entry,['--db',str(path),op])
+  File "./backend/tests/test_synthetic_acceptance.py", line 50, in cli
+    self.assertEqual(code,0,capture.getvalue());return json.loads(capture.getvalue())
+AssertionError: 1 != 0 : 
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.182s
+
+FAILED (failures=4)
+ACCEPTANCE {"case": "startup_openapi", "path_count": 14, "http_operation_count": 15, "health_status": 404, "uninitialized_storage_status": 503, "automatic_initialization": false}
+{"suite": "acceptance", "run": 5, "failures": 4, "errors": 0, "skipped": 0}

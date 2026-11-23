@@ -1,0 +1,4 @@
+Step 12 supported browser connection attempt: No browser is available
+No browser/dependency installation or live server launch performed.
+Mounted UI, viewport, keyboard and screen-reader evidence remains NOT VERIFIED.
+Existing manual protocol: docs/acceptance/browser_accessibility_checklist.md

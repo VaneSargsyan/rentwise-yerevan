@@ -1,127 +1,95 @@
-import json
-from pathlib import Path
+"""Bounded amenity searches over an explicitly supplied, verified coverage provider."""
+from asyncio import TimeoutError as AsyncTimeoutError, wait_for
+from collections.abc import Mapping
+import logging
+from typing import Awaitable, Callable, Literal, Optional
+
+from pydantic import BaseModel, Field
+
+from ..map_contracts import Coordinates
 from .location_analyzer import calculate_distance
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-SCHOOLS_FILE = BASE_DIR / "data/processed/yerevan_schools.json"
+Category = Literal["schools", "kindergartens", "pharmacies", "universities"]
+CATEGORIES = ("schools", "kindergartens", "pharmacies", "universities")
+RADIUS_KM = 2
+RESULT_LIMIT = 5
+LOGGER = logging.getLogger(__name__)
 
 
-def find_nearby_schools(latitude, longitude, radius=2000):
-    if not SCHOOLS_FILE.exists():
-        raise FileNotFoundError("Schools dataset not found")
-
-    with SCHOOLS_FILE.open("r", encoding="utf-8") as file:
-        schools = json.load(file)
-
-    nearby = []
-
-    for school in schools:
-        distance_km = calculate_distance(
-            latitude,
-            longitude,
-            school["latitude"],
-            school["longitude"]
-        )
-
-        if distance_km * 1000 <= radius:
-            nearby.append({
-                **school,
-                "distance_km": round(distance_km, 3)
-            })
-
-    nearby.sort(key=lambda school: school["distance_km"])
-
-    return nearby[:5]
-
-KINDERGARTENS_FILE = BASE_DIR / "data/processed/yerevan_kindergartens.json"
+class AmenityPoint(Coordinates):
+    id: str = Field(min_length=1, max_length=120, pattern=r"\S")
+    name: str = Field(min_length=1, max_length=240, pattern=r"\S")
+    names: dict[Literal["hy", "en", "ru"], str] = Field(default_factory=dict)
 
 
-def find_nearby_kindergartens(latitude, longitude, radius=2000):
-    if not KINDERGARTENS_FILE.exists():
-        raise FileNotFoundError("Kindergartens dataset not found")
+class VerifiedCoverage(BaseModel):
+    """Provider attestation that the entire search radius is covered for the category."""
 
-    with KINDERGARTENS_FILE.open("r", encoding="utf-8") as file:
-        kindergartens = json.load(file)
-
-    nearby = []
-
-    for kindergarten in kindergartens:
-        distance_km = calculate_distance(
-            latitude,
-            longitude,
-            kindergarten["latitude"],
-            kindergarten["longitude"]
-        )
-
-        if distance_km * 1000 <= radius:
-            nearby.append({
-                **kindergarten,
-                "distance_km": round(distance_km, 3)
-            })
-
-    nearby.sort(key=lambda kindergarten: kindergarten["distance_km"])
-
-    return nearby[:5]
+    source: str = Field(min_length=1, max_length=240, pattern=r"\S")
+    points: tuple[AmenityPoint, ...]
 
 
-
-PHARMACIES_FILE = BASE_DIR / "data/processed/yerevan_pharmacies.json"
-
-
-def find_nearby_pharmacies(latitude, longitude, radius=2000):
-    if not PHARMACIES_FILE.exists():
-        raise FileNotFoundError("Pharmacies dataset not found")
-
-    with PHARMACIES_FILE.open("r", encoding="utf-8") as file:
-        pharmacies = json.load(file)
-
-    nearby = []
-
-    for pharmacy in pharmacies:
-        distance_km = calculate_distance(
-            latitude,
-            longitude,
-            pharmacy["latitude"],
-            pharmacy["longitude"]
-        )
-
-        if distance_km * 1000 <= radius:
-            nearby.append({
-                **pharmacy,
-                "distance_km": round(distance_km, 3)
-            })
-
-    nearby.sort(key=lambda pharmacy: pharmacy["distance_km"])
-
-    return nearby[:5]
+Provider = Callable[[Coordinates, tuple[Category, ...], int], Awaitable[Mapping[Category, VerifiedCoverage]]]
 
 
-UNIVERSITIES_FILE = BASE_DIR / "data/processed/yerevan_universities.json"
+class NearbyAmenity(AmenityPoint):
+    distance_km: float = Field(ge=0, le=RADIUS_KM)
 
 
-def find_nearby_universities(latitude, longitude, radius=2000):
-    if not UNIVERSITIES_FILE.exists():
-        raise FileNotFoundError("Universities dataset not found")
+class AmenityResult(BaseModel):
+    category: Category
+    status: Literal["success", "empty", "unavailable", "error"]
+    reason: Optional[Literal["no_verified_coverage", "provider_timeout", "provider_failed"]] = None
+    data_kind: Optional[Literal["verified"]] = None
+    source: Optional[str] = None
+    radius_km: Literal[2] = RADIUS_KM
+    distance_type: Literal["straight_line"] = "straight_line"
+    items: Optional[list[NearbyAmenity]] = None
 
-    with UNIVERSITIES_FILE.open("r", encoding="utf-8") as file:
-        universities = json.load(file)
 
-    nearby = []
+def nearby(category: Category, location: Coordinates, coverage: VerifiedCoverage) -> AmenityResult:
+    items = []
+    ids = set()
+    for point in coverage.points:
+        if point.id in ids:
+            raise ValueError("Duplicate amenity identity")
+        ids.add(point.id)
+        distance = calculate_distance(location.latitude, location.longitude, point.latitude, point.longitude)
+        if distance <= RADIUS_KM:
+            items.append(NearbyAmenity(**point.model_dump(), distance_km=distance))
+    items.sort(key=lambda item: (item.distance_km, item.id))
+    return AmenityResult(category=category, status="success" if items else "empty",
+                         data_kind="verified", source=coverage.source, items=items[:RESULT_LIMIT])
 
-    for university in universities:
-        distance_km = calculate_distance(
-            latitude,
-            longitude,
-            university["latitude"],
-            university["longitude"]
-        )
 
-        if distance_km * 1000 <= radius:
-            nearby.append({
-                **university,
-                "distance_km": distance_km
-            })
+async def lookup(location: Coordinates, categories: tuple[Category, ...], provider: Optional[Provider],
+                 *, timeout_seconds: float = 2) -> dict[Category, AmenityResult]:
+    if provider is None:
+        return {category: AmenityResult(category=category, status="unavailable", reason="no_verified_coverage")
+                for category in categories}
 
-    nearby.sort(key=lambda university: university["distance_km"])
+    try:
+        covered = await wait_for(provider(location, categories, RADIUS_KM), timeout=timeout_seconds)
+        if not isinstance(covered, Mapping) or not set(covered).issubset(categories):
+            raise ValueError("Invalid coverage response")
+    except (AsyncTimeoutError, TimeoutError):
+        reason = "provider_timeout"
+    except Exception:
+        LOGGER.warning("Amenity provider failed")
+        reason = "provider_failed"
+    else:
+        results = {}
+        for category in categories:
+            if category not in covered:
+                results[category] = AmenityResult(category=category, status="unavailable", reason="no_verified_coverage")
+                continue
+            try:
+                coverage = VerifiedCoverage.model_validate(covered[category])
+                results[category] = nearby(category, location, coverage)
+            except (ValueError, TypeError, OverflowError):
+                LOGGER.warning("Invalid amenity provider result for %s", category)
+                results[category] = AmenityResult(category=category, status="error", reason="provider_failed")
+        return results
 
-    return nearby[:5]
+    return {category: AmenityResult(category=category, status="error", reason=reason)
+            for category in categories}

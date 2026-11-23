@@ -1,0 +1,33 @@
+COMMAND: backend/venv/bin/python -B scripts/run_offline_tests.py --suite acceptance (second harness)
+EXIT_CODE: 1
+OUTPUT: normalized captured stdout/stderr; personal paths removed
+
+{"suite": "acceptance", "test_count": 5, "protected_database": "temporary_synthetic_stand_in", "skips_requested": 0}
+test_actual_app_openapi_routes_and_uninitialized_readiness (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... ok
+test_eight_features_and_persistent_lifecycle_end_to_end (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... ok
+test_negative_http_boundaries_and_sanitized_errors (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... ok
+test_partial_failed_snapshots_and_review_revision_conflicts (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... ok
+test_recovery_reconciliation_and_explicit_unresolved_evidence (backend.tests.test_synthetic_acceptance.SyntheticAcceptance) ... FAIL
+
+======================================================================
+FAIL: test_recovery_reconciliation_and_explicit_unresolved_evidence (backend.tests.test_synthetic_acceptance.SyntheticAcceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./backend/tests/test_synthetic_acceptance.py", line 132, in test_recovery_reconciliation_and_explicit_unresolved_evidence
+    with self.assertRaises(journal.Error):self.week(46)
+  File "./backend/tests/test_synthetic_acceptance.py", line 56, in week
+    return self.cli(workflow_cli,['run','--journal',str(self.journal),'--inventory-db',str(self.inventory),
+  File "./backend/tests/test_synthetic_acceptance.py", line 50, in cli
+    self.assertEqual(code,0,capture.getvalue());return json.loads(capture.getvalue())
+AssertionError: 2 != 0 : {"error": "synthetic_workflow_refused", "message": "Check explicit paths, fixture/period, initialization, retry and reconciliation context."}
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.783s
+
+FAILED (failures=1)
+ACCEPTANCE {"case": "startup_openapi", "path_count": 14, "http_operation_count": 15, "health_status": 404, "uninitialized_storage_status": 503, "automatic_initialization": false}
+ACCEPTANCE {"arabkir_sample_stddev_amd": 100000, "archived": 1, "case": "eight_features_and_reopen", "coordinate_outcome": "synthetic_research_estimate", "district_count": 12, "estimate_amd": 228546.91, "inventory_events": 8, "inventory_states": ["active", "active", "stale_candidate", "archived", "active"], "model_version": "synthetic-research-1.0.0", "ontology_entities": 21, "read_only_bytes_unchanged": true, "restored": 1, "review_events": 3, "review_status": "reviewed", "risk_review_recommended": 2, "selected_model": "linear_regression", "stale": 1, "successful_workflow_attempts": 5, "synthetic_only": true, "training_sha256": "7a370fbd2edb68e429f3c05b6ab9f5a8c8071361f1993c1efe2114b946071d8a", "uncertainty_available": false, "verified_fair_market_rent": false}
+ACCEPTANCE {"case": "negative_http", "invalid_input_http": 422, "cross_origin_storage_http": 403, "execution_endpoints_absent": true, "arbitrary_sparql_or_remote_graph": false}
+ACCEPTANCE {"case": "insufficient_evidence_and_conflict", "review_conflict_http": 409, "inventory_status": "active", "qualifying_absences": 0, "source_attempt_status": "failed"}
+{"suite": "acceptance", "run": 5, "failures": 1, "errors": 0, "skipped": 0}

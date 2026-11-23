@@ -1,6 +1,8 @@
-import json
-import requests
+"""Import-safe blocked external acquisition; no network or output writes."""
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from backend.app.governance.operational_authorization import require_operational_acquisition, AcquisitionDenied, AcquisitionArgumentParser
 
 OUTPUT = Path("data/processed/yerevan_universities.json")
 
@@ -13,48 +15,15 @@ area["name:en"="Yerevan"]["boundary"="administrative"]->.city;
 out center;
 """
 
-response = requests.post(
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-    data={"data": query},
-    timeout=90
-)
-response.raise_for_status()
+def main(argv=None):
+    parser = AcquisitionArgumentParser(description='University acquisition: operational authority unavailable.')
+    parser.parse_args(argv)
+    try:
+        require_operational_acquisition('overpass', 'overpass-universities', 'yerevan-universities')
+    except AcquisitionDenied as error:
+        print(str(error), file=sys.stderr)
+        return 1
 
-universities = []
-seen = set()
 
-for element in response.json().get("elements", []):
-    tags = element.get("tags", {})
-    name = tags.get("name:en") or tags.get("name:hy") or tags.get("name")
-    coordinates = element.get("center", element)
-
-    latitude = coordinates.get("lat")
-    longitude = coordinates.get("lon")
-
-    if not name or latitude is None or longitude is None:
-        continue
-
-    key = (name, round(latitude, 5), round(longitude, 5))
-
-    if key in seen:
-        continue
-
-    seen.add(key)
-
-    universities.append({
-        "name": name,
-        "latitude": latitude,
-        "longitude": longitude,
-        "osm_type": element["type"],
-        "osm_id": element["id"]
-    })
-
-universities.sort(key=lambda item: item["name"])
-
-OUTPUT.write_text(
-    json.dumps(universities, ensure_ascii=False, indent=2),
-    encoding="utf-8"
-)
-
-print(f"Universities collected: {len(universities)}")
-print(f"Saved to: {OUTPUT}")
+if __name__ == '__main__':
+    sys.exit(main())

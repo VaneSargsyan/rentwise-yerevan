@@ -1,0 +1,11 @@
+{
+  "fastapi": "0.128.8",
+  "fresh_install_verified": false,
+  "node": "20.20.0",
+  "npm": "9.9.4",
+  "pandas": "2.3.3",
+  "python": "3.9.6",
+  "rdflib": "7.1.4",
+  "sklearn": "1.6.1",
+  "sqlite": "3.43.2"
+}

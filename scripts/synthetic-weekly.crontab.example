@@ -1,0 +1,5 @@
+# User crontab example for a host whose cron daemon uses UTC.
+# 08:05 UTC Thursday is 12:05 in Asia/Yerevan.
+# On a host whose cron daemon uses Asia/Yerevan, change "5 8" to "5 12".
+# Replace every /absolute path. Initialize the two synthetic journals first.
+5 8 * * 4 /absolute/rentwise-yerevan/backend/venv/bin/python -B /absolute/rentwise-yerevan/scripts/manage_synthetic_workflow.py run-current-week --journal /absolute/private/synthetic-workflow-cron.sqlite3 --inventory-db /absolute/private/synthetic-inventory-cron.sqlite3 >> /absolute/private/rentwise-synthetic-cron.log 2>&1

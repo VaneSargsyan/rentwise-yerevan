@@ -1,0 +1,15 @@
+{"path": "/", "status": 200}
+{"path": "/src/App.jsx", "status": 200}
+{"path": "/research-demo/", "status": 200}
+{"path": "/api/research/synthetic/estimate", "status": 200}
+{"path": "/api/research/synthetic/estimate", "status": 422}
+{"path": "/api/research/synthetic/district-statistics", "status": 200}
+{"path": "/api/research/synthetic/risk-indicators", "status": 200}
+{"path": "/api/research/synthetic/ontology/explore", "status": 200}
+{"path": "/api/research/synthetic/inventory", "status": 200}
+{"path": "/api/research/synthetic/outlier-reviews", "status": 200}
+{"path": "/api/research/synthetic/workflow/attempts", "status": 200}
+{"path": "/api/research/synthetic/inventory", "status": 403}
+{"path": "/api/location/analyze", "status": 200}
+{"path": "/api/amenities/schools", "status": 404}
+Integrated root and isolated entry served; research and reference-map proxies reached separate services. No real dataset route invoked. No mounted-browser acceptance claimed.

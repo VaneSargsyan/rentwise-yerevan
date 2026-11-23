@@ -1,0 +1,1324 @@
+
+> frontend@0.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: eight panels render together with Armenian default and unique accessible references
+ok 1 - eight panels render together with Armenian default and unique accessible references
+  ---
+  duration_ms: 52.131375
+  ...
+# Subtest: eight independent controllers share one strict client without cohort mixing
+ok 2 - eight independent controllers share one strict client without cohort mixing
+  ---
+  duration_ms: 30.024167
+  ...
+# Subtest: one malformed panel fails closed while seven others retain their reports
+ok 3 - one malformed panel fails closed while seven others retain their reports
+  ---
+  duration_ms: 4.701458
+  ...
+# Subtest: read-only inventory/workflow loads and disposal never issue mutation requests
+ok 4 - read-only inventory/workflow loads and disposal never issue mutation requests
+  ---
+  duration_ms: 0.707167
+  ...
+# Subtest: compiled research entry excludes legacy modules, external fonts, maps and every other API
+ok 5 - compiled research entry excludes legacy modules, external fonts, maps and every other API
+  ---
+  duration_ms: 286.326875
+  ...
+# Subtest: coordinate request is exact documented POST with no proof or district fields
+ok 6 - coordinate request is exact documented POST with no proof or district fields
+  ---
+  duration_ms: 3.23225
+  ...
+# Subtest: all eight curated presets match documented backend examples without shapes
+ok 7 - all eight curated presets match documented backend examples without shapes
+  ---
+  duration_ms: 0.953416
+  ...
+# Subtest: preset module traces its sources and contains no real Yerevan coordinates
+ok 8 - preset module traces its sources and contains no real Yerevan coordinates
+  ---
+  duration_ms: 6.72125
+  ...
+# Subtest: arbitrary, missing and real-coordinate inputs cannot bypass preset selection
+ok 9 - arbitrary, missing and real-coordinate inputs cannot bypass preset selection
+  ---
+  duration_ms: 0.6995
+  ...
+# Subtest: floor zero and nullable optional input values are preserved
+ok 10 - floor zero and nullable optional input values are preserved
+  ---
+  duration_ms: 0.209584
+  ...
+# Subtest: invalid structural values and inconsistent floors are rejected before requests
+ok 11 - invalid structural values and inconsistent floors are rejected before requests
+  ---
+  duration_ms: 0.270125
+  ...
+# Subtest: client uses exact coordinate endpoint, JSON, same-origin and no credentials
+ok 12 - client uses exact coordinate endpoint, JSON, same-origin and no credentials
+  ---
+  duration_ms: 12.404042
+  ...
+# Subtest: success adapter preserves estimate and context while stripping private metadata
+ok 13 - success adapter preserves estimate and context while stripping private metadata
+  ---
+  duration_ms: 0.337291
+  ...
+# Subtest: all four false operational flags are required rather than fabricated
+ok 14 - all four false operational flags are required rather than fabricated
+  ---
+  duration_ms: 0.289208
+  ...
+# Subtest: documented interior, beta and disconnected cases are supported independently
+ok 15 - documented interior, beta and disconnected cases are supported independently
+  ---
+  duration_ms: 0.326083
+  ...
+# Subtest: boundary, hole, outside and missing provenance never yield prices
+ok 16 - boundary, hole, outside and missing provenance never yield prices
+  ---
+  duration_ms: 5.461375
+  ...
+# Subtest: overlap, insufficient data and revoked dependencies preserve blocked results
+ok 17 - overlap, insufficient data and revoked dependencies preserve blocked results
+  ---
+  duration_ms: 0.14825
+  ...
+# Subtest: invalid and unsupported geometry outcomes have localized no-estimate display
+ok 18 - invalid and unsupported geometry outcomes have localized no-estimate display
+  ---
+  duration_ms: 22.827042
+  ...
+# Subtest: a refused outcome cannot smuggle a successful estimate or district
+ok 19 - a refused outcome cannot smuggle a successful estimate or district
+  ---
+  duration_ms: 0.632959
+  ...
+# Subtest: negative documented presets cannot be promoted to successful valuations
+ok 20 - negative documented presets cannot be promoted to successful valuations
+  ---
+  duration_ms: 3.06875
+  ...
+# Subtest: unknown reason codes are never exposed as human messages or hidden successes
+ok 21 - unknown reason codes are never exposed as human messages or hidden successes
+  ---
+  duration_ms: 0.562042
+  ...
+# Subtest: all malformed, partial, unexpected or non-synthetic responses fail closed
+ok 22 - all malformed, partial, unexpected or non-synthetic responses fail closed
+  ---
+  duration_ms: 0.635792
+  ...
+# Subtest: nonpositive/nonfinite/string model outputs and confidence claims are rejected
+ok 23 - nonpositive/nonfinite/string model outputs and confidence claims are rejected
+  ---
+  duration_ms: 0.930917
+  ...
+# Subtest: model evaluation is validated but never displayed as real-world accuracy
+ok 24 - model evaluation is validated but never displayed as real-world accuracy
+  ---
+  duration_ms: 35.063125
+  ...
+# Subtest: missing floor is explicit and mismatched missing-feature evidence is rejected
+ok 25 - missing floor is explicit and mismatched missing-feature evidence is rejected
+  ---
+  duration_ms: 1.631583
+  ...
+# Subtest: unavailable statistical metrics remain null rather than zero
+ok 26 - unavailable statistical metrics remain null rather than zero
+  ---
+  duration_ms: 5.782084
+  ...
+# Subtest: Haversine distances are direct context, never trained travel features
+ok 27 - Haversine distances are direct context, never trained travel features
+  ---
+  duration_ms: 10.582375
+  ...
+# Subtest: wrong units, travel methods, radius, verification or model-use claims fail closed
+ok 28 - wrong units, travel methods, radius, verification or model-use claims fail closed
+  ---
+  duration_ms: 0.505875
+  ...
+# Subtest: unavailable geography never invents references, distances or confidence
+ok 29 - unavailable geography never invents references, distances or confidence
+  ---
+  duration_ms: 0.164209
+  ...
+# Subtest: wrong dependency hashes, versions, sample conventions and district mappings are rejected
+ok 30 - wrong dependency hashes, versions, sample conventions and district mappings are rejected
+  ---
+  duration_ms: 0.551584
+  ...
+# Subtest: HTTP validation, unavailable service and network failures are sanitized
+ok 31 - HTTP validation, unavailable service and network failures are sanitized
+  ---
+  duration_ms: 0.627042
+  ...
+# Subtest: malformed JSON, HTML fallback and unsafe shapes are rejected by the client
+ok 32 - malformed JSON, HTML fallback and unsafe shapes are rejected by the client
+  ---
+  duration_ms: 0.373625
+  ...
+# Subtest: unconfigured transport and invalid preset cannot issue network requests
+ok 33 - unconfigured transport and invalid preset cannot issue network requests
+  ---
+  duration_ms: 0.144209
+  ...
+# Subtest: AbortSignal forwards cancellation, including transports that return late
+ok 34 - AbortSignal forwards cancellation, including transports that return late
+  ---
+  duration_ms: 0.215958
+  ...
+# Subtest: coordinate controller validates before loading and never calls other datasets
+ok 35 - coordinate controller validates before loading and never calls other datasets
+  ---
+  duration_ms: 0.155917
+  ...
+# Subtest: input edits abort work, clear old results and block stale success
+ok 36 - input edits abort work, clear old results and block stale success
+  ---
+  duration_ms: 0.1475
+  ...
+# Subtest: stale success or failure cannot replace a newer coordinate response
+ok 37 - stale success or failure cannot replace a newer coordinate response
+  ---
+  duration_ms: 0.1255
+  ...
+# Subtest: unmount prevents late publication and failed new requests clear prior estimates
+ok 38 - unmount prevents late publication and failed new requests clear prior estimates
+  ---
+  duration_ms: 0.169792
+  ...
+# Subtest: all new text has HY/EN/RU parity and values use locale-aware formatting
+ok 39 - all new text has HY/EN/RU parity and values use locale-aware formatting
+  ---
+  duration_ms: 7.322625
+  ...
+# Subtest: fresh form is Armenian with documented presets, floor zero, separate inputs and no map
+ok 40 - fresh form is Armenian with documented presets, floor zero, separate inputs and no map
+  ---
+  duration_ms: 4.708167
+  ...
+# Subtest: disabled transport shows a localized notice and disabled submit
+ok 41 - disabled transport shows a localized notice and disabled submit
+  ---
+  duration_ms: 0.836416
+  ...
+# Subtest: no private identifiers, model-evaluation percentages, real names or map requests are rendered
+ok 42 - no private identifiers, model-evaluation percentages, real names or map requests are rendered
+  ---
+  duration_ms: 9.511375
+  ...
+# Subtest: whole research page has unique IDs, named forms, labels and valid accessibility references
+ok 43 - whole research page has unique IDs, named forms, labels and valid accessibility references
+  ---
+  duration_ms: 46.693375
+  ...
+# Subtest: all four independent controllers share the strict client without mixing datasets or routes
+ok 44 - all four independent controllers share the strict client without mixing datasets or routes
+  ---
+  duration_ms: 37.335833
+  ...
+# Subtest: one malformed panel fails closed and recovers without disturbing three successful panels
+ok 45 - one malformed panel fails closed and recovers without disturbing three successful panels
+  ---
+  duration_ms: 5.55
+  ...
+# Subtest: editing or cancelling a panel cannot clear other panel reports
+ok 46 - editing or cancelling a panel cannot clear other panel reports
+  ---
+  duration_ms: 1.987875
+  ...
+# Subtest: unmount cancellation blocks late publications independently across all four endpoints
+ok 47 - unmount cancellation blocks late publications independently across all four endpoints
+  ---
+  duration_ms: 1.972334
+  ...
+# Subtest: curated interior crosses the actual request/response adapters without other-panel requests
+ok 48 - curated interior crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 1.012458
+  ...
+# Subtest: curated university crosses the actual request/response adapters without other-panel requests
+ok 49 - curated university crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 0.88225
+  ...
+# Subtest: curated beta crosses the actual request/response adapters without other-panel requests
+ok 50 - curated beta crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 0.92575
+  ...
+# Subtest: curated disconnected crosses the actual request/response adapters without other-panel requests
+ok 51 - curated disconnected crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 1.11625
+  ...
+# Subtest: curated boundary crosses the actual request/response adapters without other-panel requests
+ok 52 - curated boundary crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 0.517541
+  ...
+# Subtest: curated hole crosses the actual request/response adapters without other-panel requests
+ok 53 - curated hole crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 0.202
+  ...
+# Subtest: curated outside crosses the actual request/response adapters without other-panel requests
+ok 54 - curated outside crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 0.642792
+  ...
+# Subtest: curated missing-provenance crosses the actual request/response adapters without other-panel requests
+ok 55 - curated missing-provenance crosses the actual request/response adapters without other-panel requests
+  ---
+  duration_ms: 1.344
+  ...
+# Subtest: validation associates only invalid controls with errors and preserves optional hints
+ok 56 - validation associates only invalid controls with errors and preserves optional hints
+  ---
+  duration_ms: 0.456708
+  ...
+# Subtest: validation focus chooses the first available supported control and never resolves arbitrary input
+ok 57 - validation focus chooses the first available supported control and never resolves arbitrary input
+  ---
+  duration_ms: 0.219167
+  ...
+# Subtest: new messages retain translation parity and explain floor consistency in every language
+ok 58 - new messages retain translation parity and explain floor consistency in every language
+  ---
+  duration_ms: 0.421875
+  ...
+# Subtest: scoped CSS supplies reflow, wrapping, keyboard skip access and 44px touch targets
+ok 59 - scoped CSS supplies reflow, wrapping, keyboard skip access and 44px touch targets
+  ---
+  duration_ms: 6.25175
+  ...
+# Subtest: control boundaries and primary text/focus colors meet computed contrast targets
+ok 60 - control boundaries and primary text/focus colors meet computed contrast targets
+  ---
+  duration_ms: 1.479333
+  ...
+# Subtest: four localized report views retain their data and selections without issuing new requests
+ok 61 - four localized report views retain their data and selections without issuing new requests
+  ---
+  duration_ms: 29.413959
+  ...
+# Subtest: actual captured interval contract validates and stays synthetic
+ok 62 - actual captured interval contract validates and stays synthetic
+  ---
+  duration_ms: 6.58175
+  ...
+# Subtest: interval request uses one fixed POST and preserves floor zero
+ok 63 - interval request uses one fixed POST and preserves floor zero
+  ---
+  duration_ms: 6.777209
+  ...
+# Subtest: missing floor stays distinct and response missingness is checked
+ok 64 - missing floor stays distinct and response missingness is checked
+  ---
+  duration_ms: 0.616209
+  ...
+# Subtest: nonfinite reversed inconsistent and operational results fail closed
+ok 65 - nonfinite reversed inconsistent and operational results fail closed
+  ---
+  duration_ms: 0.1395
+  ...
+# Subtest: disabled transport and invalid inputs never fetch
+ok 66 - disabled transport and invalid inputs never fetch
+  ---
+  duration_ms: 0.319916
+  ...
+# Subtest: service failures and malformed response text are sanitized
+ok 67 - service failures and malformed response text are sanitized
+  ---
+  duration_ms: 0.344375
+  ...
+# Subtest: controller requests calibration without invoking the other estimator
+ok 68 - controller requests calibration without invoking the other estimator
+  ---
+  duration_ms: 0.25
+  ...
+# Subtest: all locales distinguish nominal synthetic coverage from market confidence
+ok 69 - all locales distinguish nominal synthetic coverage from market confidence
+  ---
+  duration_ms: 30.656208
+  ...
+# Subtest: disposed experiment cannot publish a late calibration result
+ok 70 - disposed experiment cannot publish a late calibration result
+  ---
+  duration_ms: 2.903209
+  ...
+# Subtest: captured inventory API responses satisfy strict synthetic contracts
+ok 71 - captured inventory API responses satisfy strict synthetic contracts
+  ---
+  duration_ms: 0.983458
+  ...
+# Subtest: inventory transport uses only safe fixed GET routes with bounded filters
+ok 72 - inventory transport uses only safe fixed GET routes with bounded filters
+  ---
+  duration_ms: 16.7275
+  ...
+# Subtest: invalid filters paths and pagination never fetch
+ok 73 - invalid filters paths and pagination never fetch
+  ---
+  duration_ms: 0.540417
+  ...
+# Subtest: disabled inventory transport never fetches
+ok 74 - disabled inventory transport never fetches
+  ---
+  duration_ms: 0.075
+  ...
+# Subtest: malformed private or operational responses fail closed
+ok 75 - malformed private or operational responses fail closed
+  ---
+  duration_ms: 0.180084
+  ...
+# Subtest: duplicate identities unordered lists and unknown reason codes rejected
+ok 76 - duplicate identities unordered lists and unknown reason codes rejected
+  ---
+  duration_ms: 0.219458
+  ...
+# Subtest: controlled inventory errors never expose raw server values
+ok 77 - controlled inventory errors never expose raw server values
+  ---
+  duration_ms: 0.500667
+  ...
+# Subtest: inventory controller loads real response and forwards status filter
+ok 78 - inventory controller loads real response and forwards status filter
+  ---
+  duration_ms: 0.35875
+  ...
+# Subtest: listing selection obtains detail and ordered paginated history
+ok 79 - listing selection obtains detail and ordered paginated history
+  ---
+  duration_ms: 0.192334
+  ...
+# Subtest: concurrent CLI changes between read snapshots produce explicit conflict
+ok 80 - concurrent CLI changes between read snapshots produce explicit conflict
+  ---
+  duration_ms: 0.186417
+  ...
+# Subtest: empty inventory and service failures never fabricate listings
+ok 81 - empty inventory and service failures never fabricate listings
+  ---
+  duration_ms: 0.144917
+  ...
+# Subtest: late responses cannot replace a newer filter request
+ok 82 - late responses cannot replace a newer filter request
+  ---
+  duration_ms: 0.132416
+  ...
+# Subtest: dispose aborts selection without late publication
+ok 83 - dispose aborts selection without late publication
+  ---
+  duration_ms: 0.110083
+  ...
+# Subtest: content renders listing identity last seen provenance and history
+ok 84 - content renders listing identity last seen provenance and history
+  ---
+  duration_ms: 33.861
+  ...
+# Subtest: all languages translate lifecycle states warnings and reason explanations
+ok 85 - all languages translate lifecycle states warnings and reason explanations
+  ---
+  duration_ms: 7.542625
+  ...
+# Subtest: native listing controls are keyboard accessible and select actual IDs
+ok 86 - native listing controls are keyboard accessible and select actual IDs
+  ---
+  duration_ms: 3.599583
+  ...
+# Subtest: inventory remains independent from estimation and review mutation services
+ok 87 - inventory remains independent from estimation and review mutation services
+  ---
+  duration_ms: 0.316834
+  ...
+# Subtest: history page controls pass exact listing ID and offset
+ok 88 - history page controls pass exact listing ID and offset
+  ---
+  duration_ms: 5.471625
+  ...
+# Subtest: research and legacy map target separate explicit ports without overlapping routes
+ok 89 - research and legacy map target separate explicit ports without overlapping routes
+  ---
+  duration_ms: 0.659291
+  ...
+# Subtest: legacy transport has no automatic port or production fallback
+ok 90 - legacy transport has no automatic port or production fallback
+  ---
+  duration_ms: 0.0545
+  ...
+# Subtest: unsafe legacy targets are rejected
+ok 91 - unsafe legacy targets are rejected
+  ---
+  duration_ms: 0.118667
+  ...
+# Subtest: map client uses same-origin proxy and never forwards credentials or redirects
+ok 92 - map client uses same-origin proxy and never forwards credentials or redirects
+  ---
+  duration_ms: 0.080375
+  ...
+# Subtest: map client cannot invoke listing, aggregate or research routes even when configured
+ok 93 - map client cannot invoke listing, aggregate or research routes even when configured
+  ---
+  duration_ms: 0.340125
+  ...
+# Subtest: unconfigured map service fails before any request
+ok 94 - unconfigured map service fails before any request
+  ---
+  duration_ms: 0.122625
+  ...
+# Subtest: embedded dashboard shares hy without a nested main or duplicate language header
+ok 95 - embedded dashboard shares hy without a nested main or duplicate language header
+  ---
+  duration_ms: 24.018375
+  ...
+# Subtest: embedded dashboard shares en without a nested main or duplicate language header
+ok 96 - embedded dashboard shares en without a nested main or duplicate language header
+  ---
+  duration_ms: 2.856791
+  ...
+# Subtest: embedded dashboard shares ru without a nested main or duplicate language header
+ok 97 - embedded dashboard shares ru without a nested main or duplicate language header
+  ---
+  duration_ms: 10.669959
+  ...
+# Subtest: isolated dashboard retains its independent default Armenian interface
+ok 98 - isolated dashboard retains its independent default Armenian interface
+  ---
+  duration_ms: 3.117458
+  ...
+# Subtest: integration labels have parity and explicit aggregate/real-geography boundaries
+ok 99 - integration labels have parity and explicit aggregate/real-geography boundaries
+  ---
+  duration_ms: 0.1445
+  ...
+# Subtest: main shell uses shared dashboard, map and guarded aggregates with stable navigation
+ok 100 - main shell uses shared dashboard, map and guarded aggregates with stable navigation
+  ---
+  duration_ms: 3.478083
+  ...
+# Subtest: published aggregate unavailable status never includes a fabricated statistic
+ok 101 - published aggregate unavailable status never includes a fabricated statistic
+  ---
+  duration_ms: 0.998459
+  ...
+# Subtest: compiled main entry contains the preserved Leaflet map and every research capability
+ok 102 - compiled main entry contains the preserved Leaflet map and every research capability
+  ---
+  duration_ms: 203.03225
+  ...
+# Subtest: ontology client loads only the fixed same-origin GET endpoint
+ok 103 - ontology client loads only the fixed same-origin GET endpoint
+  ---
+  duration_ms: 16.487333
+  ...
+# Subtest: safe filter encoding is allowlisted and invalid filters never fetch
+ok 104 - safe filter encoding is allowlisted and invalid filters never fetch
+  ---
+  duration_ms: 3.894334
+  ...
+# Subtest: disabled transport never fetches ontology
+ok 105 - disabled transport never fetches ontology
+  ---
+  duration_ms: 0.145625
+  ...
+# Subtest: strict metadata requires synthetic provenance and all false operational flags
+ok 106 - strict metadata requires synthetic provenance and all false operational flags
+  ---
+  duration_ms: 0.363417
+  ...
+# Subtest: missing malformed or private response fields fail closed
+ok 107 - missing malformed or private response fields fail closed
+  ---
+  duration_ms: 0.8675
+  ...
+# Subtest: invalid labels are rejected rather than displayed as contact data
+ok 108 - invalid labels are rejected rather than displayed as contact data
+  ---
+  duration_ms: 0.252875
+  ...
+# Subtest: entity uniqueness ordering count limits and filters are validated
+ok 109 - entity uniqueness ordering count limits and filters are validated
+  ---
+  duration_ms: 0.29375
+  ...
+# Subtest: relationship path type distance and target semantics are strict
+ok 110 - relationship path type distance and target semantics are strict
+  ---
+  duration_ms: 0.315875
+  ...
+# Subtest: zero-distance and unavailable coordinates remain distinct
+ok 111 - zero-distance and unavailable coordinates remain distinct
+  ---
+  duration_ms: 33.870708
+  ...
+# Subtest: category and entity selection use the received RDF projection only
+ok 112 - category and entity selection use the received RDF projection only
+  ---
+  duration_ms: 0.28975
+  ...
+# Subtest: native category/entity change callbacks and related-entity buttons select actual entities
+ok 113 - native category/entity change callbacks and related-entity buttons select actual entities
+  ---
+  duration_ms: 1.233125
+  ...
+# Subtest: native keyboard semantics and accessible labels are retained
+ok 114 - native keyboard semantics and accessible labels are retained
+  ---
+  duration_ms: 3.417375
+  ...
+# Subtest: relationship facts render original labels and truthful distance/uncertainty text
+ok 115 - relationship facts render original labels and truthful distance/uncertainty text
+  ---
+  duration_ms: 2.941917
+  ...
+# Subtest: missing relationship and empty catalog states are explicit
+ok 116 - missing relationship and empty catalog states are explicit
+  ---
+  duration_ms: 7.012833
+  ...
+# Subtest: HY EN RU controls warnings and labels have complete translation parity
+ok 117 - HY EN RU controls warnings and labels have complete translation parity
+  ---
+  duration_ms: 11.5435
+  ...
+# Subtest: missing label translations use an explicit original-language fallback
+ok 118 - missing label translations use an explicit original-language fallback
+  ---
+  duration_ms: 1.775
+  ...
+# Subtest: explorer section always shows synthetic and geographic warnings
+ok 119 - explorer section always shows synthetic and geographic warnings
+  ---
+  duration_ms: 0.818459
+  ...
+# Subtest: loading then success uses independent controller state
+ok 120 - loading then success uses independent controller state
+  ---
+  duration_ms: 1.442167
+  ...
+# Subtest: failure is sanitized and a subsequent reload recovers
+ok 121 - failure is sanitized and a subsequent reload recovers
+  ---
+  duration_ms: 2.315166
+  ...
+# Subtest: late response after cancellation or disposal cannot populate the explorer
+ok 122 - late response after cancellation or disposal cannot populate the explorer
+  ---
+  duration_ms: 4.900208
+  ...
+# Subtest: stale response cannot overwrite a newer ontology load
+ok 123 - stale response cannot overwrite a newer ontology load
+  ---
+  duration_ms: 0.809542
+  ...
+# Subtest: ontology changes and errors do not alter estimate controller state
+ok 124 - ontology changes and errors do not alter estimate controller state
+  ---
+  duration_ms: 0.904167
+  ...
+# Subtest: changing report language is pure and makes no extra requests
+ok 125 - changing report language is pure and makes no extra requests
+  ---
+  duration_ms: 4.537958
+  ...
+# Subtest: explorer uses only scoped responsive CSS and is mounted inside research demo
+ok 126 - explorer uses only scoped responsive CSS and is mounted inside research demo
+  ---
+  duration_ms: 17.80275
+  ...
+# Subtest: actual loading and failure view announces status or alert without raw errors
+ok 127 - actual loading and failure view announces status or alert without raw errors
+  ---
+  duration_ms: 2.882625
+  ...
+# Subtest: all five controllers share a client without request or dataset interference
+ok 128 - all five controllers share a client without request or dataset interference
+  ---
+  duration_ms: 21.775542
+  ...
+# Subtest: request payload is exactly the backend schema with numeric floor zero
+ok 129 - request payload is exactly the backend schema with numeric floor zero
+  ---
+  duration_ms: 0.862666
+  ...
+# Subtest: condition, coordinates, asking rent and authorization metadata are excluded
+ok 130 - condition, coordinates, asking rent and authorization metadata are excluded
+  ---
+  duration_ms: 0.079042
+  ...
+# Subtest: missing optional values remain null, distinct from ground floor
+ok 131 - missing optional values remain null, distinct from ground floor
+  ---
+  duration_ms: 0.078167
+  ...
+# Subtest: invalid numeric values and inconsistent floors are rejected
+ok 132 - invalid numeric values and inconsistent floors are rejected
+  ---
+  duration_ms: 0.327458
+  ...
+# Subtest: all twelve canonical districts validate; unknown and English labels fail closed
+ok 133 - all twelve canonical districts validate; unknown and English labels fail closed
+  ---
+  duration_ms: 0.118458
+  ...
+# Subtest: requests use only the relative synthetic estimate URL, with no credentials or redirects
+ok 134 - requests use only the relative synthetic estimate URL, with no credentials or redirects
+  ---
+  duration_ms: 6.175916
+  ...
+# Subtest: transport must be explicitly enabled; no default server or fallback request
+ok 135 - transport must be explicitly enabled; no default server or fallback request
+  ---
+  duration_ms: 0.2295
+  ...
+# Subtest: strict synthetic response is accepted without fabricated backend flags
+ok 136 - strict synthetic response is accepted without fabricated backend flags
+  ---
+  duration_ms: 0.08025
+  ...
+# Subtest: unexpected response fields and private identifiers are rejected
+ok 137 - unexpected response fields and private identifiers are rejected
+  ---
+  duration_ms: 0.191833
+  ...
+# Subtest: nonfinite, nonpositive, string or malformed estimates are rejected
+ok 138 - nonfinite, nonpositive, string or malformed estimates are rejected
+  ---
+  duration_ms: 0.198792
+  ...
+# Subtest: unsafe provenance, versions, currencies and safety claims are rejected
+ok 139 - unsafe provenance, versions, currencies and safety claims are rejected
+  ---
+  duration_ms: 0.133541
+  ...
+# Subtest: missing-feature metadata must match submitted nulls exactly
+ok 140 - missing-feature metadata must match submitted nulls exactly
+  ---
+  duration_ms: 0.101125
+  ...
+# Subtest: 422 errors map to a translated category without echoing body values
+ok 141 - 422 errors map to a translated category without echoing body values
+  ---
+  duration_ms: 0.233125
+  ...
+# Subtest: 503 service errors map to a controlled category
+ok 142 - 503 service errors map to a controlled category
+  ---
+  duration_ms: 0.159708
+  ...
+# Subtest: other HTTP failures and network errors are sanitized
+ok 143 - other HTTP failures and network errors are sanitized
+  ---
+  duration_ms: 0.141875
+  ...
+# Subtest: HTML fallback and malformed JSON responses cannot become estimates
+ok 144 - HTML fallback and malformed JSON responses cannot become estimates
+  ---
+  duration_ms: 0.317709
+  ...
+# Subtest: AbortSignal is forwarded and cancellation is never a network error
+ok 145 - AbortSignal is forwarded and cancellation is never a network error
+  ---
+  duration_ms: 0.215209
+  ...
+# Subtest: editing cancels an in-flight request and ignores a transport that returns late
+ok 146 - editing cancels an in-flight request and ignores a transport that returns late
+  ---
+  duration_ms: 0.221542
+  ...
+# Subtest: a stale response never replaces a newer successful request
+ok 147 - a stale response never replaces a newer successful request
+  ---
+  duration_ms: 0.097667
+  ...
+# Subtest: a stale error cannot overwrite a newer result
+ok 148 - a stale error cannot overwrite a newer result
+  ---
+  duration_ms: 0.11425
+  ...
+# Subtest: unmount disposes requests and blocks late publication
+ok 149 - unmount disposes requests and blocks late publication
+  ---
+  duration_ms: 0.067916
+  ...
+# Subtest: controller displays safe validation and service errors with no raw exception text
+ok 150 - controller displays safe validation and service errors with no raw exception text
+  ---
+  duration_ms: 0.073666
+  ...
+# Subtest: translation keys have complete HY/EN/RU parity with nonempty text
+ok 151 - translation keys have complete HY/EN/RU parity with nonempty text
+  ---
+  duration_ms: 0.57575
+  ...
+# Subtest: fresh UI defaults to Armenian, contains all fields and no unsupported inputs
+ok 152 - fresh UI defaults to Armenian, contains all fields and no unsupported inputs
+  ---
+  duration_ms: 43.8885
+  ...
+# Subtest: result view is localized in all languages, formats rent, explains missing features and uncertainty
+ok 153 - result view is localized in all languages, formats rent, explains missing features and uncertainty
+  ---
+  duration_ms: 1.2945
+  ...
+# Subtest: unconfigured UI disables submit and always shows safety limitations
+ok 154 - unconfigured UI disables submit and always shows safety limitations
+  ---
+  duration_ms: 3.175542
+  ...
+# Subtest: proxy requires explicit loopback configuration and cannot activate for builds
+ok 155 - proxy requires explicit loopback configuration and cannot activate for builds
+  ---
+  duration_ms: 0.270208
+  ...
+# Subtest: unsafe proxy origins, DNS aliases, paths, credentials and queries are refused
+ok 156 - unsafe proxy origins, DNS aliases, paths, credentials and queries are refused
+  ---
+  duration_ms: 0.11525
+  ...
+# Subtest: research entry, component graph and styles contain no legacy, map, external-font or tile imports
+ok 157 - research entry, component graph and styles contain no legacy, map, external-font or tile imports
+  ---
+  duration_ms: 15.061875
+  ...
+# Subtest: review DTOs accept captured synthetic API contracts
+ok 158 - review DTOs accept captured synthetic API contracts
+  ---
+  duration_ms: 2.782667
+  ...
+# Subtest: review client uses fixed same-origin bounded GET routes
+ok 159 - review client uses fixed same-origin bounded GET routes
+  ---
+  duration_ms: 16.23525
+  ...
+# Subtest: review PATCH sends CSRF marker and no supplied actor
+ok 160 - review PATCH sends CSRF marker and no supplied actor
+  ---
+  duration_ms: 0.868833
+  ...
+# Subtest: invalid filters and path IDs never fetch
+ok 161 - invalid filters and path IDs never fetch
+  ---
+  duration_ms: 0.98275
+  ...
+# Subtest: disabled review transport makes no request
+ok 162 - disabled review transport makes no request
+  ---
+  duration_ms: 0.334
+  ...
+# Subtest: queue errors are sanitized and typed
+ok 163 - queue errors are sanitized and typed
+  ---
+  duration_ms: 1.88875
+  ...
+# Subtest: unsafe provenance and extra response fields fail closed
+ok 164 - unsafe provenance and extra response fields fail closed
+  ---
+  duration_ms: 0.48575
+  ...
+# Subtest: duplicate unordered records and malformed history are rejected
+ok 165 - duplicate unordered records and malformed history are rejected
+  ---
+  duration_ms: 0.294334
+  ...
+# Subtest: notes and transition validation require safe closing explanations
+ok 166 - notes and transition validation require safe closing explanations
+  ---
+  duration_ms: 0.400041
+  ...
+# Subtest: controller loads queue and preserves actual records
+ok 167 - controller loads queue and preserves actual records
+  ---
+  duration_ms: 0.889417
+  ...
+# Subtest: controller forwards district and status filters and selection
+ok 168 - controller forwards district and status filters and selection
+  ---
+  duration_ms: 0.561292
+  ...
+# Subtest: controller blocks unsupported transition without API write
+ok 169 - controller blocks unsupported transition without API write
+  ---
+  duration_ms: 0.524875
+  ...
+# Subtest: controller saves status and shows success from persisted response
+ok 170 - controller saves status and shows success from persisted response
+  ---
+  duration_ms: 0.585875
+  ...
+# Subtest: network retry retains exactly the same request identity
+ok 171 - network retry retains exactly the same request identity
+  ---
+  duration_ms: 0.560167
+  ...
+# Subtest: conflicting state remains unchanged and requires reload
+ok 172 - conflicting state remains unchanged and requires reload
+  ---
+  duration_ms: 0.565375
+  ...
+# Subtest: empty and failure queue states never invent data
+ok 173 - empty and failure queue states never invent data
+  ---
+  duration_ms: 0.527458
+  ...
+# Subtest: late selection and disposed responses cannot replace current state
+ok 174 - late selection and disposed responses cannot replace current state
+  ---
+  duration_ms: 0.194292
+  ...
+# Subtest: mutation is not raced by filters or duplicate save clicks
+ok 175 - mutation is not raced by filters or duplicate save clicks
+  ---
+  duration_ms: 0.629375
+  ...
+# Subtest: render shows explanations evidence history and synthetic identities
+ok 176 - render shows explanations evidence history and synthetic identities
+  ---
+  duration_ms: 16.277375
+  ...
+# Subtest: all three languages localize queue warnings and four statuses
+ok 177 - all three languages localize queue warnings and four statuses
+  ---
+  duration_ms: 5.452458
+  ...
+# Subtest: list buttons are native keyboard controls with actual selection callbacks
+ok 178 - list buttons are native keyboard controls with actual selection callbacks
+  ---
+  duration_ms: 0.869833
+  ...
+# Subtest: review form has labels bounded notes and validation linkage
+ok 179 - review form has labels bounded notes and validation linkage
+  ---
+  duration_ms: 0.293417
+  ...
+# Subtest: notes are escaped and terminal reviews cannot reopen
+ok 180 - notes are escaped and terminal reviews cannot reopen
+  ---
+  duration_ms: 1.167459
+  ...
+# Subtest: review panel failures cannot call other research services
+ok 181 - review panel failures cannot call other research services
+  ---
+  duration_ms: 0.160625
+  ...
+# Subtest: risk GET is a fixed collection URL with no body or query parameters
+ok 182 - risk GET is a fixed collection URL with no body or query parameters
+  ---
+  duration_ms: 11.889
+  ...
+# Subtest: actual synthetic fixture adapts without mutation or fabricated aggregate scores
+ok 183 - actual synthetic fixture adapts without mutation or fabricated aggregate scores
+  ---
+  duration_ms: 0.963417
+  ...
+# Subtest: adapter removes all backend identifiers, hashes, provenance and coordinates
+ok 184 - adapter removes all backend identifiers, hashes, provenance and coordinates
+  ---
+  duration_ms: 0.345
+  ...
+# Subtest: recorded original amount is displayed without reconstructing monthly AMD rent
+ok 185 - recorded original amount is displayed without reconstructing monthly AMD rent
+  ---
+  duration_ms: 19.0025
+  ...
+# Subtest: all supported signal categories and effects have human explanations in three languages
+ok 186 - all supported signal categories and effects have human explanations in three languages
+  ---
+  duration_ms: 0.75675
+  ...
+# Subtest: high and low indicators preserve server MAD evidence and never use percentages
+ok 187 - high and low indicators preserve server MAD evidence and never use percentages
+  ---
+  duration_ms: 6.392
+  ...
+# Subtest: comparison medians, peer counts and thresholds come from the returned row
+ok 188 - comparison medians, peer counts and thresholds come from the returned row
+  ---
+  duration_ms: 0.29175
+  ...
+# Subtest: no detected indicators does not claim authenticity or safety
+ok 189 - no detected indicators does not claim authenticity or safety
+  ---
+  duration_ms: 2.533584
+  ...
+# Subtest: insufficient evidence stays explicit without fabricated peer statistics
+ok 190 - insufficient evidence stays explicit without fabricated peer statistics
+  ---
+  duration_ms: 2.907667
+  ...
+# Subtest: invalid area is a data-quality issue, not a price anomaly or accusation
+ok 191 - invalid area is a data-quality issue, not a price anomaly or accusation
+  ---
+  duration_ms: 3.925875
+  ...
+# Subtest: empty risk collection has a clear empty state, not a fabricated example
+ok 192 - empty risk collection has a clear empty state, not a fabricated example
+  ---
+  duration_ms: 1.057959
+  ...
+# Subtest: malformed response shapes and unknown private fields fail closed
+ok 193 - malformed response shapes and unknown private fields fail closed
+  ---
+  duration_ms: 0.386292
+  ...
+# Subtest: unknown signal codes and invented categories or severities are rejected
+ok 194 - unknown signal codes and invented categories or severities are rejected
+  ---
+  duration_ms: 0.322792
+  ...
+# Subtest: nonfinite or string evidence and arbitrary raw text cannot reach UI
+ok 195 - nonfinite or string evidence and arbitrary raw text cannot reach UI
+  ---
+  duration_ms: 0.417792
+  ...
+# Subtest: aggregate fraud scores and claims of assessed fraud are rejected
+ok 196 - aggregate fraud scores and claims of assessed fraud are rejected
+  ---
+  duration_ms: 0.1665
+  ...
+# Subtest: summary counts, signal reason codes and review outcomes must agree
+ok 197 - summary counts, signal reason codes and review outcomes must agree
+  ---
+  duration_ms: 0.324083
+  ...
+# Subtest: high or low comparison cannot silently lose its matching indicator
+ok 198 - high or low comparison cannot silently lose its matching indicator
+  ---
+  duration_ms: 0.137334
+  ...
+# Subtest: cross-run, cross-authorization or duplicate observation identities are rejected
+ok 199 - cross-run, cross-authorization or duplicate observation identities are rejected
+  ---
+  duration_ms: 0.264166
+  ...
+# Subtest: unsupported scope and insufficient-peer classified comparisons fail closed
+ok 200 - unsupported scope and insufficient-peer classified comparisons fail closed
+  ---
+  duration_ms: 0.231166
+  ...
+# Subtest: 422, 503, generic HTTP and network errors are sanitized
+ok 201 - 422, 503, generic HTTP and network errors are sanitized
+  ---
+  duration_ms: 0.628917
+  ...
+# Subtest: malformed JSON, HTML and invalid shape cannot be shown as risk reports
+ok 202 - malformed JSON, HTML and invalid shape cannot be shown as risk reports
+  ---
+  duration_ms: 0.393291
+  ...
+# Subtest: unconfigured transport sends no request and never falls back
+ok 203 - unconfigured transport sends no request and never falls back
+  ---
+  duration_ms: 0.062333
+  ...
+# Subtest: risk AbortSignal is forwarded and late response is discarded
+ok 204 - risk AbortSignal is forwarded and late response is discarded
+  ---
+  duration_ms: 0.279458
+  ...
+# Subtest: risk lifecycle uses only the risk endpoint, publishes loading and success
+ok 205 - risk lifecycle uses only the risk endpoint, publishes loading and success
+  ---
+  duration_ms: 0.223208
+  ...
+# Subtest: stale risk success cannot replace a newer refresh
+ok 206 - stale risk success cannot replace a newer refresh
+  ---
+  duration_ms: 0.074542
+  ...
+# Subtest: stale risk error and disposed controller do not replace current data
+ok 207 - stale risk error and disposed controller do not replace current data
+  ---
+  duration_ms: 0.08025
+  ...
+# Subtest: cancel and unmount abort risk requests without late updates
+ok 208 - cancel and unmount abort risk requests without late updates
+  ---
+  duration_ms: 0.0775
+  ...
+# Subtest: unexpected risk controller errors cannot expose raw backend text
+ok 209 - unexpected risk controller errors cannot expose raw backend text
+  ---
+  duration_ms: 0.058667
+  ...
+# Subtest: HY/EN/RU parity includes every explanation, notice and accessibility label
+ok 210 - HY/EN/RU parity includes every explanation, notice and accessibility label
+  ---
+  duration_ms: 1.239166
+  ...
+# Subtest: numeric risk evidence uses the selected locale without percentages
+ok 211 - numeric risk evidence uses the selected locale without percentages
+  ---
+  duration_ms: 4.988375
+  ...
+# Subtest: missing currency evidence stays unavailable, no normalized rent is fabricated
+ok 212 - missing currency evidence stays unavailable, no normalized rent is fabricated
+  ---
+  duration_ms: 1.571959
+  ...
+# Subtest: supporting fields are translated and private geographic coordinates are removed
+ok 213 - supporting fields are translated and private geographic coordinates are removed
+  ---
+  duration_ms: 0.124667
+  ...
+# Subtest: panel contains no fraud accusation, private ID or cross-dataset request
+ok 214 - panel contains no fraud accusation, private ID or cross-dataset request
+  ---
+  duration_ms: 11.65925
+  ...
+# Subtest: default public example selection favors review evidence but stays independent
+ok 215 - default public example selection favors review evidence but stays independent
+  ---
+  duration_ms: 1.992209
+  ...
+# Subtest: zero MAD is never accepted as a classified price anomaly
+ok 216 - zero MAD is never accepted as a classified price anomaly
+  ---
+  duration_ms: 0.166084
+  ...
+# Subtest: price evidence and reason labels must agree with the comparison object
+ok 217 - price evidence and reason labels must agree with the comparison object
+  ---
+  duration_ms: 0.235458
+  ...
+# Subtest: GET statistics uses exact relative endpoint, no body, credentials or redirects
+ok 218 - GET statistics uses exact relative endpoint, no body, credentials or redirects
+  ---
+  duration_ms: 13.540791
+  ...
+# Subtest: adapter returns only safe display data and never mutates response
+ok 219 - adapter returns only safe display data and never mutates response
+  ---
+  duration_ms: 0.730541
+  ...
+# Subtest: all twelve districts have complete translated names and appear in selector/chart
+ok 220 - all twelve districts have complete translated names and appear in selector/chart
+  ---
+  duration_ms: 22.9875
+  ...
+# Subtest: monthly rent, price per sqm, standard deviation and index display exact server metrics
+ok 221 - monthly rent, price per sqm, standard deviation and index display exact server metrics
+  ---
+  duration_ms: 2.003625
+  ...
+# Subtest: index explanation states citywide fixture baseline 100 and chart has baseline marker
+ok 222 - index explanation states citywide fixture baseline 100 and chart has baseline marker
+  ---
+  duration_ms: 1.864167
+  ...
+# Subtest: null metrics are unavailable, not formatted as zero
+ok 223 - null metrics are unavailable, not formatted as zero
+  ---
+  duration_ms: 1.879709
+  ...
+# Subtest: genuine zero sample dispersion stays zero
+ok 224 - genuine zero sample dispersion stays zero
+  ---
+  duration_ms: 2.620833
+  ...
+# Subtest: small sample withholds index and standard deviation with explicit explanation
+ok 225 - small sample withholds index and standard deviation with explicit explanation
+  ---
+  duration_ms: 1.889792
+  ...
+# Subtest: empty dataset with twelve empty districts renders safely
+ok 226 - empty dataset with twelve empty districts renders safely
+  ---
+  duration_ms: 1.8125
+  ...
+# Subtest: empty dataset with no district rows renders without invented coverage
+ok 227 - empty dataset with no district rows renders without invented coverage
+  ---
+  duration_ms: 0.713834
+  ...
+# Subtest: malformed, real-data, unsafe and legacy responses are rejected
+ok 228 - malformed, real-data, unsafe and legacy responses are rejected
+  ---
+  duration_ms: 0.394583
+  ...
+# Subtest: unknown, duplicate or incomplete district identities fail closed
+ok 229 - unknown, duplicate or incomplete district identities fail closed
+  ---
+  duration_ms: 0.19
+  ...
+# Subtest: nonfinite/string/negative metrics and invalid small-sample standard deviations fail closed
+ok 230 - nonfinite/string/negative metrics and invalid small-sample standard deviations fail closed
+  ---
+  duration_ms: 0.277375
+  ...
+# Subtest: incompatible formulas, baseline, ddof, hashes and reason codes are rejected
+ok 231 - incompatible formulas, baseline, ddof, hashes and reason codes are rejected
+  ---
+  duration_ms: 0.227292
+  ...
+# Subtest: network, 422, 503 and other HTTP failures map to sanitized categories
+ok 232 - network, 422, 503 and other HTTP failures map to sanitized categories
+  ---
+  duration_ms: 0.548333
+  ...
+# Subtest: malformed JSON and HTML cannot become statistics
+ok 233 - malformed JSON and HTML cannot become statistics
+  ---
+  duration_ms: 0.312875
+  ...
+# Subtest: missing transport never fetches or falls back to legacy
+ok 234 - missing transport never fetches or falls back to legacy
+  ---
+  duration_ms: 0.067959
+  ...
+# Subtest: request cancellation forwards AbortSignal and ignores late success
+ok 235 - request cancellation forwards AbortSignal and ignores late success
+  ---
+  duration_ms: 0.313125
+  ...
+# Subtest: statistics controller loading and successful publication
+ok 236 - statistics controller loading and successful publication
+  ---
+  duration_ms: 0.167375
+  ...
+# Subtest: stale statistics success cannot replace refreshed data
+ok 237 - stale statistics success cannot replace refreshed data
+  ---
+  duration_ms: 0.079791
+  ...
+# Subtest: stale errors and disposed requests cannot publish
+ok 238 - stale errors and disposed requests cannot publish
+  ---
+  duration_ms: 0.118917
+  ...
+# Subtest: explicit cancellation and unmount abort without late data
+ok 239 - explicit cancellation and unmount abort without late data
+  ---
+  duration_ms: 0.077958
+  ...
+# Subtest: statistics error is controlled and clears prior data
+ok 240 - statistics error is controlled and clears prior data
+  ---
+  duration_ms: 0.058791
+  ...
+# Subtest: translation parity and localized synthetic fixture separation remain explicit
+ok 241 - translation parity and localized synthetic fixture separation remain explicit
+  ---
+  duration_ms: 0.979416
+  ...
+# Subtest: district detail selection is independent of the estimation form
+ok 242 - district detail selection is independent of the estimation form
+  ---
+  duration_ms: 2.021208
+  ...
+# Subtest: component never imports a legacy panel, map, font or estimate mutation
+ok 243 - component never imports a legacy panel, map, font or estimate mutation
+  ---
+  duration_ms: 5.348167
+  ...
+# Subtest: captured workflow contracts are strict and synthetic
+ok 244 - captured workflow contracts are strict and synthetic
+  ---
+  duration_ms: 0.955375
+  ...
+# Subtest: workflow client sends only bounded same-origin GET requests
+ok 245 - workflow client sends only bounded same-origin GET requests
+  ---
+  duration_ms: 6.643167
+  ...
+# Subtest: invalid filters and paths never fetch
+ok 246 - invalid filters and paths never fetch
+  ---
+  duration_ms: 0.460917
+  ...
+# Subtest: disabled workflow transport never fetches
+ok 247 - disabled workflow transport never fetches
+  ---
+  duration_ms: 0.131708
+  ...
+# Subtest: operational private and malformed responses fail closed
+ok 248 - operational private and malformed responses fail closed
+  ---
+  duration_ms: 0.16625
+  ...
+# Subtest: invalid period provenance and temporal contradictions rejected
+ok 249 - invalid period provenance and temporal contradictions rejected
+  ---
+  duration_ms: 0.147833
+  ...
+# Subtest: status totals duplicates and malformed execution summaries rejected
+ok 250 - status totals duplicates and malformed execution summaries rejected
+  ---
+  duration_ms: 0.117584
+  ...
+# Subtest: API errors do not expose server traces
+ok 251 - API errors do not expose server traces
+  ---
+  duration_ms: 0.463584
+  ...
+# Subtest: controller loads history status totals and forwards filters
+ok 252 - controller loads history status totals and forwards filters
+  ---
+  duration_ms: 0.246334
+  ...
+# Subtest: attempt selection displays actual detail
+ok 253 - attempt selection displays actual detail
+  ---
+  duration_ms: 0.150958
+  ...
+# Subtest: empty and failed reads never invent attempts
+ok 254 - empty and failed reads never invent attempts
+  ---
+  duration_ms: 0.136333
+  ...
+# Subtest: late results cannot replace a newer filter
+ok 255 - late results cannot replace a newer filter
+  ---
+  duration_ms: 0.129542
+  ...
+# Subtest: disposed selection ignores late details
+ok 256 - disposed selection ignores late details
+  ---
+  duration_ms: 0.078709
+  ...
+# Subtest: summary distinguishes execution and observation times and counts
+ok 257 - summary distinguishes execution and observation times and counts
+  ---
+  duration_ms: 15.7805
+  ...
+# Subtest: failure interruption and reused receipt explanations are explicit
+ok 258 - failure interruption and reused receipt explanations are explicit
+  ---
+  duration_ms: 4.697416
+  ...
+# Subtest: HY EN RU translate statuses manual-only warnings and summary
+ok 259 - HY EN RU translate statuses manual-only warnings and summary
+  ---
+  duration_ms: 4.14125
+  ...
+# Subtest: native buttons and status labels support keyboard selection
+ok 260 - native buttons and status labels support keyboard selection
+  ---
+  duration_ms: 1.109792
+  ...
+# Subtest: history has no execution retry reconciliation or cleanup control
+ok 261 - history has no execution retry reconciliation or cleanup control
+  ---
+  duration_ms: 1.20875
+  ...
+# Subtest: workflow controller cannot invoke other panels or mutations
+ok 262 - workflow controller cannot invoke other panels or mutations
+  ---
+  duration_ms: 0.153917
+  ...
+1..262
+# tests 262
+# suites 0
+# pass 262
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 562.685

@@ -1,0 +1,9 @@
+.............../backend/venv/lib/python3.9/site-packages/rdflib/plugins/sparql/parser.py:1553: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  return Query.parseString(q, parseAll=True)
+./backend/venv/lib/python3.9/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+  return fn(self, *args, **kwargs)
+..................
+----------------------------------------------------------------------
+Ran 32 tests in 3.387s
+
+OK

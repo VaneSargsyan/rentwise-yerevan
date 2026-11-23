@@ -1,0 +1,58 @@
+COMMAND: node --test frontend/tests/interval.test.mjs
+FINAL RESULT: passed; captured output follows
+
+TAP version 13
+# Subtest: actual captured interval contract validates and stays synthetic
+ok 1 - actual captured interval contract validates and stays synthetic
+  ---
+  duration_ms: 0.896916
+  ...
+# Subtest: interval request uses one fixed POST and preserves floor zero
+ok 2 - interval request uses one fixed POST and preserves floor zero
+  ---
+  duration_ms: 10.463625
+  ...
+# Subtest: missing floor stays distinct and response missingness is checked
+ok 3 - missing floor stays distinct and response missingness is checked
+  ---
+  duration_ms: 0.686166
+  ...
+# Subtest: nonfinite reversed inconsistent and operational results fail closed
+ok 4 - nonfinite reversed inconsistent and operational results fail closed
+  ---
+  duration_ms: 0.124416
+  ...
+# Subtest: disabled transport and invalid inputs never fetch
+ok 5 - disabled transport and invalid inputs never fetch
+  ---
+  duration_ms: 0.276709
+  ...
+# Subtest: service failures and malformed response text are sanitized
+ok 6 - service failures and malformed response text are sanitized
+  ---
+  duration_ms: 0.301375
+  ...
+# Subtest: controller requests calibration without invoking the other estimator
+ok 7 - controller requests calibration without invoking the other estimator
+  ---
+  duration_ms: 0.2205
+  ...
+# Subtest: all locales distinguish nominal synthetic coverage from market confidence
+ok 8 - all locales distinguish nominal synthetic coverage from market confidence
+  ---
+  duration_ms: 24.136084
+  ...
+# Subtest: disposed experiment cannot publish a late calibration result
+ok 9 - disposed experiment cannot publish a late calibration result
+  ---
+  duration_ms: 0.326042
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.031708

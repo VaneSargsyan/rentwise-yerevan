@@ -1,0 +1,112 @@
+{
+  "listing": {
+    "schema_version": "1.0.0",
+    "input_kind": "synthetic_only",
+    "operational_authorization": false,
+    "real_data_eligible": false,
+    "manual_execution_only": true,
+    "execution_via_api": false,
+    "attempts": [
+      {
+        "id": "synthetic-attempt-demo",
+        "operation_id": "synthetic-workflow-9cff2961fba027f5976751e04290bab61bdb985b87fd765cffd54b6ba29c8d2a",
+        "retry_of": null,
+        "period": {
+          "id": "2026-W45",
+          "iso_year": 2026,
+          "iso_week": 45,
+          "timezone": "Asia/Yerevan",
+          "start_at": "2026-11-01T20:00:00.000000+00:00",
+          "end_at": "2026-11-08T20:00:00.000000+00:00"
+        },
+        "fixture_name": "positive",
+        "fixture_version": "1.0.0",
+        "fixture_sha256": "1ab210a49953f62fcc0a9d21deda4aef0db25321548d6d9d2f85db010d2cc39a",
+        "fixture_batch_id": "synthetic-weekly-batch-48bffc1d1c6e7ce47335de8bf107c7507e66edf1bba1160c09f6d5bc201fa98d",
+        "observation_at": "2026-11-05T08:00:00.000000+00:00",
+        "evaluation_at": "2026-11-05T08:00:00.000000+00:00",
+        "status": "succeeded",
+        "started_at": "2026-12-10T12:00:00.000000+00:00",
+        "finished_at": "2026-12-10T12:00:00.000000+00:00",
+        "error_category": null,
+        "summary": {
+          "processed_observations": 3,
+          "duplicate_observations": 0,
+          "created_inventory": 0,
+          "updated_inventory": 3,
+          "stale_listings": 0,
+          "archived_listings": 0,
+          "restored_listings": 0,
+          "source_outcome": "complete",
+          "inventory_commit_reused": false
+        },
+        "reconciled": false,
+        "schema_version": "1.0.0",
+        "input_kind": "synthetic_only"
+      }
+    ],
+    "total": 1,
+    "limit": 20,
+    "offset": 0
+  },
+  "detail": {
+    "schema_version": "1.0.0",
+    "input_kind": "synthetic_only",
+    "operational_authorization": false,
+    "real_data_eligible": false,
+    "manual_execution_only": true,
+    "execution_via_api": false,
+    "attempt": {
+      "id": "synthetic-attempt-demo",
+      "operation_id": "synthetic-workflow-9cff2961fba027f5976751e04290bab61bdb985b87fd765cffd54b6ba29c8d2a",
+      "retry_of": null,
+      "period": {
+        "id": "2026-W45",
+        "iso_year": 2026,
+        "iso_week": 45,
+        "timezone": "Asia/Yerevan",
+        "start_at": "2026-11-01T20:00:00.000000+00:00",
+        "end_at": "2026-11-08T20:00:00.000000+00:00"
+      },
+      "fixture_name": "positive",
+      "fixture_version": "1.0.0",
+      "fixture_sha256": "1ab210a49953f62fcc0a9d21deda4aef0db25321548d6d9d2f85db010d2cc39a",
+      "fixture_batch_id": "synthetic-weekly-batch-48bffc1d1c6e7ce47335de8bf107c7507e66edf1bba1160c09f6d5bc201fa98d",
+      "observation_at": "2026-11-05T08:00:00.000000+00:00",
+      "evaluation_at": "2026-11-05T08:00:00.000000+00:00",
+      "status": "succeeded",
+      "started_at": "2026-12-10T12:00:00.000000+00:00",
+      "finished_at": "2026-12-10T12:00:00.000000+00:00",
+      "error_category": null,
+      "summary": {
+        "processed_observations": 3,
+        "duplicate_observations": 0,
+        "created_inventory": 0,
+        "updated_inventory": 3,
+        "stale_listings": 0,
+        "archived_listings": 0,
+        "restored_listings": 0,
+        "source_outcome": "complete",
+        "inventory_commit_reused": false
+      },
+      "reconciled": false,
+      "schema_version": "1.0.0",
+      "input_kind": "synthetic_only"
+    }
+  },
+  "summary": {
+    "schema_version": "1.0.0",
+    "input_kind": "synthetic_only",
+    "operational_authorization": false,
+    "real_data_eligible": false,
+    "manual_execution_only": true,
+    "execution_via_api": false,
+    "status_counts": {
+      "started": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "interrupted": 0
+    },
+    "total": 1
+  }
+}

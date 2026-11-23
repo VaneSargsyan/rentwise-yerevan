@@ -1,0 +1,18 @@
+{
+  "schema_version": "wse-aggregate-csv-1.0.0",
+  "source": "wse_published_rental_aggregate",
+  "source_url": "https://wse.am/en/indeks-arendy-erevana/2026-11",
+  "input_kind": "real_aggregate",
+  "dataset_version": "wse-november-2026",
+  "publication_date": null,
+  "publication_date_evidence": null,
+  "observation_date": "2026-11-01",
+  "evaluated_on": null,
+  "license_id": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_scope": "published_aggregate_only",
+  "license_evidence_url": "https://wse.am/en/indeks-arendy-erevana/2026-11",
+  "attribution": "WSE.AM Yerevan Rent and Sale Index, November 2026",
+  "changes": "Canonical district mapping; separate published currencies; no conversion",
+  "expected_file_sha256": "a35c8f6af094038f41c6c020f6e72501887c1e7c3fb4d036201ffd091456045c"
+}

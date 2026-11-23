@@ -1,0 +1,8 @@
+COMMAND: backend/venv/bin/python -B -m unittest backend.tests.test_wse_import_readiness
+FINAL RESULT: passed; captured output follows
+
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.039s
+
+OK

@@ -1,0 +1,8 @@
+COMMAND: backend/venv/bin/python -B -m unittest backend.tests.test_rental_intervals
+FINAL RESULT: passed; captured output follows
+
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 1.100s
+
+OK

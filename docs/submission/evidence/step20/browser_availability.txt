@@ -1,0 +1,4 @@
+Browser skill bootstrap selection: No browser is available
+Supported troubleshooting discovery: []
+Owner indicated intent to connect browser. Two later supported connection retries: No browser is available
+No mounted browser, screenshots, screen reader or rendered viewport checks performed.

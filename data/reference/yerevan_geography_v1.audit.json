@@ -1,0 +1,1135 @@
+{
+  "audit_schema_version": 1,
+  "audited_on": "2026-11-13",
+  "reference_sha256": "0f025ef29827134b4ad82ca767a51ab5fd76e5ee72ddb7ea8b4e1b46cac0cff9",
+  "baseline_geometry_sha256": "065aca65f0311897341c33d9213dcb9448412dca42064f0f7a37c9afdc93a2b9",
+  "coverage_change": "none",
+  "records": [
+    {
+      "id": "local:metro:01",
+      "category": "metro",
+      "point_sha256": "aa7e0c8c930f39c847d7c95e4e1c483b2d7c0720375d128d6f16d4691d3c2530",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/barekamutiun/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:02",
+      "category": "metro",
+      "point_sha256": "d4f24e75cf547aba7f9cdc4c76907588d0b390ae78f4b1a600f4233432347480",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/bagramyan/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:03",
+      "category": "metro",
+      "point_sha256": "4f9483c680eaae6aecf60d646b1a345ff3b8a9092ddddc1ddcdcccb38b718916",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/eritasardakan/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:04",
+      "category": "metro",
+      "point_sha256": "1013b9885c813bdc2f212909c962e1db5e12fd8c3aa5547d3f627baca92cb8bb",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/republic-square/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        },
+        {
+          "url": "https://mapcarta.com/N5377634303",
+          "kind": "osm_derivative",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "coordinate_comparison",
+          "source_published_on": null,
+          "summary": "OSM-derived station point differs from the stored project coordinate; point semantics and source vintage differ.",
+          "coordinates": {
+            "latitude": 40.17758,
+            "longitude": 44.51554
+          }
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:05",
+      "category": "metro",
+      "point_sha256": "b8f051db17e158cbcf7b64a66a5c8cc17deb054d418ed04cc0b692fe75521a8a",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/zoravar-andranik/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:06",
+      "category": "metro",
+      "point_sha256": "338c419502a99ec8853ea6fa7eb4e6151d96a2527a445ab00d5c195699d3bccb",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/sasunci-david/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:07",
+      "category": "metro",
+      "point_sha256": "f1ff4dfbe416fd3a517db43642bda3ee95e3eb6cba580ccb7eed0a62b9182796",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/gorcaranain/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:08",
+      "category": "metro",
+      "point_sha256": "12e6644bdf2dc90d07c131a82c763169133d6d706acfca0d4823d693d4cefa3d",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/shengavit/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        },
+        {
+          "url": "https://mapcarta.com/N5332871624",
+          "kind": "osm_derivative",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "coordinate_comparison",
+          "source_published_on": null,
+          "summary": "OSM-derived station point differs from the stored project coordinate; this is a comparison, not verification.",
+          "coordinates": {
+            "latitude": 40.14492,
+            "longitude": 44.48585
+          }
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:09",
+      "category": "metro",
+      "point_sha256": "918ab68ff369ae9613b34b6ac1079894271ab0300ea70a236ba8355cb501d379",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/garegin-nzhdeh-square/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        },
+        {
+          "url": "https://am.geoview.info/garegin_nzdehi_hraparak,386606120n",
+          "kind": "osm_derivative",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "coordinate_comparison",
+          "source_published_on": null,
+          "summary": "OSM stop-position point differs from the project station representative; it must not be substituted silently.",
+          "coordinates": {
+            "latitude": 40.15026,
+            "longitude": 44.48269
+          }
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "local:metro:10",
+      "category": "metro",
+      "point_sha256": "c0bcf023e36fe7b0c37309383f81a414f19291779b2a648b6efd0aed28a508b2",
+      "original_local_source": "backend/app/services/location_analyzer.py:METRO_STATIONS",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yermetro.am/stations/charbah/",
+          "kind": "operator",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Operator station page confirms the Armenian station label; retrieved text does not establish the stored numeric coordinate.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "External origin and original acquisition date of the project coordinate are unknown.",
+        "A station name match does not identify a surveyed entrance or validate the numeric point."
+      ]
+    },
+    {
+      "id": "osm:way:167949735",
+      "category": "universities",
+      "point_sha256": "7739dbf2e8cc64245e2cba9afa0b28b0ed3acd2d79ec1716b37e8cc96b0ca9b6",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/167949735",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:relation:16017332",
+      "category": "universities",
+      "point_sha256": "dfee433b9993a35267aacad6cf24f207c06cbe5f4d0cf8ce5deb8200390e2b36",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/relation/16017332",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Retrieved OSM object title and tags confirm this identifier and institution name; no representative coordinate was exposed.",
+          "coordinates": null
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q467164",
+          "kind": "community_catalog",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "coordinate_comparison",
+          "source_published_on": null,
+          "summary": "Wikidata links the same OSM relation but its general coordinate differs; converted from displayed DMS, not treated as the relation center.",
+          "coordinates": {
+            "latitude": 40.1932,
+            "longitude": 44.5045
+          }
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:133000055",
+      "category": "universities",
+      "point_sha256": "5edb5564c4a7856729a511ba319afb710e4162d9c4d057d8272f4e401d3cb81d",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/133000055",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved.",
+        "Repeated institution name; three candidate buildings are excluded by the existing deterministic representative rule, without changing coverage."
+      ]
+    },
+    {
+      "id": "osm:way:168367917",
+      "category": "universities",
+      "point_sha256": "fe55b18279ad874c382dc33eae5c551afaf049e56ac91532f82b86015c530a13",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/168367917",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved.",
+        "Repeated institution name; three candidate buildings are excluded by the existing deterministic representative rule, without changing coverage."
+      ]
+    },
+    {
+      "id": "osm:way:997337669",
+      "category": "universities",
+      "point_sha256": "7b163bc308c429826c6003d7984652319f003a30433927a35e128312278a99e6",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/997337669",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved.",
+        "Repeated institution name; three candidate buildings are excluded by the existing deterministic representative rule, without changing coverage."
+      ]
+    },
+    {
+      "id": "osm:way:1554294598",
+      "category": "universities",
+      "point_sha256": "cf48be4cc3b7ef7b05d280b55ac175b3e901c76410edf3ca4643e75033a7caab",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/1554294598",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved.",
+        "Repeated institution name; three candidate buildings are excluded by the existing deterministic representative rule, without changing coverage."
+      ]
+    },
+    {
+      "id": "osm:node:4377805893",
+      "category": "universities",
+      "point_sha256": "0a7fe992a64c77c7a0973abaf883a80264d846fdcee9c190432a47af05676179",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/4377805893",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:1112724430",
+      "category": "universities",
+      "point_sha256": "cb4b2e9e965a8d9e6d7d731fdd968345eef8154abbd6c1bf00720b182b070dda",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/1112724430",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:2318194683",
+      "category": "universities",
+      "point_sha256": "436b4a0a74934e8c5ddbd13fc4971759defcbb95d43beed1cb2230524fe21690",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/2318194683",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:49734480",
+      "category": "universities",
+      "point_sha256": "8ed89d684a4abd7b7d718015aefedd502d4b3a8cbd1e5c16680dc7aa63575ab2",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/49734480",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:6632971852",
+      "category": "universities",
+      "point_sha256": "7c475faae9fbd37312b563373557e2af5f4dfe0f1b30ff6f225036ce6c94f39d",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/6632971852",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:397090291",
+      "category": "universities",
+      "point_sha256": "5fa9304129de5e1afc63df82a1d8910e81c6227d13d4b4b5fd98d0142955a1a0",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/397090291",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:relation:14884613",
+      "category": "universities",
+      "point_sha256": "6cf583241f3986d770b8029367eeaf36eb614f62027a851441654dff3a836cdd",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/relation/14884613",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:5018473374",
+      "category": "universities",
+      "point_sha256": "713ed844b27ed75d5afa0916bdfdd68006b48103f79d9a24f094ddaf90d33a26",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/5018473374",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:82692877",
+      "category": "universities",
+      "point_sha256": "83f01b476e77b40775f03f7d5b65818a5268b9c53a1e260ad86b5b3e4cf0ed11",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/82692877",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:4668675377",
+      "category": "universities",
+      "point_sha256": "4be0128ac9120e0209f24e799967f3a469388a60529b18ebe4e5c482de9a29e8",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/4668675377",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:relation:15349086",
+      "category": "universities",
+      "point_sha256": "18091a612978a0dca6fc3a0d50b0f123a86415f8c59f864fc115cc369f2e3916",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/relation/15349086",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:6687621320",
+      "category": "universities",
+      "point_sha256": "4ffabb776b6751a11968105420a9f77a92d34b98cf980118a4ded387a733fd24",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/6687621320",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:4801780188",
+      "category": "universities",
+      "point_sha256": "9c26b95b0c803ad9b71f0269d8b0bd9269877a3a618fff60ccb12530d9803184",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/4801780188",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:7469512392",
+      "category": "universities",
+      "point_sha256": "cd03deb9a05ef05287da44f6873c758b59133cc6add56e9a0c1e22df3b9e2558",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/7469512392",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:503931139",
+      "category": "universities",
+      "point_sha256": "0529643ed3cb1b2ee6f397a29a217c07716eda12b5ddac81cfff470d7baf460e",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/503931139",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:2269341279",
+      "category": "universities",
+      "point_sha256": "c2873537ebbe0ed8f6e4f2094acf262f4bca03a1d029d17d65e0484283ac11fb",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/2269341279",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:488241361",
+      "category": "universities",
+      "point_sha256": "32cec5060e26fde1371dd1a5789b249fde1e5c96a4cdde6e3f177dedba80f980",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/488241361",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:way:492129643",
+      "category": "universities",
+      "point_sha256": "11b456f7cbc99c42275f762711bee0d3a373f5aad8f0feb9c53deebe71686285",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/492129643",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:6900016998",
+      "category": "universities",
+      "point_sha256": "7a8a0e00cddfa9fa4914e9eac81c9cb73abf5d571e594729135b1b8510110748",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/6900016998",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "osm:node:10180991834",
+      "category": "universities",
+      "point_sha256": "4dcfd5ebcb9c25073f0d64463587e4d449a04ff70227692626ee85257651d97d",
+      "original_local_source": "data/processed/yerevan_universities.json",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "unverified",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/10180991834",
+          "kind": "originating_osm",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "unavailable",
+          "source_published_on": null,
+          "summary": "Object URL was attempted but inaccessible via the web tool. This is not evidence that the object is absent or the website is offline.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Original Overpass acquisition date and exact response are unknown.",
+        "OSM points or geometry centers are not surveyed entrances; institution operation and accreditation were not checked.",
+        "The stored name is retained; translation aliases and current institutional naming remain unresolved."
+      ]
+    },
+    {
+      "id": "local:center:republic-square",
+      "category": "city_center",
+      "point_sha256": "946c12e89a654254406b7bdec6851b4ff62f4bc7bd8b1d6a127217cda8bcb737",
+      "original_local_source": "backend/app/services/location_analyzer.py:CITY_CENTER",
+      "original_acquired_on": null,
+      "audit_evidence_acquired_on": "2026-11-13",
+      "identity_status": "confirmed",
+      "coordinate_status": "unverified",
+      "verified_on": null,
+      "verification_evidence": null,
+      "sources": [
+        {
+          "url": "https://yerevan.am/en/square/",
+          "kind": "municipality",
+          "accessed_on": "2026-11-13",
+          "access_method": "web_tool_representation",
+          "access_result": "identity_only",
+          "source_published_on": null,
+          "summary": "Municipal description identifies Republic Square in central Yerevan; it does not establish this project-defined numeric representative point.",
+          "coordinates": null
+        }
+      ],
+      "limitations": [
+        "Project-defined representative, not an official city centroid, boundary, or surveyed point.",
+        "Original coordinate acquisition date and external origin are unknown."
+      ]
+    }
+  ],
+  "limitations": [
+    "Audit date is the date source representations were inspected, not the unknown original acquisition date.",
+    "Web tool representations may be cached; no live acquisition time or upstream publication date is inferred.",
+    "No independently verified coordinates were established. All stored coordinates remain explicitly unverified.",
+    "No coordinates, IDs, names, candidate rows, or runtime representative selection were changed.",
+    "The three pre-existing Agrarian candidate exclusions remain; no additional university locations were added or removed.",
+    "Public-source summaries are paraphrases; no correspondence, contact fields or page bodies are retained."
+  ]
+}
