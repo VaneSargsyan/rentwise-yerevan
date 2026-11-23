@@ -657,3 +657,196 @@ button, input, select, textarea { font: inherit; }
 .rw-arch-legend span { display: flex; align-items: center; gap: 0.45rem; }
 .rw-arch-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 .rw-arch-legend small { color: #64748b; font-size: 0.7rem; margin-top: 0.15rem; }
+
+/* Polished UI/UX Layer: Soft Elevation, Smooth Micro-Interactions & Refined Card Hierarchy */
+.rw-marketplace-wrap {
+  animation: rwFadeUp 0.35s ease-out;
+}
+
+@keyframes rwFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-marketplace-wrap,
+  .rw-apt-card,
+  .rw-3d-pin,
+  .rw-arch-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.rw-apt-card {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  overflow: hidden;
+}
+
+.rw-apt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.11);
+  border-color: rgba(13, 148, 136, 0.45);
+}
+
+.rw-apt-media img {
+  transition: transform 0.35s ease;
+}
+
+.rw-apt-card:hover .rw-apt-media img {
+  transform: scale(1.03);
+}
+
+.rw-apt-price strong {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.rw-wse-link-btn {
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rw-wse-link-btn:hover {
+  background: #0d9488;
+  transform: translateY(-1px);
+}
+
+.rw-filter-bar select,
+.rw-filter-bar input {
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rw-filter-bar select:focus,
+.rw-filter-bar input:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+
+/* Hero side-by-side visual layout */
+.hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(118, 228, 214, 0.28);
+  background: rgba(16, 44, 67, 0.55);
+  box-shadow: 0 20px 42px rgba(5, 16, 28, 0.42);
+}
+
+.hero-visual img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual img {
+    max-height: 280px;
+  }
+}
+
+
+/* Prevent orphan Armenian letter wrap on hero headline */
+.hero-content { max-width: 640px; min-width: 0; }
+.hero h1 { font-size: clamp(2rem, 3.6vw, 3.45rem); line-height: 1.15; letter-spacing: normal; overflow-wrap: normal; word-break: normal; }
+.hero h1 span { margin-top: 4px; }
+
+/* RENTWISE HERO REDESIGN */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 540px;
+  padding: clamp(28px, 4.5vw, 65px);
+  background: linear-gradient(115deg, #08243b, #0c344b 65%, #0c5360);
+  border-radius: 24px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 59%;
+  background: url("./assets/rentwise-hero-yerevan.png") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%);
+  mask-image: linear-gradient(to right, transparent, #000 25%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+  max-width: 610px;
+  min-width: 0;
+}
+
+.hero h1,
+:lang(hy) .hero h1 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.18;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 300px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .hero::after {
+    top: auto;
+    width: 100%;
+    height: 310px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+  }
+}
+
+@media (max-width: 470px) {
+  .hero {
+    padding-bottom: 230px;
+  }
+
+  .hero::after {
+    height: 240px;
+  }
+
+  .hero h1,
+  :lang(hy) .hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+}
+
+/* Hide the old Hero photo only */
+.hero {
+  background-image: linear-gradient(115deg, #08243b, #0c344b 65%, #0c5360) !important;
+}
