@@ -1,0 +1,186 @@
+
+.rw-cards-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.rw-apt-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.rw-apt-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, .12);
+}
+
+.rw-apt-media {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rw-apt-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rw-risk-badge,
+.rw-risk-pill-sm {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    max-width: calc(100% - 24px);
+}
+
+.rw-risk-normal_price {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.rw-risk-needs_review {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.rw-risk-insufficient_data {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+.rw-risk-predatory_high {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+.rw-risk-anomalous_low {
+    background: #ffedd5 !important;
+    color: #9a3412 !important;
+}
+
+.rw-card-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.rw-apt-price strong {
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+.rw-apt-price span {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.rw-wse-link-btn {
+    text-align: center;
+}
+
+.rw-algo-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    line-height: 1.7;
+}
+
+.rw-prox-grid {
+    display: block;
+    white-space: normal;
+}
+
+.rw-mini-list-item img {
+    width: 88px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.rw-mini-item-info {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 1000px) {
+    .rw-cards-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .rw-cards-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rw-apt-card {
+        transition: none;
+    }
+
+    .rw-apt-card:hover {
+        transform: none;
+    }
+}
+
+/* Multilingual district value tier labels */
+
+.rw-tier-badge,
+.rw-modal-tier {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rw-3d-map-wrapper {
+  position: relative;
+}
+
+.rw-selected-district {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  max-width: calc(100% - 90px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.15);
+  pointer-events: none;
+}
+
+.rw-selected-district > span {
+  font-size: 26px;
+}
+
+.rw-selected-district strong {
+  display: block;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.rw-selected-district small {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 4px;
+}

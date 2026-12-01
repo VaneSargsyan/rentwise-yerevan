@@ -850,3 +850,39 @@ button, input, select, textarea { font: inherit; }
 .hero {
   background-image: linear-gradient(115deg, #08243b, #0c344b 65%, #0c5360) !important;
 }
+
+/* Admin Panel navigation */
+
+.integration-nav .rw-admin-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  order: 99;
+  margin-left: auto;
+  padding: 10px 16px;
+  border: 1px solid #0f766e;
+  border-radius: 10px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.integration-nav .rw-admin-access:hover {
+  background: #115e59;
+  color: #ffffff;
+}
+
+.integration-nav .rw-admin-access:focus-visible {
+  outline: 3px solid #2dd4bf;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .integration-nav .rw-admin-access {
+    margin-left: 0;
+  }
+}

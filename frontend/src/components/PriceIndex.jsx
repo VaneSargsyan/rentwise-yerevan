@@ -1,287 +1,374 @@
-import { integrationLabels } from "../research/integrationLabels.js";
 import { useEffect, useState } from "react";
+import { valueTierLabel } from "./valueTierLabels";
 import "./PriceIndex.css";
 
-const wsePublishedNov2026 = [
-  { district: "Whole Yerevan", amd: { all_apartments: 410000, one_room: 265000, two_rooms: 400000, three_rooms: 500000 }, usd: { all_apartments: 1138, one_room: 736, two_rooms: 1111, three_rooms: 1388 } },
-  { district: "Kentron", amd: { all_apartments: 550000, one_room: 320000, two_rooms: 502098, three_rooms: 620000 }, usd: { all_apartments: 1527, one_room: 889, two_rooms: 1394, three_rooms: 1722 } },
-  { district: "Arabkir", amd: { all_apartments: 430000, one_room: 300000, two_rooms: 400000, three_rooms: 470000 }, usd: { all_apartments: 1194, one_room: 833, two_rooms: 1111, three_rooms: 1305 } },
-  { district: "Nork-Marash", amd: { all_apartments: 425000, one_room: null, two_rooms: 400000, three_rooms: 500000 }, usd: { all_apartments: 1180, one_room: null, two_rooms: 1111, three_rooms: 1388 } },
-  { district: "Davtashen", amd: { all_apartments: 400000, one_room: null, two_rooms: 350000, three_rooms: 500000 }, usd: { all_apartments: 1111, one_room: null, two_rooms: 972, three_rooms: 1388 } },
-  { district: "Avan", amd: { all_apartments: 380000, one_room: null, two_rooms: 350000, three_rooms: 390000 }, usd: { all_apartments: 1055, one_room: null, two_rooms: 972, three_rooms: 1083 } },
-  { district: "Ajapnyak", amd: { all_apartments: 380000, one_room: 230000, two_rooms: 350000, three_rooms: 420000 }, usd: { all_apartments: 1055, one_room: 639, two_rooms: 972, three_rooms: 1166 } },
-  { district: "Kanaker-Zeytun", amd: { all_apartments: 350000, one_room: 250000, two_rooms: 360000, three_rooms: 370000 }, usd: { all_apartments: 972, one_room: 694, two_rooms: 1000, three_rooms: 1027 } },
-  { district: "Malatia-Sebastia", amd: { all_apartments: 350000, one_room: null, two_rooms: 330000, three_rooms: 350000 }, usd: { all_apartments: 972, one_room: null, two_rooms: 916, three_rooms: 972 } },
-  { district: "Shengavit", amd: { all_apartments: 320000, one_room: 250000, two_rooms: 315000, three_rooms: 360000 }, usd: { all_apartments: 889, one_room: 694, two_rooms: 875, three_rooms: 1000 } },
-  { district: "Nor Nork", amd: { all_apartments: 300000, one_room: 250000, two_rooms: 310000, three_rooms: 320000 }, usd: { all_apartments: 833, one_room: 694, two_rooms: 861, three_rooms: 889 } },
-  { district: "Erebuni", amd: { all_apartments: 270000, one_room: 250000, two_rooms: 280000, three_rooms: 400000 }, usd: { all_apartments: 750, one_room: 694, two_rooms: 777, three_rooms: 1111 } },
-];
-
-const labels = {
+const translations = {
   hy: {
-    eyebrow: "ՇՈՒԿԱՅԻ ՎԵՐԼՈՒԾՈՒԹՅՈՒՆ",
-    title: "Երևանի վարձավճարները՝ ըստ վարչական շրջանների",
-    subtitle: "Համեմատիր WSE.AM-ի հրապարակված ամսական վարձակալության ցուցանիշները։",
+    title: "Երևանի վարձակալության շուկա",
+    subtitle: "Վարձակալության շուկայի տվյալների վերլուծություն",
+    total: "Հայտարարություններ",
+    average: "Միջին ամսական վարձ",
+    median: "Մեդիանային վարձ",
+    sqm: "Մեդիանային գին / մ²",
+    coverage: "Ընդգրկված շրջաններ",
+    stddev: "Ստանդարտ շեղում",
+    district: "Վարչական շրջան",
+    count: "Քանակ",
+    index: "Գնային ինդեքս",
+    tier: "Արժեքային դաս",
+    rooms: "սենյակ",
+    roomChart: "Բաշխումն ըստ սենյակների",
+    rentChart: "Վարձավճարներն ըստ շրջանների",
+    indexChart: "Շրջանների գնային ինդեքս",
     comparison: "Վարչական շրջանների համեմատություն",
-    select: "Ընտրիր վարչական շրջանը",
-    type: "Բնակարանի տեսակ",
-    rent: "Հրապարակված ամսական վարձավճար",
-    source: "Աղբյուր",
-    date: "Տվյալների ամսաթիվ",
     loading: "Տվյալները բեռնվում են...",
-    error: "Չհաջողվեց ստանալ տվյալները։",
-    empty: "Տվյալներ դեռ չկան։",
-    unavailable: "Տվյալ չկա",
-    note: "Սրանք հրապարակված շուկայական ցուցանիշներ են (WSE.AM, 01.11.2026, CC-BY-4.0)։",
-    amd: "դրամ",
-    districtCol: "Վարչական շրջան",
-    attribution: "Աղբյուր՝ WSE.AM («Ինդեքս Երևանի վարձակալության», 01.11.2026, լիցենզիա՝ CC-BY-4.0)",
-    types: {
-      all_apartments: "Բոլոր բնակարանները",
-      one_room: "1 սենյականոց",
-      two_rooms: "2 սենյականոց",
-      three_rooms: "3 սենյականոց"
-    }
+    error: "Վիճակագրությունը հասանելի չէ։",
+    insufficient: "Անբավարար տվյալներ",
+    baseline: "Բազային արժեք",
+    minSample: "Նվազագույն դիտարկումներ",
+    retry: "Կրկին փորձել",
+    meanMode: "Միջին",
+    medianMode: "Մեդիան",
+    note: "Փորձնական կրթական վերլուծություն՝ սահմանափակ ընտրանքի հիման վրա։ Գները առաջարկվող վարձավճարներն են, ոչ թե հաստատված գործարքների արժեքները։"
   },
   en: {
-    eyebrow: "MARKET ANALYTICS",
-    title: "Rental prices across Yerevan districts",
-    subtitle: "Compare monthly rental figures published by WSE.AM.",
+    title: "Yerevan Rental Market",
+    subtitle: "Data-driven rental market analytics",
+    total: "Listings",
+    average: "Average monthly rent",
+    median: "Median rent",
+    sqm: "Median price / m²",
+    coverage: "District coverage",
+    stddev: "Standard deviation",
+    district: "District",
+    count: "Count",
+    index: "Price index",
+    tier: "Value tier",
+    rooms: "rooms",
+    roomChart: "Distribution by room count",
+    rentChart: "Rental prices by district",
+    indexChart: "Neighborhood Price Index",
     comparison: "District comparison",
-    select: "Select a district",
-    type: "Apartment type",
-    rent: "Published monthly rent",
-    source: "Source",
-    date: "Reference date",
-    loading: "Loading data...",
-    error: "Unable to load price data.",
-    empty: "No data available.",
-    unavailable: "Not available",
-    note: "These are published market figures (WSE.AM, 2026-11-01, CC-BY-4.0).",
-    amd: "AMD",
-    districtCol: "District",
-    attribution: "Source: WSE.AM (Yerevan Rent Index, 2026-11-01, CC-BY-4.0)",
-    types: {
-      all_apartments: "All apartments",
-      one_room: "1 room",
-      two_rooms: "2 rooms",
-      three_rooms: "3 rooms"
-    }
+    loading: "Loading analytics...",
+    error: "Analytics unavailable.",
+    insufficient: "Insufficient data",
+    baseline: "Baseline",
+    minSample: "Minimum observations",
+    retry: "Try again",
+    meanMode: "Mean",
+    medianMode: "Median",
+    note: "Experimental educational analysis based on a limited sample. Prices are advertised rents, not verified transaction values."
   },
   ru: {
-    eyebrow: "АНАЛИТИКА РЫНКА",
-    title: "Арендные цены по районам Еревана",
-    subtitle: "Сравни опубликованные WSE.AM показатели месячной аренды.",
+    title: "Рынок аренды Еревана",
+    subtitle: "Аналитика рынка аренды жилья",
+    total: "Объявления",
+    average: "Средняя месячная аренда",
+    median: "Медианная аренда",
+    sqm: "Медианная цена / м²",
+    coverage: "Охват районов",
+    stddev: "Стандартное отклонение",
+    district: "Район",
+    count: "Количество",
+    index: "Индекс цен",
+    tier: "Ценовая категория",
+    rooms: "комн.",
+    roomChart: "Распределение по комнатам",
+    rentChart: "Стоимость аренды по районам",
+    indexChart: "Индекс цен районов",
     comparison: "Сравнение районов",
-    select: "Выбери район",
-    type: "Тип квартиры",
-    rent: "Опубликованная месячная аренда",
-    source: "Источник",
-    date: "Дата данных",
-    loading: "Загрузка данных...",
-    error: "Не удалось загрузить данные.",
-    empty: "Данных пока нет.",
-    unavailable: "Нет данных",
-    note: "Это опубликованные рыночные показатели (WSE.AM, 01.11.2026, CC-BY-4.0).",
-    amd: "AMD",
-    districtCol: "Район",
-    attribution: "Источник: WSE.AM (Индекс аренды Еревана, 01.11.2026, CC-BY-4.0)",
-    types: {
-      all_apartments: "Все квартиры",
-      one_room: "1-комнатная",
-      two_rooms: "2-комнатная",
-      three_rooms: "3-комнатная"
-    }
+    loading: "Загрузка аналитики...",
+    error: "Аналитика недоступна.",
+    insufficient: "Недостаточно данных",
+    baseline: "Базовое значение",
+    minSample: "Минимум наблюдений",
+    retry: "Повторить",
+    meanMode: "Среднее",
+    medianMode: "Медиана",
+    note: "Учебный экспериментальный анализ на ограниченной выборке. Цены отражают предложения, а не подтверждённые сделки."
   }
 };
 
-const districtNames = {
-  "Whole Yerevan": ["Ամբողջ Երևան", "Whole Yerevan", "Весь Ереван"],
-  Kentron: ["Կենտրոն", "Kentron", "Кентрон"],
-  Arabkir: ["Արաբկիր", "Arabkir", "Арабкир"],
-  Erebuni: ["Էրեբունի", "Erebuni", "Эребуни"],
-  "Kanaker-Zeytun": ["Քանաքեռ-Զեյթուն", "Kanaker-Zeytun", "Канакер-Зейтун"],
-  "Malatia-Sebastia": ["Մալաթիա-Սեբաստիա", "Malatia-Sebastia", "Малатия-Себастия"],
-  Avan: ["Ավան", "Avan", "Аван"],
-  Ajapnyak: ["Աջափնյակ", "Ajapnyak", "Ачапняк"],
-  Davtashen: ["Դավթաշեն", "Davtashen", "Давташен"],
-  "Nor Nork": ["Նոր Նորք", "Nor Nork", "Нор Норк"],
-  "Nork-Marash": ["Նորք-Մարաշ", "Nork-Marash", "Норк-Мараш"],
-  Shengavit: ["Շենգավիթ", "Shengavit", "Шенгавит"],
-  Nubarashen: ["Նուբարաշեն", "Nubarashen", "Нубарашен"]
-};
+const districts = [
+  ["Կենտրոն", "Kentron", "Кентрон"],
+  ["Արաբկիր", "Arabkir", "Арабкир"],
+  ["Դավթաշեն", "Davtashen", "Давташен"],
+  ["Աջափնյակ", "Ajapnyak", "Ачапняк"],
+  ["Նոր Նորք", "Nor Nork", "Нор Норк"],
+  ["Շենգավիթ", "Shengavit", "Шенгавит"],
+  ["Մալաթիա-Սեբաստիա", "Malatia-Sebastia", "Малатия-Себастия"],
+  ["Էրեբունի", "Erebuni", "Эребуни"],
+  ["Ավան", "Avan", "Аван"],
+  ["Քանաքեռ-Զեյթուն", "Kanaker-Zeytun", "Канакер-Зейтун"],
+  ["Նորք-Մարաշ", "Nork-Marash", "Норк-Мараш"],
+  ["Նուբարաշեն", "Nubarashen", "Нубарашен"]
+];
 
-const languageIndex = { hy: 0, en: 1, ru: 2 };
+export default function PriceIndex({ language = "hy" }) {
+  const t = translations[language] || translations.hy;
 
-function PriceIndex({ language = "hy", blocked = false }) {
-  const [source, setSource] = useState("wse");
-  const [data, setData] = useState([]);
-  const [selectedDistrict, setSelected] = useState("");
-  const [apartmentType, setApartmentType] = useState("all_apartments");
-  const [metadata, setMetadata] = useState(null);
+  const langIndex = { hy: 0, en: 1, ru: 2 }[language] ?? 0;
+  const locale = {
+    hy: "hy-AM",
+    en: "en-US",
+    ru: "ru-RU"
+  }[language] || "hy-AM";
+
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const t = labels[language] || labels.hy;
-
-  const format = (value) =>
-    new Intl.NumberFormat(
-      language === "hy" ? "hy-AM" : language === "ru" ? "ru-RU" : "en-US",
-      { maximumFractionDigits: 0 }
-    ).format(value);
-
-  const name = (district) =>
-    districtNames[district]?.[languageIndex[language] ?? 0] || district;
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [metric, setMetric] = useState("average");
 
   useEffect(() => {
-    if (blocked) return;
     const controller = new AbortController();
 
+    setLoading(true);
+    setError(false);
+    setData(null);
+
     async function load() {
-      setLoading(true);
-      setError("");
-      setData([]);
-      setMetadata(null);
-
       try {
-        const endpoint = source === "wse"
-          ? "http://127.0.0.1:8000/api/price-index"
-          : "http://127.0.0.1:8000/api/yerevanestate-price-index";
-
-        const response = await fetch(endpoint, {
-          signal: controller.signal
+        const response = await fetch("/api/public/analytics", {
+          signal: controller.signal,
+          cache: "no-store"
         });
 
-        if (!response.ok) throw new Error("Request failed");
+        if (!response.ok) throw new Error();
 
         const result = await response.json();
 
-        if (!controller.signal.aborted) {
-          setData(Array.isArray(result.districts) ? result.districts : []);
-          setMetadata({
-            source: result.source,
-            referenceDate: result.reference_date || result.reference_month,
-            currency: result.currency
-          });
-          setError("");
-        }
-      } catch (err) {
-        if (err.name !== "AbortError" && !controller.signal.aborted) {
-          setError("fetch");
-        }
+        if (
+          result.status !== "available" ||
+          !Array.isArray(result.byDistrict) ||
+          !Array.isArray(result.byRooms)
+        ) throw new Error();
+
+        if (!controller.signal.aborted) setData(result);
+      } catch {
+        if (!controller.signal.aborted) setError(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
     }
 
     load();
+
     return () => controller.abort();
-  }, [source, blocked]);
+  }, [retry]);
 
-  const selected = data.some(item => item.district === selectedDistrict)
-    ? selectedDistrict : (data[0]?.district ?? "");
+  const name = district =>
+    districts.find(d => d[0] === district)?.[langIndex] || district;
 
-  const getRent = (item) =>
-    source === "wse"
-      ? item?.published_rent_amd?.[apartmentType]
-      : item?.median_rent_usd?.[apartmentType];
+  const format = (value, digits = 0) =>
+    Number.isFinite(value)
+      ? new Intl.NumberFormat(locale, {
+          maximumFractionDigits: digits
+        }).format(value)
+      : "—";
 
-  const currency = metadata?.currency || (source === "wse" ? "AMD" : "USD");
+  const money = value =>
+    Number.isFinite(value) ? `${format(value)} ֏` : "—";
 
-  const current = data.find((item) => item.district === selected);
-  const currentRent = getRent(current);
+  const chartData = (data?.byDistrict || [])
+    .filter(row => Number.isFinite(row[metric]))
+    .sort((a, b) => b[metric] - a[metric]);
 
-  const chartData = data
-    .filter((item) => Number.isFinite(getRent(item)))
-    .sort((a, b) => getRent(b) - getRent(a));
+  const indexed = (data?.byDistrict || [])
+    .filter(row => Number.isFinite(row.price_index))
+    .sort((a, b) => b.price_index - a.price_index);
 
   const maxRent = Math.max(
-    ...chartData.map((item) => getRent(item)),
-    1
+    1, ...chartData.map(row => row[metric])
   );
 
-  if (blocked) return <section className="price-index" id="price-index">
-        <h2>{t.title}</h2>
-        <p role="status" className="integration-notice">{integrationLabels[language].publishedNotice}</p>
-        <p className="price-index-subtitle">{t.attribution}</p>
-        <div className="wse-stat-scroll" tabIndex={0} role="region" aria-label={t.title}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t.districtCol}</th>
-                <th scope="col">{t.types.all_apartments} (AMD / USD)</th>
-                <th scope="col">{t.types.one_room} (AMD)</th>
-                <th scope="col">{t.types.two_rooms} (AMD)</th>
-                <th scope="col">{t.types.three_rooms} (AMD)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {wsePublishedNov2026.map((row) => (
-                <tr key={row.district}>
-                  <th scope="row">{name(row.district)}</th>
-                  <td>{format(row.amd.all_apartments)} AMD (${format(row.usd.all_apartments)})</td>
-                  <td>{row.amd.one_room != null ? `${format(row.amd.one_room)} AMD` : "—"}</td>
-                  <td>{row.amd.two_rooms != null ? `${format(row.amd.two_rooms)} AMD` : "—"}</td>
-                  <td>{row.amd.three_rooms != null ? `${format(row.amd.three_rooms)} AMD` : "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>;
+  const maxIndex = Math.max(
+    125, ...indexed.map(row => row.price_index)
+  );
 
   return (
-    <section className="price-index" id="price-index">
-      <div className="price-index-heading">
-        <span className="price-index-eyebrow">{t.eyebrow}</span>
+    <section className="rw-market" id="price-index">
+
+      <header className="rw-market-heading">
+        <span>RENTWISE · MARKET INTELLIGENCE</span>
         <h2>{t.title}</h2>
         <p>{t.subtitle}</p>
-      </div>
-      {loading && <p className="price-index-message">{t.loading}</p>}
-      {!loading && error && <p className="price-index-message">{t.error}</p>}
-      {!loading && !error && !data.length && <p className="price-index-message">{t.empty}</p>}
-      {!loading && !error && data.length > 0 && (
+      </header>
+
+      {loading && <p role="status">{t.loading}</p>}
+
+      {error && (
+        <div role="alert">
+          <p>{t.error}</p>
+          <button onClick={() => setRetry(r => r + 1)}>
+            {t.retry}
+          </button>
+        </div>
+      )}
+
+      {data && (
         <>
-          {current && (
-            <div className="price-index-stats">
-              <div className="price-index-stat">
-                <span>{t.rent}</span>
-                <strong>{currentRent == null ? t.unavailable : `${format(currentRent)} ${currency}`}</strong>
+          <div className="rw-market-kpis">
+            {[
+              [t.total, data.total],
+              [t.average, money(data.average)],
+              [t.median, money(data.median)],
+              [t.sqm, money(data.median_per_sqm)],
+              [t.coverage, `${data.districts_covered} / 12`],
+              [t.stddev, money(data.stddev)]
+            ].map(([label, value]) => (
+              <article className="rw-market-kpi" key={label}>
+                <small>{label}</small>
+                <strong>{value}</strong>
+              </article>
+            ))}
+          </div>
+
+          <div className="rw-market-charts">
+
+            <article className="rw-market-panel">
+              <h3>{t.rentChart}</h3>
+
+              <div className="rw-market-toggle">
+                {[
+                  ["average", t.meanMode],
+                  ["median", t.medianMode]
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={metric === value}
+                    className={metric === value ? "active" : ""}
+                    onClick={() => setMetric(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
-              <div className="price-index-stat">
-                <span>{t.source}</span>
-                <strong>{metadata?.source || "WSE.AM"}</strong>
-              </div>
-              <div className="price-index-stat">
-                <span>{t.date}</span>
-                <strong>{metadata?.referenceDate || t.unavailable}</strong>
-              </div>
-            </div>
-          )}
-          <div className="price-index-chart">
-            {chartData.map((item) => {
-              const rent = getRent(item);
-              return (
-                <div className="price-index-bar-row" key={item.district}>
-                  <div className="price-index-bar-label">
-                    <span>{name(item.district)}</span>
-                    <strong>{format(rent)} {currency}</strong>
+
+              {chartData.map(row => (
+                <div className="rw-market-bar" key={row.district}>
+                  <div className="rw-market-bar-label">
+                    <span>{name(row.district)}</span>
+                    <strong>{money(row[metric])}</strong>
                   </div>
-                  <div className="price-index-track">
-                    <div
-                      className={`price-index-fill ${item.district === selected ? "active" : ""}`}
-                      style={{ width: `${(rent / maxRent) * 100}%` }}
-                    />
+                  <div className="rw-market-track">
+                    <div style={{
+                      width: `${row[metric] / maxRent * 100}%`
+                    }} />
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </article>
+
+            <article className="rw-market-panel">
+              <h3>{t.indexChart}</h3>
+
+              <p>{t.baseline}: {money(
+                data.index_baseline_amd_per_sqm
+              )}/m²</p>
+
+              <p>{t.minSample}: {
+                data.minimum_index_observations
+              }</p>
+
+              {indexed.map(row => (
+                <div className="rw-market-bar" key={row.district}>
+                  <div className="rw-market-bar-label">
+                    <span>{name(row.district)}</span>
+                    <strong>{format(row.price_index, 2)}</strong>
+                  </div>
+
+                  <div className="rw-market-track rw-index-track">
+                    <div style={{
+                      width: `${row.price_index / maxIndex * 100}%`
+                    }} />
+                    <i style={{
+                      left: `${100 / maxIndex * 100}%`
+                    }} />
+                  </div>
+
+                  <small>{valueTierLabel(
+                    row.value_tier, language
+                  )}</small>
+                </div>
+              ))}
+
+              {!indexed.length && <p>{t.insufficient}</p>}
+
+              <p>100 = {t.baseline}</p>
+            </article>
+
+            <article className="rw-market-panel">
+              <h3>{t.roomChart}</h3>
+
+              {data.byRooms.map(row => (
+                <div className="rw-market-bar" key={row.rooms}>
+                  <div className="rw-market-bar-label">
+                    <span>{row.rooms} {t.rooms}</span>
+                    <strong>
+                      {row.count} · {format(row.percentage, 2)}%
+                    </strong>
+                  </div>
+                  <div className="rw-market-track rw-room-track">
+                    <div style={{
+                      width: `${row.percentage}%`
+                    }} />
+                  </div>
+                </div>
+              ))}
+            </article>
+
           </div>
-          <p className="price-index-warning">{t.note}</p>
+
+          <article className="rw-market-panel">
+            <h3>{t.comparison}</h3>
+
+            <div className="rw-market-table-wrap" tabIndex={0}>
+              <table className="rw-market-table">
+                <thead>
+                  <tr>
+                    <th>{t.district}</th>
+                    <th>{t.count}</th>
+                    <th>{t.meanMode}</th>
+                    <th>{t.medianMode}</th>
+                    <th>{t.sqm}</th>
+                    <th>{t.stddev}</th>
+                    <th>{t.index}</th>
+                    <th>{t.tier}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.byDistrict.map(row => (
+                    <tr key={row.district}>
+                      <th scope="row">{name(row.district)}</th>
+                      <td>{row.count}</td>
+                      <td>{money(row.average)}</td>
+                      <td>{money(row.median)}</td>
+                      <td>{money(row.median_per_sqm)}</td>
+                      <td>{money(row.stddev)}</td>
+                      <td>{format(row.price_index, 2)}</td>
+                      <td>
+                        <span className={
+                          `rw-market-tier ${row.value_tier}`
+                        }>
+                          {valueTierLabel(row.value_tier, language)}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <footer className="rw-market-footer">
+            <strong>WSE.AM · Educational Snapshot</strong>
+            <p>{t.note}</p>
+          </footer>
         </>
       )}
+
     </section>
   );
 }
-
-export default PriceIndex;

@@ -1,3 +1,6 @@
+import './RealListingPolish.css';
+import { valueTierLabel } from './valueTierLabels';
+
 import React, { useEffect, useState } from 'react';
 import Yerevan3DBuildingsMap from './Yerevan3DBuildingsMap.jsx';
 
@@ -5,8 +8,8 @@ const copyByLang = {
   hy: {
     loading: 'Բեռնվում են WSE.AM-ի իրական բնակարանները և շուկայական վերլուծությունը…',
     error: 'Այս պահին հնարավոր չեղավ բեռնել հայտարարությունները։',
-    badge: 'ԻՐԱԿԱՆ ՇՈՒԿԱ · WSE.AM (0 PII)',
-    subtitle: 'Իրական հայտարարություններ լուսանկարներով, արդար գնի ML գնահատականով և անվտանգությամբ (առանց հեռախոսահամարի):',
+    badge: 'ԻՐԱԿԱՆ ՏՎՅԱԼՆԵՐ · WSE.AM',
+    subtitle: 'Իրական հայտարարությունների ուսումնական հավաքածու։ Ընթացիկ հասանելիությունը հաստատված չէ։',
     allDistricts: 'Բոլոր շրջանները',
     allRooms: 'Սենյակներ',
     roomSuffix: 'սենյակ',
@@ -22,7 +25,7 @@ const copyByLang = {
     gridView: 'Ցանցի տեսք',
     sqm: 'մ²',
     floor: 'հարկ',
-    fairPrice: 'Արդար գին՝',
+    fairPrice: 'ML գնահատում՝',
     stdDev: 'StdDev՝',
     metro: 'Մետրո', uni: 'Բուհ', school: 'Դպրոց', kg: 'Մանկապարտեզ',
     km: 'կմ',
@@ -36,7 +39,7 @@ const copyByLang = {
     kpiTotal: 'Իրական բնակարաններ',
     kpiAvgRent: 'Միջին ամսական վարձ',
     kpiAvgSqm: 'Միջին 1 մ² գին',
-    kpiFairShare: 'Արդար գնով առաջարկներ',
+    kpiFairShare: 'Առանց հայտնաբերված գնային շեղման',
     chartDistrictRent: 'Միջին ամսական վարձավճարն ըստ վարչական շրջանների (֏)',
     chartDistrictSqm: 'Մեկ մ²-ի արժեքն ըստ շրջանների (֏/մ²)',
     chartFairDiff: 'Շուկայական շեղումը ML արդար գնից (%)',
@@ -48,9 +51,9 @@ const copyByLang = {
     roomsInput: 'Սենյակ',
     floorInput: 'Հարկ',
     totalFloorsInput: 'Հարկայնություն',
-    calcBtn: 'Հաշվել արդար գինը',
+    calcBtn: 'Գնահատել վարձավճարը',
     calculating: 'Հաշվարկվում է…',
-    estRent: 'Գնահատված արդար վարձ՝',
+    estRent: 'Գնահատված վարձ՝',
     confRange: 'Միջակայք (±0.5 StdDev)՝',
     resolvedDistrict: 'Վարչական շրջան՝',
     centerDist: 'Կենտրոնից՝',
@@ -58,8 +61,8 @@ const copyByLang = {
   en: {
     loading: 'Loading real WSE.AM apartments and market analytics…',
     error: 'Unable to load listings right now.',
-    badge: 'LIVE MARKET · WSE.AM (0 PII)',
-    subtitle: 'Real verified apartment photos, ML fair-price benchmarks, and zero-PII privacy protection.',
+    badge: 'REAL DATA · WSE.AM',
+    subtitle: 'Educational dataset of real listings. Current availability is unverified.',
     allDistricts: 'All Districts',
     allRooms: 'Rooms',
     roomSuffix: 'rooms',
@@ -75,7 +78,7 @@ const copyByLang = {
     gridView: 'Grid view',
     sqm: 'm²',
     floor: 'floor',
-    fairPrice: 'Fair Price:',
+    fairPrice: 'ML Estimate:',
     stdDev: 'StdDev:',
     metro: 'Metro', uni: 'University', school: 'School', kg: 'Kindergarten',
     km: 'km',
@@ -89,7 +92,7 @@ const copyByLang = {
     kpiTotal: 'Indexed Apartments',
     kpiAvgRent: 'Average Monthly Rent',
     kpiAvgSqm: 'Average Price / m²',
-    kpiFairShare: 'Fair-Priced Share',
+    kpiFairShare: 'Normal Price Share',
     chartDistrictRent: 'Average Monthly Rent by District (AMD)',
     chartDistrictSqm: 'Price per m² by District (AMD/m²)',
     chartFairDiff: 'Market Deviation vs ML Fair Price (%)',
@@ -101,9 +104,9 @@ const copyByLang = {
     roomsInput: 'Rooms',
     floorInput: 'Floor',
     totalFloorsInput: 'Total Floors',
-    calcBtn: 'Estimate Fair Rent',
+    calcBtn: 'Estimate Monthly Rent',
     calculating: 'Computing…',
-    estRent: 'Estimated Fair Rent:',
+    estRent: 'Estimated Rent:',
     confRange: 'Range (±0.5 StdDev):',
     resolvedDistrict: 'District:',
     centerDist: 'City Center:',
@@ -111,8 +114,8 @@ const copyByLang = {
   ru: {
     loading: 'Загрузка реальных квартир WSE.AM и аналитики рынка…',
     error: 'Не удалось загрузить объявления.',
-    badge: 'РЕАЛЬНЫЙ РЫНОК · WSE.AM (0 PII)',
-    subtitle: 'Реальные фото квартир, оценка справедливой цены ML и защита персональных данных (0 PII).',
+    badge: 'РЕАЛЬНЫЕ ДАННЫЕ · WSE.AM',
+    subtitle: 'Учебная выборка реальных объявлений. Текущая доступность не подтверждена.',
     allDistricts: 'Все районы',
     allRooms: 'Комнаты',
     roomSuffix: 'комн.',
@@ -128,7 +131,7 @@ const copyByLang = {
     gridView: 'Сетка',
     sqm: 'м²',
     floor: 'этаж',
-    fairPrice: 'Справедл. цена:',
+    fairPrice: 'Оценка ML:',
     stdDev: 'StdDev:',
     metro: 'Метро', uni: 'ВУЗ', school: 'Школа', kg: 'Детсад',
     km: 'км',
@@ -142,7 +145,7 @@ const copyByLang = {
     kpiTotal: 'Реальных квартир',
     kpiAvgRent: 'Средняя аренда',
     kpiAvgSqm: 'Средняя цена за м²',
-    kpiFairShare: 'Доля справедливых цен',
+    kpiFairShare: 'Доля без выявленных отклонений',
     chartDistrictRent: 'Средняя аренда по районам (AMD)',
     chartDistrictSqm: 'Цена за м² по районам (AMD/м²)',
     chartFairDiff: 'Отклонение от справедливой цены ML (%)',
@@ -156,14 +159,38 @@ const copyByLang = {
     totalFloorsInput: 'Этажность',
     calcBtn: 'Рассчитать цену',
     calculating: 'Расчёт…',
-    estRent: 'Справедливая аренда:',
+    estRent: 'Оценка аренды:',
     confRange: 'Диапазон (±0.5 StdDev):',
     resolvedDistrict: 'Район:',
     centerDist: 'До центра:',
   },
 };
 
-const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+
+Object.assign(copyByLang.hy.flags, {
+  normal_price: 'Առանց հայտնաբերված շեղման',
+  needs_review: 'Վերանայման ենթակա',
+  insufficient_data: 'Անբավարար տվյալներ'
+});
+
+Object.assign(copyByLang.en.flags, {
+  normal_price: 'No detected deviation',
+  needs_review: 'Needs review',
+  insufficient_data: 'Insufficient data'
+});
+
+Object.assign(copyByLang.ru.flags, {
+  normal_price: 'Без выявленных отклонений',
+  needs_review: 'Требуется проверка',
+  insufficient_data: 'Недостаточно данных'
+});
+
+const fmt = (n) =>
+  n === null || n === undefined || !Number.isFinite(Number(n))
+    ? '—'
+    : Number(n).toLocaleString('en-US', {
+        maximumFractionDigits: 2
+      });
 
 function createPricePin(priceAmd, active) {
   const shortPrice = `${Math.round(priceAmd / 1000)}k ֏`;
@@ -236,7 +263,7 @@ function BuildingFloor3DInspector({ item, copy }) {
   );
 }
 
-function PropertyDetailModal({ item, copy, onClose }) {
+function PropertyDetailModal({ item, copy, onClose, language = 'hy' }) {
   const photos = Array.isArray(item?.image_urls) && item.image_urls.length > 0
     ? item.image_urls
     : (item?.preview_image_url ? [item.preview_image_url] : []);
@@ -258,7 +285,7 @@ function PropertyDetailModal({ item, copy, onClose }) {
   }, [item, photos.length, onClose]);
 
   if (!item) return null;
-  const flagText = copy.flags[item.risk_flag] || copy.flags.fair_market;
+  const flagText = copy.flags[item.risk_flag] || copy.flags.insufficient_data;
   const sign = item.diff_pct > 0 ? '+' : '';
 
   return (
@@ -302,7 +329,7 @@ function PropertyDetailModal({ item, copy, onClose }) {
           <div className="rw-modal-top">
             <div>
               <span className={`rw-risk-pill-sm rw-risk-${item.risk_flag}`}>{flagText}</span>
-              <span className="rw-modal-tier">{item.value_tier}</span>
+              <span className="rw-modal-tier">{valueTierLabel(item.value_tier, language)}</span>
               <h2>{item.district} · {item.rooms} {copy.roomSuffix}</h2>
               <p className="rw-modal-sub">{item.area_sqm} {copy.sqm} · {item.floor}/{item.total_floors} {copy.floor} · ID: {item.listing_id}</p>
             </div>
@@ -312,37 +339,28 @@ function PropertyDetailModal({ item, copy, onClose }) {
             </div>
           </div>
 
-          <div className="rw-modal-metrics">
-            <div>
-              <small>{copy.fairPrice}</small>
-              <strong>{fmt(item.fair_price_amd)} ֏ ({sign}{item.diff_pct}%)</strong>
-            </div>
-            <div>
-              <small>{copy.stdDev}</small>
-              <strong>±{fmt(item.district_stddev_amd)} ֏</strong>
-            </div>
-            <div>
-              <small>🚇 {copy.metro}</small>
-              <strong>{item.nearest_metro || '—'} ({item.nearest_metro_km ?? '—'} {copy.km})</strong>
-            </div>
-            <div>
-              <small>🎓 {copy.uni}</small>
-              <strong>{item.nearest_university || '—'} ({item.nearest_university_km ?? '—'} {copy.km})</strong>
-            </div>
-            <div>
-              <small>🏫 {copy.school}</small>
-              <strong>{item.nearest_school || '—'} ({item.nearest_school_km ?? '—'} {copy.km})</strong>
-            </div>
-            <div>
-              <small>🧸 {copy.kg}</small>
-              <strong>{item.nearest_kindergarten || '—'} ({item.nearest_kindergarten_km ?? '—'} {copy.km})</strong>
-            </div>
-          </div>
 
-          <BuildingFloor3DInspector item={item} copy={copy} />
+<div className="rw-modal-metrics">
+  <div>
+    <small>{copy.fairPrice}</small>
+    <strong>{fmt(item.fair_price_amd)} ֏</strong>
+  </div>
+  <div>
+    <small>{copy.stdDev}</small>
+    <strong>{fmt(item.district_stddev_amd)} ֏</strong>
+  </div>
+  <div>
+    <small>ML Model</small>
+    <strong>Random Forest · WSE.AM</strong>
+  </div>
+  <div>
+    <small>{copy.flags[item.risk_flag]}</small>
+    <strong>{sign}{item.diff_pct}%</strong>
+  </div>
+</div>
 
-          <div className="rw-modal-actions">
-            <a className="rw-wse-link-btn rw-wse-btn-lg" href={item.source_url} target="_blank" rel="noopener noreferrer">
+<div className="rw-modal-actions">
+            <a className="rw-wse-link-btn rw-wse-btn-lg" href={item.source_url || "https://wse.am/"} target="_blank" rel="noopener noreferrer">
               {copy.cta}
             </a>
             <button type="button" className="rw-modal-secondary-btn" onClick={onClose}>
@@ -471,6 +489,7 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
   async function handleCoordinateSubmit(e) {
     e.preventDefault();
     setCoordLoading(true);
+    setCoordResult(null);
     try {
       const res = await fetch('/api/public/valuate-coordinates', {
         method: 'POST',
@@ -487,7 +506,15 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
       if (res.ok) {
         const data = await res.json();
         setCoordResult(data);
+      } else {
+        throw new Error("Estimation unavailable");
       }
+    } catch {
+      alert(language === "hy"
+        ? "Գնահատումը հասանելի չէ։ Ստուգեք տվյալները կամ ընտրեք այլ շրջան։"
+        : language === "ru"
+        ? "Оценка недоступна. Проверьте данные или выберите другой район."
+        : "Estimation unavailable. Check the inputs or choose another district.");
     } finally {
       setCoordLoading(false);
     }
@@ -520,7 +547,7 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
   const totalCount = listings.length;
   const avgRent = Math.round(listings.reduce((s, x) => s + x.monthly_rent_amd, 0) / Math.max(totalCount, 1));
   const avgSqm = Math.round(listings.reduce((s, x) => s + x.amd_per_sqm, 0) / Math.max(totalCount, 1));
-  const fairShare = Math.round((listings.filter((x) => x.risk_flag === 'fair_market').length / Math.max(totalCount, 1)) * 100);
+  const fairShare = Math.round((listings.filter((x) => x.risk_flag === 'normal_price').length / Math.max(totalCount, 1)) * 100);
 
   const byDistrict = districts.map((d) => {
     const grp = listings.filter((x) => x.district === d);
@@ -614,14 +641,14 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
       {viewMode === 'grid' && (
         <div className="rw-cards-grid-4">
           {filtered.map((item) => {
-            const flagText = copy.flags[item.risk_flag] || copy.flags.fair_market;
+            const flagText = copy.flags[item.risk_flag] || copy.flags.insufficient_data;
             const sign = item.diff_pct > 0 ? '+' : '';
             return (
               <article key={item.listing_id} className="rw-apt-card rw-apt-clickable" onClick={() => setModalItem(item)}>
                 <div className="rw-apt-media">
                   <CardGallery item={item} roomSuffix={copy.roomSuffix} />
                   <span className={`rw-risk-badge rw-risk-${item.risk_flag}`}>{flagText}</span>
-                  <span className="rw-tier-badge">{item.value_tier.split('·')[0].trim()}</span>
+                  <span className="rw-tier-badge">{valueTierLabel(item.value_tier, language)}</span>
                 </div>
 
                 <div className="rw-apt-body">
@@ -634,16 +661,15 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
                     <span>·</span>
                     <span>{item.floor}/{item.total_floors} {copy.floor}</span>
                   </p>
-                  <div className="rw-prox-grid">
-                    <span title={item.nearest_metro}>🚇 {copy.metro}՝ <strong>{item.nearest_metro_km} {copy.km}</strong></span>
-                    <span title={item.nearest_university}>🎓 {copy.uni}՝ <strong>{item.nearest_university_km} {copy.km}</strong></span>
-                    <span title={item.nearest_school}>🏫 {copy.school}՝ <strong>{item.nearest_school_km} {copy.km}</strong></span>
-                    <span title={item.nearest_kindergarten}>🧸 {copy.kg}՝ <strong>{item.nearest_kindergarten_km} {copy.km}</strong></span>
-                  </div>
+
+<div className="rw-prox-grid">
+  <span>WSE.AM · {item.collected_at?.slice(0, 10)}</span>
+</div>
+
 
                   <div className="rw-algo-compact">
                     <span>{copy.fairPrice} <strong>{fmt(item.fair_price_amd)} ֏</strong> ({sign}{item.diff_pct}%)</span>
-                    <span>{copy.stdDev} ±{fmt(item.district_stddev_amd)} ֏</span>
+                    <span>{copy.stdDev} {fmt(item.district_stddev_amd)} ֏</span>
                   </div>
 
                   <div className="rw-card-footer">
@@ -653,7 +679,7 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
                     </div>
                     <a
                       className="rw-wse-link-btn" onClick={(e) => e.stopPropagation()}
-                      href={item.source_url}
+                      href={item.source_url || "https://wse.am/"}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -689,7 +715,16 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
                   onClick={() => setActivePinId(item.listing_id)}
                   onKeyDown={(e) => { if (e.key === 'Enter') setActivePinId(item.listing_id); }}
                 >
-                  <img src={item.preview_image_url} alt={item.district} referrerPolicy="no-referrer" />
+                  {item.preview_image_url ? (
+    <img
+      src={item.preview_image_url}
+      alt={item.district}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+    />
+  ) : (
+    <div className="rw-apt-noimg">{item.district}</div>
+  )}
                   <div className="rw-mini-item-info">
                     <strong>{fmt(item.monthly_rent_amd)} ֏</strong>
                     <span>{item.district} · {item.rooms} {copy.roomSuffix} · {item.area_sqm} {copy.sqm}</span>
@@ -698,7 +733,7 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
                       className="rw-open-detail-btn"
                       onClick={(e) => { e.stopPropagation(); setActivePinId(item.listing_id); setModalItem(item); }}
                     >
-                      {copy.gridView === 'Ցանցի տեսք' ? `Բացել բնակարանը (${(item.image_urls || []).length || 1} նկար) ↗` : copy.gridView === 'Сетка' ? 'Открыть квартиру ↗' : 'Open details & photos ↗'}
+                      {copy.gridView === 'Ցանցի տեսք' ? `Բացել բնակարանը (${(item.image_urls || []).length} նկար) ↗` : copy.gridView === 'Сетка' ? 'Открыть квартиру ↗' : 'Open listing details ↗'}
                     </button>
                   </div>
                 </div>
@@ -707,7 +742,7 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
           </div>
 
           <div className="rw-split-map-canvas">
-            <Yerevan3DBuildingsMap
+            <Yerevan3DBuildingsMap language={language}
               listings={filtered}
               activeId={selectedMapListing?.listing_id}
               is3D={mapMode3D}
@@ -728,22 +763,22 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
             <div className="rw-kpi-card">
               <small>{copy.kpiTotal}</small>
               <strong>{totalCount}</strong>
-              <span>WSE.AM Verified</span>
+              <span>WSE.AM Snapshot</span>
             </div>
             <div className="rw-kpi-card">
               <small>{copy.kpiAvgRent}</small>
               <strong>{fmt(avgRent)} ֏</strong>
-              <span>Yerevan Mean</span>
+              <span>Sample Mean</span>
             </div>
             <div className="rw-kpi-card">
               <small>{copy.kpiAvgSqm}</small>
               <strong>{fmt(avgSqm)} ֏/մ²</strong>
-              <span>Real Index</span>
+              <span>Sample Average</span>
             </div>
             <div className="rw-kpi-card">
               <small>{copy.kpiFairShare}</small>
               <strong>{fairShare}%</strong>
-              <span>MAD &amp; ML Verified</span>
+              <span>MAD &amp; ML Analysis</span>
             </div>
           </div>
         </div>
@@ -803,21 +838,21 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
         </div>
       </section>
 
-      <PropertyDetailModal item={modalItem} copy={copy} onClose={() => setModalItem(null)} />
+      <PropertyDetailModal language={language} item={modalItem} copy={copy} onClose={() => setModalItem(null)} />
 
       {/* Coordinate Fair-Price & StdDev Estimator */}
-      <div id="rw-real-estimator" className="rw-coord-panel">
+      <div hidden className="rw-coord-panel rw-legacy-estimator">
         <h3>{copy.calcTitle}</h3>
         <p>{copy.calcDesc}</p>
         <form className="rw-coord-form" onSubmit={handleCoordinateSubmit}>
           <label>
             <span>{copy.lat}</span>
-            <input type="number" step="0.0001" value={coordForm.latitude}
+            <input type="number" step="any" value={coordForm.latitude}
               onChange={(e) => setCoordForm({ ...coordForm, latitude: e.target.value })} required />
           </label>
           <label>
             <span>{copy.lon}</span>
-            <input type="number" step="0.0001" value={coordForm.longitude}
+            <input type="number" step="any" value={coordForm.longitude}
               onChange={(e) => setCoordForm({ ...coordForm, longitude: e.target.value })} required />
           </label>
           <label>
@@ -860,17 +895,19 @@ export default function PublicListingsAvailability({ language = 'hy', fallback, 
               <strong>±{fmt(coordResult.district_stddev_amd)} ֏</strong>
             </div>
             <div>
-              <small>{copy.confRange}</small>
-              <strong>{fmt(coordResult.confidence_band_amd[0])} – {fmt(coordResult.confidence_band_amd[1])} ֏</strong>
+              <small>{language === "hy" ? "Նկարագրական միջակայք (±0.5 StdDev)" : language === "ru" ? "Описательный диапазон (±0.5 StdDev)" : "Descriptive range (±0.5 StdDev)"}</small>
+              <strong>{fmt(coordResult.descriptive_range_amd[0])} – {fmt(coordResult.descriptive_range_amd[1])} ֏</strong>
             </div>
             <div>
               <small>🚇 {copy.metro} / 🎓 {copy.uni}</small>
               <strong>{coordResult.nearest_metro} ({coordResult.nearest_metro_km} {copy.km}) · {coordResult.nearest_university} ({coordResult.nearest_university_km} {copy.km})</strong>
             </div>
-            <div>
-              <small>🏫 {copy.school} / 🧸 {copy.kg}</small>
-              <strong>{coordResult.nearest_school} ({coordResult.nearest_school_km} {copy.km}) · {coordResult.nearest_kindergarten} ({coordResult.nearest_kindergarten_km} {copy.km})</strong>
-            </div>
+
+<div>
+  <small>ML Model</small>
+  <strong>{coordResult.model} · N = {coordResult.training_observations}</strong>
+</div>
+
           </div>
         )}
       </div>

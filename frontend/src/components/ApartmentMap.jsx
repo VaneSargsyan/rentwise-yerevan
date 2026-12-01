@@ -137,6 +137,9 @@ export default function ApartmentMap({ language = "hy", active = true, mode3d = 
   const markerRefs = useRef({});
   const [tileError, setTileError] = useState(false);
   const [location, setLocation] = useState(null);
+
+  const [latitudeInput, setLatitudeInput] = useState("");
+  const [longitudeInput, setLongitudeInput] = useState("");
   const [analysisRequest, setAnalysisRequest] = useState(null);
   const [analysisAttempt, setAnalysisAttempt] = useState(0);
   const [amenityRequest, setAmenityRequest] = useState(null);
@@ -147,7 +150,21 @@ export default function ApartmentMap({ language = "hy", active = true, mode3d = 
   const labels = amenityLabels[language] || amenityLabels.hy;
 
   function selectLocation(point) {
-    if (location?.latitude === point.latitude && location.longitude === point.longitude) return;
+    if (
+      !Number.isFinite(point.latitude) ||
+      !Number.isFinite(point.longitude)
+    ) return;
+
+    setLatitudeInput(point.latitude.toFixed(6));
+    setLongitudeInput(point.longitude.toFixed(6));
+
+    onSelectLocation?.(point);
+
+    if (
+      location?.latitude === point.latitude &&
+      location.longitude === point.longitude
+    ) return;
+
     setLocation(point);
     setSelected(null);
   }
@@ -207,8 +224,26 @@ export default function ApartmentMap({ language = "hy", active = true, mode3d = 
     <section className="apartment-map-card">
       <div className="apartment-map-heading"><h2>{t.title}</h2><p>{t.description}</p></div>
       <form className="map-coordinate-form" onSubmit={submitCoordinates}>
-        <label>{labels.latitude}<input type="number" name="latitude" min="-90" max="90" step="any" required /></label>
-        <label>{labels.longitude}<input type="number" name="longitude" min="-180" max="180" step="any" required /></label>
+        <label>{labels.latitude}<input
+          type="number"
+          name="latitude"
+          min="-90"
+          max="90"
+          step="any"
+          value={latitudeInput}
+          onChange={event => setLatitudeInput(event.target.value)}
+          required
+        /></label>
+        <label>{labels.longitude}<input
+          type="number"
+          name="longitude"
+          min="-180"
+          max="180"
+          step="any"
+          value={longitudeInput}
+          onChange={event => setLongitudeInput(event.target.value)}
+          required
+        /></label>
         <button type="submit" className="amenity-action">{labels.selectCoordinates}</button>
       </form>
       <div role="status" className={tileError ? "map-tile-status" : undefined}>{tileError && t.tileError}</div>

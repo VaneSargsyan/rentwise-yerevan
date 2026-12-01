@@ -68,18 +68,59 @@ class SubmissionTests(unittest.TestCase):
                 self.assertEqual(client.request(method, path).status_code, 404)
 
     def test_public_listings_cannot_publish_private_stage_or_fabricated_cards(self):
-        with patch.dict(os.environ, {'RENTWISE_WSE_STATISTICS_STAGE_DB': str(self.root / 'private-address.sqlite3')}):
-            with TestClient(self.app(), base_url=ORIGIN, client=('127.0.0.1', 50000)) as client:
-                for query in ('', '?include=contacts,photos,address&source=synthetic'):
-                    response = client.get('/api/public/listings' + query)
-                    self.assertEqual(response.status_code, 200)
-                    self.assertEqual(response.headers['cache-control'], 'no-store')
+        with patch.dict(os.environ, {
+            'RENTWISE_WSE_AUTHORITY_DIR':
+                str(self.root / 'missing-authority'),
+            'RENTWISE_WSE_STATISTICS_STAGE_DB':
+                str(self.root / 'private-address.sqlite3')
+        }):
+            with TestClient(
+                self.app(),
+                base_url=ORIGIN,
+                client=('127.0.0.1', 50000)
+            ) as client:
+                for query in (
+                    '',
+                    '?include=contacts,photos,address&source=synthetic'
+                ):
+                    response = client.get(
+                        '/api/public/listings' + query
+                    )
+
+                    self.assertEqual(response.status_code, 503)
                     self.assertEqual(response.json(), {
-                        'status': 'unavailable', 'source': 'WSE.AM',
-                        'reason': 'publication_not_authorized', 'listings': [],
+                        'detail': 'Listing data unavailable'
                     })
-                self.assertEqual(client.post('/api/public/listings').status_code, 405)
-        self.assertFalse((self.root / 'private-address.sqlite3').exists())
+
+                    self.assertNotIn('listings', response.json())
+
+                self.assertEqual(
+                    client.post('/api/public/listings').status_code,
+                    405
+                )
+
+        self.assertFalse(
+            (self.root / 'private-address.sqlite3').exists()
+        )
+
+    def test_public_listings_denies_external_access(self):
+        for peer, headers in (
+            ('192.0.2.1', {}),
+            ('127.0.0.1', {'Origin': 'http://elsewhere.invalid'}),
+            ('127.0.0.1', {'Host': 'elsewhere.invalid'}),
+            ('127.0.0.1', {'X-Forwarded-For': '127.0.0.1'}),
+        ):
+            with self.subTest(peer=peer, headers=headers):
+                with TestClient(
+                    self.app(),
+                    base_url=ORIGIN,
+                    client=(peer, 50000)
+                ) as client:
+                    response = client.get(
+                        '/api/public/listings',
+                        headers=headers
+                    )
+                    self.assertEqual(response.status_code, 403)
 
     def test_wse_pilot_endpoint_is_separate_and_unavailable_by_default(self):
         from backend.app.api.wse_statistics import _CONFIG

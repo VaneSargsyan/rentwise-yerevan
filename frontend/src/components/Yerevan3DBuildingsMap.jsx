@@ -1,7 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { districtMapCenter } from './districtMapCenters';
+import {
+  createGeographicMarkers,
+  getGeographicOptions,
+  geographicLayerLabels
+} from './geographicMapLayers';
+import './GeographicMapLayers.css';
+import MapRouteControls from './MapRouteControls';
+
+
 
 const BUILDING_SOURCE = 'yerevan-buildings';
 const BUILDING_LAYER = 'building';
@@ -80,37 +90,145 @@ function ringPosition([x, y], ring) {
   return inside ? 'inside' : 'outside';
 }
 
+function polygonPosition(point, [outline, ...holes]) {
+  if (!outline) return 'outside';
+  const position = ringPosition(point, outline);
+  if (position !== 'inside') return position;
+  for (const hole of holes) {
+    const holePosition = ringPosition(point, hole);
+    if (holePosition === 'edge') return 'edge';
+    if (holePosition === 'inside') return 'outside';
+  }
+  return 'inside';
+}
+
+function footprintCenter(polygon, point) {
+  const [outline] = polygon;
+  let area = 0;
+  let x = 0;
+  let y = 0;
+  // Work relative to the listing point to keep the cross products small.
+  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+    const ax = outline[j][0] - point[0];
+    const ay = outline[j][1] - point[1];
+    const bx = outline[i][0] - point[0];
+    const by = outline[i][1] - point[1];
+    const cross = ax * by - bx * ay;
+    area += cross;
+    x += (ax + bx) * cross;
+    y += (ay + by) * cross;
+  }
+  if (!area) return point;
+  const center = [point[0] + x / (3 * area), point[1] + y / (3 * area)];
+  return polygonPosition(center, polygon) === 'inside' ? center : point;
+}
+
 function matchingBuilding(features, point) {
-  const matches = new Set();
+  let match = null;
   for (const feature of features) {
     const { geometry, id } = feature;
     const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates]
       : geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
-    for (const [outline, ...holes] of polygons) {
-      if (!outline) continue;
-      const position = ringPosition(point, outline);
+    for (const polygon of polygons) {
+      const position = polygonPosition(point, polygon);
       if (position === 'edge') return null;
       if (position === 'outside') continue;
-      const holePositions = holes.map(ring => ringPosition(point, ring));
-      if (holePositions.includes('edge')) return null;
-      if (!holePositions.includes('inside')) {
-        if (id == null) return null;
-        matches.add(id);
-      }
+      if (id == null || (match && match.id !== id)) return null;
+      // Buffered vector tiles can repeat the same feature ID.
+      match ??= { id, polygon };
     }
   }
-  return matches.size === 1 ? matches.values().next().value : null;
+  return match && { id: match.id, center: footprintCenter(match.polygon, point) };
 }
 
-export default function Yerevan3DBuildingsMap({ listings = [], activeId, onSelectListing, is3D = true }) {
+export default function Yerevan3DBuildingsMap({ listings = [], activeId, onSelectListing, is3D = true, language = 'hy' }) {
+  const labels = {
+    hy: {
+      title: "Երևանի ճարտարապետական քարտեզ",
+      buildings: "Երևանի 3D շենքեր",
+      selected: "Ընտրված շենք",
+      approximate: "Մոտավոր տեղանք · վարչական շրջան",
+      heights: "Շենքերի բարձրությունները հաստատված չեն։ Բացակայող արժեքները մոտավոր են։",
+      rotate: "Ctrl + Drag / աջ սեղմում՝ քարտեզը պտտելու համար"
+    },
+    en: {
+      title: "Yerevan Architectural Map",
+      buildings: "Yerevan 3D buildings",
+      selected: "Selected building",
+      approximate: "Approximate location · district",
+      heights: "Building heights are unverified. Missing values are estimated.",
+      rotate: "Ctrl + Drag / Right-click to rotate"
+    },
+    ru: {
+      title: "Архитектурная карта Еревана",
+      buildings: "3D-здания Еревана",
+      selected: "Выбранное здание",
+      approximate: "Приблизительное местоположение · район",
+      heights: "Высоты зданий не проверены. Недостающие значения приблизительны.",
+      rotate: "Ctrl + Drag / правая кнопка для вращения"
+    }
+  };
+
+  const t = labels[language] || labels.hy;
+
+  const [geoLayers, setGeoLayers] = useState({
+    metro: false,
+    universities: false,
+    center: false
+  });
+
+  const geoLabels =
+    geographicLayerLabels[language] ||
+    geographicLayerLabels.hy;
+
+
+  const [geoCategory, setGeoCategory] = useState('metro');
+  const [geoDestination, setGeoDestination] = useState('');
+  const geoMarkersRef = useRef([]);
+
+  const searchLabels = {
+    hy: {
+      title: 'Գտնել քարտեզի վրա',
+      select: 'Ընտրել տեղանքը'
+    },
+    en: {
+      title: 'Find on map',
+      select: 'Select a location'
+    },
+    ru: {
+      title: 'Найти на карте',
+      select: 'Выбрать место'
+    }
+  };
+
+  const search = searchLabels[language] || searchLabels.hy;
+
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markersRef = useRef([]);
-  const selectedBuildingRef = useRef(null);
+  const previousModeRef = useRef(null);
   const target = listings.find(item => item.listing_id === activeId);
-  const coordinates = listingPoint(target);
+  const exactCoordinates = listingPoint(target);
+
+  const districtCoordinates = target
+    ? districtMapCenter(target.district)
+    : null;
+
+  const coordinates = exactCoordinates || districtCoordinates;
+
   const longitude = coordinates?.[0];
   const latitude = coordinates?.[1];
+
+  const precision = target?.location_precision;
+
+  const canMatchBuilding = Boolean(
+    exactCoordinates &&
+    (precision === 'building' || precision === 'exact')
+  );
+
+  const approximateLocation = Boolean(
+    !exactCoordinates && districtCoordinates
+  );
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -127,6 +245,20 @@ export default function Yerevan3DBuildingsMap({ listings = [], activeId, onSelec
 
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
+    map.addControl(
+      new maplibregl.FullscreenControl({
+        container: containerRef.current
+      }),
+      'top-right'
+    );
+
+    const resizeObserver = new ResizeObserver(() => {
+      map.resize();
+    });
+
+    resizeObserver.observe(containerRef.current);
+
+
     map.on('load', () => {
       map.setLight({
         anchor: 'viewport',
@@ -138,20 +270,65 @@ export default function Yerevan3DBuildingsMap({ listings = [], activeId, onSelec
 
     mapRef.current = map;
     return () => {
+      resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
+      previousModeRef.current = null;
     };
   }, []);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    map.easeTo({
-      pitch: is3D ? 62 : 0,
-      bearing: is3D ? -25 : 0,
-      duration: 650,
+
+    const markers = createGeographicMarkers(
+      map,
+      geoLayers,
+      language
+    );
+
+    geoMarkersRef.current = markers;
+
+    return () => {
+      markers.forEach(marker => marker.remove());
+      geoMarkersRef.current = [];
+    };
+  }, [geoLayers, language]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !geoDestination || !geoLayers[geoCategory]) return;
+
+    const point = getGeographicOptions(geoCategory, language)
+      .find(item => item.id === geoDestination);
+
+    if (!point) return;
+
+    const marker = geoMarkersRef.current.find(item =>
+      item.getLngLat().lng === point.longitude &&
+      item.getLngLat().lat === point.latitude
+    );
+
+    function showDestination() {
+      const popup = marker?.getPopup();
+      if (popup && !popup.isOpen()) marker.togglePopup();
+    }
+
+    map.stop();
+
+    map.once('moveend', showDestination);
+
+    map.flyTo({
+      center: [point.longitude, point.latitude],
+      zoom: 17.5,
+      pitch: is3D ? 50 : 0,
+      bearing: 0,
+      duration: 1500
     });
-  }, [is3D]);
+
+    return () => map.off('moveend', showDestination);
+  }, [geoDestination, geoCategory, geoLayers, language, is3D]);
+
 
   useEffect(() => {
     const map = mapRef.current;
@@ -193,51 +370,175 @@ export default function Yerevan3DBuildingsMap({ listings = [], activeId, onSelec
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || activeId == null || longitude == null || latitude == null) return undefined;
-    const point = [longitude, latitude];
-    function clearSelection() {
-      const previous = selectedBuildingRef.current;
-      if (previous !== null && map.getSource(BUILDING_SOURCE)) {
-        map.removeFeatureState({ source: BUILDING_SOURCE, sourceLayer: BUILDING_LAYER, id: previous }, 'selected');
-      }
-      selectedBuildingRef.current = null;
+    if (!map) return;
+    const modeChanged = previousModeRef.current !== is3D;
+    previousModeRef.current = is3D;
+    const orientation = {
+      pitch: is3D ? 60 : 0,
+      ...(modeChanged && { bearing: is3D ? -25 : 0 }),
+    };
+    if (activeId == null || longitude == null || latitude == null) {
+      if (modeChanged) map.easeTo({ ...orientation, duration: 650 });
+      return;
     }
 
-    function refresh() {
+    const point = [longitude, latitude];
+    let selectedFeature;
+    let allowRecentering = true;
+
+    function keepManualCamera() {
+      allowRecentering = false;
+    }
+
+    function selectFootprint() {
       if (!map.getSource(BUILDING_SOURCE) || !map.isSourceLoaded(BUILDING_SOURCE)) return;
-      const next = matchingBuilding(map.querySourceFeatures(BUILDING_SOURCE, {
+      map.off('idle', selectFootprint);
+      map.off('movestart', keepManualCamera);
+      map.off('dragstart', keepManualCamera);
+      const match = matchingBuilding(map.querySourceFeatures(BUILDING_SOURCE, {
         sourceLayer: BUILDING_LAYER, filter: BUILDING_FILTER,
       }), point);
-      if (next === selectedBuildingRef.current) return;
-      clearSelection();
-      selectedBuildingRef.current = next;
-      if (next !== null) map.setFeatureState({ source: BUILDING_SOURCE, sourceLayer: BUILDING_LAYER, id: next }, { selected: true });
+      if (!match) return;
+      selectedFeature = { source: BUILDING_SOURCE, sourceLayer: BUILDING_LAYER, id: match.id };
+      map.setFeatureState(selectedFeature, { selected: true });
+      if (allowRecentering && is3D && match.center !== point) {
+        map.easeTo({ center: match.center, duration: 350 });
+      }
     }
 
-    function refreshBuildings(event) {
-      if (event.sourceId === BUILDING_SOURCE) refresh();
-    }
-
-    map.on('idle', refresh);
-    map.on('sourcedata', refreshBuildings);
-    map.flyTo({ center: point, zoom: is3D ? 17.3 : 15.6, pitch: is3D ? 62 : 0, duration: 1050 });
-    refresh();
+    map.flyTo({
+      center: point,
+      zoom: approximateLocation
+        ? (is3D ? 15.5 : 14.5)
+        : (is3D ? 18.25 : 15.6),
+      ...orientation,
+      duration: 1400
+    });
+    if (!canMatchBuilding) return;
+    // Wait for the destination tiles before deciding whether the point is unique.
+    map.on('idle', selectFootprint);
+    map.on('movestart', keepManualCamera);
+    map.on('dragstart', keepManualCamera);
     return () => {
-      map.off('idle', refresh);
-      map.off('sourcedata', refreshBuildings);
-      clearSelection();
+      map.off('idle', selectFootprint);
+      map.off('movestart', keepManualCamera);
+      map.off('dragstart', keepManualCamera);
+      if (selectedFeature && mapRef.current === map && map.getSource(BUILDING_SOURCE)) {
+        map.removeFeatureState(selectedFeature, 'selected');
+      }
     };
-  }, [activeId, latitude, longitude, is3D]);
+  }, [activeId, latitude, longitude, is3D, canMatchBuilding, approximateLocation]);
 
   return (
     <div className="rw-3d-map-wrapper rw-3d-light-arch">
       <div ref={containerRef} className="rw-3d-map-canvas" />
+
+      <div className="rw-geo-controls">
+        <strong>{geoLabels.title}</strong>
+
+        <div className="rw-geo-search">
+          <strong>{search.title}</strong>
+
+          <select
+            aria-label={search.title}
+            value={geoCategory}
+            onChange={event => {
+              setGeoCategory(event.target.value);
+              setGeoDestination('');
+            }}
+          >
+            <option value="metro">
+              🚇 {geoLabels.metro}
+            </option>
+
+            <option value="universities">
+              🎓 {geoLabels.universities}
+            </option>
+
+            <option value="center">
+              📍 {geoLabels.center}
+            </option>
+          </select>
+
+          <select
+            aria-label={search.select}
+            value={geoDestination}
+            onChange={event => {
+              const id = event.target.value;
+              setGeoDestination(id);
+
+              if (id) {
+                setGeoLayers(previous => ({
+                  ...previous,
+                  [geoCategory]: true
+                }));
+              }
+            }}
+          >
+            <option value="">{search.select}</option>
+
+            {getGeographicOptions(geoCategory, language)
+              .map(point => (
+                <option key={point.id} value={point.id}>
+                  {point.name}
+                </option>
+              ))}
+          </select>
+        </div>
+
+        <MapRouteControls
+          key={`${activeId}-${longitude}-${latitude}-${is3D}-${geoDestination}`}
+          mapRef={mapRef}
+          longitude={longitude}
+          latitude={latitude}
+          approximate={!canMatchBuilding}
+          is3D={is3D}
+          language={language}
+        />
+
+
+
+
+        {[
+          ['metro', '🚇'],
+          ['universities', '🎓'],
+          ['center', '📍']
+        ].map(([key, icon]) => (
+          <button
+            key={key}
+            type="button"
+            className={`rw-geo-toggle ${
+              geoLayers[key] ? 'active' : ''
+            }`}
+            aria-pressed={geoLayers[key]}
+            onClick={() => setGeoLayers(previous => ({
+              ...previous,
+              [key]: !previous[key]
+            }))}
+          >
+            <span aria-hidden="true">{icon}</span>
+            {geoLabels[key]}
+          </button>
+        ))}
+      </div>
+
+
+      {target && approximateLocation && (
+        <div className="rw-selected-district">
+          <span>📍</span>
+          <div>
+            <strong>{target.district}</strong>
+            <small>{t.approximate}</small>
+          </div>
+        </div>
+      )}
+
       <div className="rw-arch-legend">
-        <strong>Yerevan 3D Architectural View</strong>
-        <span><i style={{ background: '#cbd5e1', border: '1px solid #94a3b8' }} /> Երևանի 3D շենքեր</span>
-        <span><i style={{ background: '#0d9488' }} /> Ընտրված շենք</span>
-        <small>Source heights are unverified. Missing heights use 3 m per floor or a 10 m estimate.</small>
-        <small>Ctrl + Drag / Right-click՝ 360° պտտելու համար</small>
+        <strong>{t.title}</strong>
+        <span><i style={{ background: '#cbd5e1', border: '1px solid #94a3b8' }} /> {t.buildings}</span>
+        <span><i style={{ background: '#0d9488' }} /> {t.selected}</span>
+        <small>{t.heights}</small>
+        <small>{t.rotate}</small>
       </div>
     </div>
   );

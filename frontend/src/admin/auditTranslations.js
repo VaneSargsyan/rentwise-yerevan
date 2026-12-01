@@ -1,0 +1,102 @@
+const translations = {
+  hy: {
+    title: 'Գործողությունների պատմություն',
+    subtitle: 'Ադմինիստրատիվ գործողությունների վերահսկում և պատմություն',
+    total: 'Ընդհանուր գործողություններ',
+    admin_created: 'Ադմինիստրատորի ստեղծում',
+    login_success: 'Հաջողված մուտք',
+    logout: 'Ելք համակարգից',
+    password_changed: 'Գաղտնաբառի փոփոխում',
+    other: 'Այլ գործողություն',
+    logs: 'Գործողությունների մատյան',
+    allActions: 'Բոլոր գործողությունները',
+    action: 'Գործողություն',
+    username: 'Օգտատեր',
+    date: 'Ամսաթիվ և ժամանակ',
+    id: 'Նույնացուցիչ',
+    timezone: 'Երևանի ժամանակով',
+    refresh: 'Թարմացնել',
+    loading: 'Բեռնվում է...',
+    error: 'Տվյալները հասանելի չեն։',
+    unauthorized: 'Նորից մուտք գործեք համակարգ։',
+    forbidden: 'Հասանելիությունն արգելված է։',
+    empty: 'Գործողություններ չեն գտնվել։',
+    previous: 'Նախորդ',
+    next: 'Հաջորդ',
+    readOnly: 'Միայն դիտում',
+    notice: 'Ցուցադրվում են համակարգում գրանցված ադմինիստրատիվ գործողությունները։ Գրառումների փոփոխումը և ջնջումը հասանելի չեն։',
+    unknownUser: 'Անհայտ օգտատեր',
+    distribution: 'Գործողությունների բաշխում',
+    records: 'Գրառումներ'
+  },
+
+  en: {
+    title: 'Activity Logs',
+    subtitle: 'Administrative activity monitoring and history',
+    total: 'Total activities',
+    admin_created: 'Administrator created',
+    login_success: 'Successful login',
+    logout: 'Logout',
+    password_changed: 'Password changed',
+    other: 'Other activity',
+    logs: 'Activity journal',
+    allActions: 'All activities',
+    action: 'Action',
+    username: 'Username',
+    date: 'Date and time',
+    id: 'ID',
+    timezone: 'Yerevan time',
+    refresh: 'Refresh',
+    loading: 'Loading...',
+    error: 'Data unavailable.',
+    unauthorized: 'Please sign in again.',
+    forbidden: 'Access denied.',
+    empty: 'No activities found.',
+    previous: 'Previous',
+    next: 'Next',
+    readOnly: 'Read only',
+    notice: 'Recorded administrative activities are displayed here. Editing and deleting records are unavailable.',
+    unknownUser: 'Unknown user',
+    distribution: 'Activity distribution',
+    records: 'Records'
+  },
+
+  ru: {
+    title: 'История действий',
+    subtitle: 'Мониторинг и история административных действий',
+    total: 'Всего действий',
+    admin_created: 'Создание администратора',
+    login_success: 'Успешный вход',
+    logout: 'Выход из системы',
+    password_changed: 'Изменение пароля',
+    other: 'Другое действие',
+    logs: 'Журнал действий',
+    allActions: 'Все действия',
+    action: 'Действие',
+    username: 'Пользователь',
+    date: 'Дата и время',
+    id: 'Идентификатор',
+    timezone: 'По времени Еревана',
+    refresh: 'Обновить',
+    loading: 'Загрузка...',
+    error: 'Данные недоступны.',
+    unauthorized: 'Войдите в систему повторно.',
+    forbidden: 'Доступ запрещён.',
+    empty: 'Действия не найдены.',
+    previous: 'Назад',
+    next: 'Далее',
+    readOnly: 'Только просмотр',
+    notice: 'Здесь отображаются зарегистрированные административные действия. Изменение и удаление записей недоступны.',
+    unknownUser: 'Неизвестный пользователь',
+    distribution: 'Распределение действий',
+    records: 'Записи'
+  }
+}
+
+export function getAuditTranslations(language = 'hy') {
+  return Object.hasOwn(translations, language)
+    ? translations[language]
+    : translations.hy
+}
+
+export default translations

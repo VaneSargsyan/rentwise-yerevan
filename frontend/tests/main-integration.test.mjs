@@ -77,7 +77,7 @@ test('main shell uses shared dashboard, map and guarded aggregates with stable n
   const source=await readFile(new URL('../src/App.jsx',import.meta.url),'utf8');
   assert.ok(source.includes('<SyntheticResearch embedded language={language} view={id}'));
   assert.ok(source.includes('<ApartmentMap language={language}'));
-  assert.ok(source.includes('<PriceIndex language={language} blocked'));
+  assert.ok(source.includes('<PriceIndex language={language} />'));
   for(const id of ['main-content','map-context','real-listing-data','published-aggregates'])assert.ok(source.includes(`id="${id}"`));
   assert.ok(source.includes('ui.realDataUnavailable'));
   assert.ok(source.includes('href="/research-demo/"'));
@@ -99,13 +99,23 @@ test('legacy and nested deep links resolve to their feature group', () => {
     ['unknown', 'overview', 'overview'],
   ]) assert.deepEqual(workspaceRoute('#'+anchor), {anchor, view, group});
 });
-test('published aggregate unavailable status never includes a fabricated statistic', async()=>{
-  // PriceIndex styles are omitted only for this SSR module import, not implementation.
-  const source=await readFile(new URL('../src/components/PriceIndex.jsx',import.meta.url),'utf8');
-  assert.ok(source.includes('if (blocked) return;'));
-  assert.ok(source.includes('if (blocked) return <section'));
-  assert.ok(source.includes('integrationLabels[language].publishedNotice'));
+test('market analytics handles unavailable data without fabricated statistics', async () => {
+  const source = await readFile(
+    new URL('../src/components/PriceIndex.jsx', import.meta.url),
+    'utf8'
+  );
+
+  assert.ok(source.includes('fetch("/api/public/analytics"'));
+  assert.ok(source.includes('if (!response.ok) throw new Error()'));
+  assert.ok(source.includes('result.status !== "available"'));
+  assert.ok(source.includes('setData(null)'));
+  assert.ok(source.includes('setError(true)'));
+  assert.ok(source.includes('role="alert"'));
+  assert.ok(source.includes('{data && ('));
+  assert.ok(source.includes('controller.abort()'));
+  assert.ok(source.includes('WSE.AM · Educational Snapshot'));
 });
+
 test('compiled main entry contains the preserved Leaflet map and every research capability', async()=>{
   const root=fileURLToPath(new URL('..',import.meta.url));
   const result=await build({root,configFile:fileURLToPath(new URL('../vite.config.js',import.meta.url)),logLevel:'silent',build:{write:false}});

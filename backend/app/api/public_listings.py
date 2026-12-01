@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Query, Response
+from fastapi import APIRouter, Query, Response, Request, HTTPException
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
@@ -15,6 +15,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from ..knowledge.rental_ontology import build_ontology
+from ..knowledge.wse_location_context import analyze_ontology_location
 
 router = APIRouter()
 
@@ -91,128 +92,154 @@ def _nearest_district(lat: float, lon: float) -> str:
     return best
 
 
-@lru_cache(maxsize=1)
-def _load_real_engine():
-    df = pd.read_csv(REAL_DATA_CSV)
-    df['floor_ratio'] = df['floor'] / df['total_floors'].clip(lower=1)
 
-    features = ['district', 'area_sqm', 'rooms', 'floor', 'total_floors', 'floor_ratio']
-    X = df[features]
-    y = np.log(df['monthly_rent_amd'].astype(float))
+from ..datasets.wse_active_dataset import (
+    get_active_dataset,
+    get_active_context
+)
 
-    pre = ColumnTransformer([
-        ('dist', OneHotEncoder(handle_unknown='ignore'), ['district']),
-        ('num', StandardScaler(), ['area_sqm', 'rooms', 'floor', 'total_floors', 'floor_ratio']),
-    ])
-    model = Pipeline([('pre', pre), ('reg', Ridge(alpha=1.5))])
-    model.fit(X, y)
+from ..analytics.wse_price_risk import analyze_dataset_risks
+from ..analytics.wse_price_index import (
+    calculate_price_indexes,
+    district_value_context
+)
 
-    district_stats = {}
-    for dist, grp in df.groupby('district'):
-        rents = grp['monthly_rent_amd'].astype(float)
-        med = float(rents.median())
-        std = float(rents.std(ddof=1)) if len(rents) > 1 else float(df['monthly_rent_amd'].std(ddof=1))
-        mad = float(np.median(np.abs(rents - med)))
-        district_stats[dist] = {
-            'count': int(len(grp)),
-            'median_amd': round(med, 0),
-            'mean_amd': round(float(rents.mean()), 0),
-            'stddev_amd': round(std, 0),
-            'mad_amd': round(mad, 0),
-        }
+from ..datasets.wse_listing_media import get_listing_media
 
-    graph = build_ontology()
-    ontology_triples = len(graph)
-    ontology_info = {}
-    for dist, (lat, lon, tier) in DISTRICT_CENTROIDS.items():
-        rep_sq_km = _haversine_km(lat, lon, 40.1776, 44.5126)
-        metro_name, metro_km = _nearest_node(lat, lon, METRO_NODES)
-        uni_name, uni_km = _nearest_node(lat, lon, UNIVERSITY_NODES)
-        ontology_info[dist] = {
-            'value_tier': tier,
-            'republic_square_km': rep_sq_km,
-            'nearest_metro': metro_name,
-            'nearest_metro_km': metro_km,
-            'nearest_university': uni_name,
-            'nearest_university_km': uni_km,
-            'ontology_triples': ontology_triples,
-        }
-
-    raw_cards = json.loads(CARDS_JSON.read_text(encoding='utf-8')) if CARDS_JSON.is_file() else []
-    enriched = []
-    for c in raw_cards:
-        dist = c['district']
-        row = pd.DataFrame([{
-            'district': dist,
-            'area_sqm': float(c['area_sqm']),
-            'rooms': int(c['rooms']),
-            'floor': int(c['floor']),
-            'total_floors': int(c['total_floors']),
-            'floor_ratio': int(c['floor']) / max(int(c['total_floors']), 1),
-        }])
-        fair = float(np.round(np.exp(model.predict(row))[0], -3))
-        rent = float(c['monthly_rent_amd'])
-        diff_pct = round(((rent - fair) / fair) * 100, 1)
-        dstat = district_stats.get(dist, {'median_amd': fair, 'stddev_amd': 0, 'mad_amd': 0})
-        ont = ontology_info.get(dist, {})
-        med = float(dstat.get('median_amd', fair))
-        mad = float(dstat.get('mad_amd', 0))
-        z_mad = round(0.6745 * (rent - med) / mad, 2) if mad > 0 else 0.0
-
-        if z_mad >= 2.0 or diff_pct >= 25.0:
-            flag = 'predatory_high'
-        elif z_mad <= -2.0 or diff_pct <= -25.0:
-            flag = 'anomalous_low'
-        else:
-            flag = 'fair_market'
-
-        enriched.append({
-            **c,
-            'fair_price_amd': int(fair),
-            'diff_pct': diff_pct,
-            'district_median_amd': int(dstat.get('median_amd', 0)),
-            'district_stddev_amd': int(dstat.get('stddev_amd', 0)),
-            'mad_z_score': z_mad,
-            'risk_flag': flag,
-            'value_tier': ont.get('value_tier', 'Tier 2'),
-            'republic_square_km': ont.get('republic_square_km', 0.0),
-            'nearest_metro': ont.get('nearest_metro', ''),
-            'nearest_metro_km': ont.get('nearest_metro_km'),
-            'nearest_university': ont.get('nearest_university', ''),
-            'nearest_university_km': ont.get('nearest_university_km'),
-        })
-
-    return df, model, district_stats, ontology_info, enriched
+from .synthetic_reviews import local_only
+from ..analytics.wse_market_analytics import (
+    calculate_market_analytics
+)
 
 
-@router.get('/api/public/listings')
+
+@router.get("/api/public/listings")
 def public_listings(
     response: Response,
+    request: Request,
     district: Optional[str] = Query(default=None),
     rooms: Optional[int] = Query(default=None, ge=1, le=10),
     max_rent_amd: Optional[float] = Query(default=None, gt=0),
 ):
-    response.headers['Cache-Control'] = 'no-store'
-    _, _, _, _, enriched = _load_real_engine()
-    items = enriched
-    if district and district != 'ALL':
-        items = [x for x in items if x['district'] == district]
-    if rooms is not None:
-        if rooms >= 4:
-            items = [x for x in items if x['rooms'] >= 4]
-        else:
-            items = [x for x in items if x['rooms'] == rooms]
-    if max_rent_amd is not None:
-        items = [x for x in items if x['monthly_rent_amd'] <= max_rent_amd]
+    local_only(request)
+    response.headers["Cache-Control"] = "no-store"
 
-    return {
-        'status': 'available',
-        'source': 'WSE.AM',
-        'total_available': len(items),
-        'dataset_size': len(enriched),
-        'attribution': 'Data and photos indexed from WSE.AM (0 PII stored). Contact details are available on WSE.AM.',
-        'listings': items,
-    }
+    try:
+        context = get_active_context()
+        dataset = get_active_dataset()
+
+        media = get_listing_media(context, dataset)
+
+        analysis = analyze_dataset_risks(dataset)
+
+        risks = {
+            str(item["listing_id"]): item
+            for item in analysis["results"]
+        }
+
+        indexes = calculate_price_indexes(dataset)
+
+        df = pd.DataFrame(dataset["listings"])
+
+        items = []
+
+        for listing in dataset["listings"]:
+
+            risk = risks[str(listing["listing_id"])]
+
+            prices = df.loc[
+                df["district"] == listing["district"],
+                "monthly_rent_amd"
+            ]
+
+            item = {
+                **listing,
+                "fair_price_amd": risk["estimated_price_amd"],
+                "diff_pct": risk["deviation_pct"],
+                "risk_flag": risk["risk_flag"],
+                "mad_z_score": risk["mad_score"],
+                "review_recommended": risk["review_recommended"],
+                "reason_codes": risk["reason_codes"],
+                "fraud_confirmed": False,
+                "district_median_amd": round(float(prices.median())),
+                "district_stddev_amd": (
+                    round(float(prices.std(ddof=1)))
+                    if len(prices) > 1 else None
+                ),
+                "district_observations": len(prices),
+                "value_tier": district_value_context(
+                    indexes, listing["district"]
+                )["value_tier"],
+                "price_index": district_value_context(
+                    indexes, listing["district"]
+                )["price_index"],
+                "availability": "unverified",
+                "preview_image_url": None,
+                "image_urls": [],
+                "latitude": None,
+                "longitude": None,
+                "nearest_metro": None,
+                "nearest_metro_km": None,
+                "nearest_university": None,
+                "nearest_university_km": None,
+                "republic_square_km": None,
+                "validated_market_estimation": False
+            }
+
+            item.update(
+                media.get(str(listing["listing_id"]), {})
+            )
+
+            items.append(item)
+
+        dataset_size = len(items)
+
+        if district and district != "ALL":
+            items = [
+                x for x in items
+                if x["district"] == district
+            ]
+
+        if rooms is not None:
+            items = [
+                x for x in items
+                if (
+                    x["rooms"] >= 4
+                    if rooms >= 4
+                    else x["rooms"] == rooms
+                )
+            ]
+
+        if max_rent_amd is not None:
+            items = [
+                x for x in items
+                if x["monthly_rent_amd"] <= max_rent_amd
+            ]
+
+        if get_active_context() != context:
+            raise ValueError("Active context changed")
+
+        return {
+            "status": "available",
+            "source": "WSE.AM",
+            "total_available": len(items),
+            "total_matching": len(items),
+            "dataset_size": dataset_size,
+            "dataset_sha256": dataset["dataset_sha256"],
+            "availability_verified": False,
+            "validated_market_estimation": False,
+            "risk_model": "Random Forest",
+            "attribution": (
+                "WSE.AM - educational snapshot. "
+                "Current listing availability is unverified."
+            ),
+            "listings": items
+        }
+
+    except Exception:
+        raise HTTPException(
+            503, "Listing data unavailable"
+        ) from None
 
 
 class CoordinateValuationInput(BaseModel):
@@ -224,50 +251,164 @@ class CoordinateValuationInput(BaseModel):
     total_floors: int = Field(default=9, ge=1, le=35)
 
 
+
+from .wse_prediction import (
+    ApartmentFeatures,
+    predict_price,
+    STAGE,
+    RUN_ID
+)
+from ..datasets.wse_staging import _read_run
+from ..governance.wse_ml_authority import verify_ml_authorization
+from ..analytics.rental_ml import validate_features, FEATURES
+from ..ingestion.wse_catalog import detail_id
+
+
 @router.post('/api/public/valuate-coordinates')
-def valuate_by_coordinates(payload: CoordinateValuationInput):
-    df, model, district_stats, ontology_info, _ = _load_real_engine()
-    district = _nearest_district(payload.latitude, payload.longitude)
-    floor_val = min(payload.floor, payload.total_floors)
-    row = pd.DataFrame([{
-        'district': district,
-        'area_sqm': payload.area_sqm,
-        'rooms': payload.rooms,
-        'floor': floor_val,
-        'total_floors': payload.total_floors,
-        'floor_ratio': floor_val / max(payload.total_floors, 1),
-    }])
-    pred_amd = float(np.round(np.exp(model.predict(row))[0], -3))
-    dstat = district_stats.get(district, {
-        'count': len(df),
-        'median_amd': int(df['monthly_rent_amd'].median()),
-        'mean_amd': int(df['monthly_rent_amd'].mean()),
-        'stddev_amd': int(df['monthly_rent_amd'].std(ddof=1)),
-        'mad_amd': int(np.median(np.abs(df['monthly_rent_amd'] - df['monthly_rent_amd'].median()))),
-    })
-    ont = ontology_info.get(district, {})
-    rep_sq_km = _haversine_km(payload.latitude, payload.longitude, 40.1776, 44.5126)
-    metro_name, metro_km = _nearest_node(payload.latitude, payload.longitude, METRO_NODES)
-    uni_name, uni_km = _nearest_node(payload.latitude, payload.longitude, UNIVERSITY_NODES)
+def valuate_by_coordinates(
+    payload: CoordinateValuationInput,
+    request: Request
+):
+    if payload.floor > payload.total_floors:
+        raise HTTPException(422, "Invalid floor")
+
+    district = _nearest_district(
+        payload.latitude,
+        payload.longitude
+    )
+
+    prediction = predict_price(
+        ApartmentFeatures(
+            district=district,
+            area_sqm=payload.area_sqm,
+            rooms=payload.rooms,
+            floor=payload.floor,
+            total_floors=payload.total_floors
+        ),
+        request
+    )
+
+    context = get_active_context()
+    dataset = get_active_dataset()
+
+    if (
+        prediction["dataset_sha256"] != dataset["dataset_sha256"]
+        or prediction["model_version"] != context["version"]
+    ):
+        raise HTTPException(503, "Dataset mismatch")
+
+    prices = [
+        float(row["monthly_rent_amd"])
+        for row in dataset["listings"]
+        if row["district"] == district
+    ]
+
+    count = dataset["total"]
+
+    if len(prices) < 3:
+        raise HTTPException(
+            422, "Insufficient district observations"
+        )
+
+    pred = prediction["estimated_monthly_rent_amd"]
+
+    mean = float(np.mean(prices))
+    median = float(np.median(prices))
+    std = float(np.std(prices, ddof=1))
+
+    lat = payload.latitude
+    lon = payload.longitude
+
+    indexes = calculate_price_indexes(dataset)
+
+    value_context = district_value_context(
+        indexes, district
+    )
+
+    geo = analyze_ontology_location(lat, lon)
+
+    metro = geo["nearest_metro"]
+    university = geo["nearest_university"]
+    center = geo["city_center"]
+    if get_active_context() != context:
+        raise HTTPException(503, "Authorization changed")
 
     return {
-        'resolved_district': district,
-        'coordinates': {'latitude': payload.latitude, 'longitude': payload.longitude},
-        'estimated_fair_rent_amd': int(pred_amd),
-        'estimated_amd_per_sqm': int(round(pred_amd / payload.area_sqm)),
-        'district_mean_amd': int(dstat['mean_amd']),
-        'district_median_amd': int(dstat['median_amd']),
-        'district_stddev_amd': int(dstat['stddev_amd']),
-        'confidence_band_amd': [
-            max(100000, int(pred_amd - 0.5 * dstat['stddev_amd'])),
-            int(pred_amd + 0.5 * dstat['stddev_amd']),
+        "resolved_district": district,
+        "coordinates": {
+            "latitude": lat,
+            "longitude": lon
+        },
+        "estimated_fair_rent_amd": round(pred),
+        "estimated_amd_per_sqm": round(
+            pred / payload.area_sqm
+        ),
+        "district_mean_amd": round(mean),
+        "district_median_amd": round(median),
+        "district_stddev_amd": round(std),
+        "district_observations": len(prices),
+        "descriptive_range_amd": [
+            round(max(0, pred - 0.5 * std)),
+            round(pred + 0.5 * std)
         ],
-        'ontology_tier': ont.get('value_tier', 'Tier 2'),
-        'ontology_triples': ont.get('ontology_triples', 0),
-        'republic_square_km': rep_sq_km,
-        'nearest_metro': metro_name,
-        'nearest_metro_km': metro_km,
-        'nearest_university': uni_name,
-        'nearest_university_km': uni_km,
-        'model_info': 'Scikit-Learn Ridge Regression + Pandas District StdDev + RDFLib Municipal Ontology (N=35 real Yerevan listings)',
+        "ontology_tier": value_context["value_tier"],
+        "price_index": value_context["price_index"],
+        "district_value_context": value_context,
+        "ontology_triples": geo["ontology_triples"],
+        "republic_square_km": center["distance_km"] if center else None,
+        "nearest_metro": metro["name"] if metro else None,
+        "nearest_metro_km": metro["distance_km"] if metro else None,
+        "nearest_university": university["name"] if university else None,
+        "nearest_university_km": university["distance_km"] if university else None,
+        "source": "WSE.AM",
+        "model": prediction["model"],
+        "model_version": prediction["model_version"],
+        "dataset_sha256": prediction["dataset_sha256"],
+        "training_observations": count,
+        "district_resolution": "nearest_centroid",
+        "geographic_context": geo,
+        "distance_method": "straight_line_haversine",
+        "reference_coordinates_verified": False,
+        "validated_market_estimation": False,
+        "model_info": (
+            prediction["model"] + " + Pandas + RDFLib"
+        )
     }
+
+
+@router.get("/api/public/analytics")
+def public_market_analytics(
+    request: Request,
+    response: Response
+):
+    local_only(request)
+
+    response.headers["Cache-Control"] = "no-store"
+
+    try:
+        context = get_active_context()
+        dataset = get_active_dataset()
+
+        report = context["report"]
+
+        if (
+            report["dataset_sha256"] != dataset["dataset_sha256"]
+            or report["observations"] != dataset["total"]
+            or report["ingestion_run_id"] != dataset["run_id"]
+        ):
+            raise ValueError("Dataset mismatch")
+
+        result = calculate_market_analytics(dataset)
+
+        result["model_version"] = context["version"]
+
+        if get_active_context() != context:
+            raise ValueError("Active context changed")
+
+        return result
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Market analytics unavailable"
+        ) from None

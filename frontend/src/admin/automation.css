@@ -1,0 +1,263 @@
+.admin-automation {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.admin-automation .automation-header,
+.admin-automation .automation-panel-header,
+.admin-automation .automation-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.admin-automation h2,
+.admin-automation h3 {
+  margin: 0 0 8px;
+  color: #183b36;
+}
+
+.admin-automation p {
+  margin: 6px 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.admin-automation button,
+.admin-automation select {
+  padding: 10px 14px;
+  border: 1px solid #dbe5e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #234b43;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-automation button:hover:not(:disabled) {
+  background: #edf7f3;
+  border-color: #83b6a5;
+}
+
+.admin-automation button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.admin-automation button:focus-visible,
+.admin-automation select:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+
+.admin-automation .automation-notice {
+  padding: 16px 20px;
+  border: 1px solid #d0e6dd;
+  background: #f0f8f4;
+  border-radius: 12px;
+  color: #24634f;
+}
+
+.admin-automation .automation-metrics,
+.admin-automation .automation-results {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(155px, 100%), 1fr)
+  );
+  gap: 14px;
+}
+
+.admin-automation .automation-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  background: #fff;
+  border: 1px solid #e0e8e5;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.admin-automation .automation-card span {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-automation .automation-card strong {
+  font-size: 30px;
+  color: #214c42;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-automation .automation-succeeded strong {
+  color: #15803d;
+}
+
+.admin-automation .automation-started strong {
+  color: #2563eb;
+}
+
+.admin-automation .automation-failed strong {
+  color: #dc2626;
+}
+
+.admin-automation .automation-interrupted strong {
+  color: #b45309;
+}
+
+.admin-automation .automation-schedule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px;
+  background: #eaf5ef;
+  border: 1px solid #d5e6dd;
+  border-radius: 14px;
+}
+
+.admin-automation .automation-schedule strong {
+  color: #245f4d;
+  font-size: 20px;
+}
+
+.admin-automation .automation-schedule small {
+  color: #526b60;
+  max-width: 270px;
+  line-height: 1.5;
+}
+
+.admin-automation .automation-panel {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e0e8e5;
+  border-radius: 15px;
+}
+
+.admin-automation .automation-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-automation table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.admin-automation th,
+.admin-automation td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf1ef;
+  white-space: nowrap;
+}
+
+.admin-automation th {
+  background: #f5f8f6;
+  color: #52665d;
+  font-weight: 600;
+}
+
+.admin-automation .automation-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-automation .automation-status-succeeded {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-automation .automation-status-started {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.admin-automation .automation-status-failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-automation .automation-status-interrupted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-automation .automation-details {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(230px, 100%), 1fr)
+  );
+  gap: 12px;
+}
+
+.admin-automation .automation-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  background: #f7faf8;
+  border-radius: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-automation .automation-field > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-automation .automation-field strong {
+  color: #294c42;
+  font-size: 13px;
+}
+
+.admin-automation .automation-error {
+  background: #fff1f2;
+  color: #b91c1c;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.admin-automation .automation-empty {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.admin-automation .automation-pagination {
+  justify-content: flex-end;
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media (max-width: 650px) {
+  .admin-automation .automation-panel {
+    padding: 14px;
+  }
+
+  .admin-automation .automation-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-automation .automation-card {
+    padding: 15px;
+  }
+
+  .admin-automation .automation-card strong {
+    font-size: 25px;
+  }
+}

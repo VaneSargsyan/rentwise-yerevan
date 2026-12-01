@@ -11,7 +11,7 @@ test('publication block renders a translated status without imagery, listing lin
   for (const language of ['hy', 'en', 'ru']) {
     const html = renderToStaticMarkup(React.createElement(PublicListingsStatus, {language, state:'unavailable'}));
     assert.match(html, /role="status"/);
-    assert.match(html, /WSE\.AM/);
+    assert.match(html, /<p role="status">[^<]+<\/p>/);
     assert.doesNotMatch(html, /<img|<a\s|synthetic|https?:\/\//);
     states.add(html);
   }

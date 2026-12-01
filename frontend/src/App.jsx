@@ -3,6 +3,7 @@ import ApartmentMap from "./components/ApartmentMap";
 import PublicListingsAvailability from "./components/PublicListingsAvailability.jsx";
 import PriceIndex from "./components/PriceIndex";
 import SyntheticResearch from "./components/SyntheticResearch.jsx";
+import WseEstimator from "./components/WseEstimator.jsx";
 import { integrationLabels } from "./research/integrationLabels.js";
 import { productLabels, workspaceLinks } from "./research/productLabels.js";
 import { groupedViews, workspaceRoute } from "./research/workspaceNavigation.js";
@@ -100,6 +101,31 @@ function App() {
           <a href="#real-listing-data">{copy.exploreMarket}</a>
           <a href="#how-it-works">{copy.howWorks}</a>
           <a href="/research-demo/">RentWise Lab</a>
+          <a
+            className="rw-admin-access"
+            href="/admin/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            {{
+              hy: "Կառավարման վահանակ",
+              en: "Admin Panel",
+              ru: "Панель управления"
+            }[language]}
+          </a>
+
           {workspaceLinks.map(({ id }, index) => publicTools.has(id) && (
             <a key={id} href={id === "sr-stat-title" ? "#published-aggregates" : id === "sr-estimate-title" ? "#rw-real-estimator" : id === "map-context" ? "#rw-unified-map" : `#${id}`} aria-current={current.group === id ? "page" : undefined}>
               {copy.navigation[index]}
@@ -146,7 +172,7 @@ function App() {
               <PublicListingsAvailability language={language} fallback={ui.realDataUnavailable} externalCoords={selectedCoords} />
               <a href="https://wse.am/snyat/kvartiru/erevan" target="_blank" rel="noopener noreferrer">WSE.AM · {copy.rentalCatalog} ↗</a>
             </section>
-            <section id="published-aggregates" tabIndex={-1} aria-label={ui.published}><PriceIndex language={language} blocked /></section>
+            <section id="published-aggregates" tabIndex={-1} aria-label={ui.published}><PriceIndex language={language} /></section>
           </div>
         </div>
 
@@ -180,17 +206,21 @@ function App() {
                 </div>
                 <aside className="integration-notice map-valuation-link">
                   <a href="#rw-real-estimator">
-                    {language === "hy" ? "Հաշվել ընտրված կետի իրական արդար գինը (WSE.AM ML) ↗" : language === "ru" ? "Рассчитать справедливую цену для выбранной точки ↗" : "Calculate real ML fair rent for selected coordinates ↗"}
+                    {language === "hy" ? "Գնահատել բնակարանի վարձակալության գինը (WSE.AM ML) ↗" : language === "ru" ? "Оценить стоимость аренды квартиры ↗" : "Estimate apartment rent with ML ↗"}
                   </a>
                   <p>
                     {selectedCoords
-                      ? `${selectedCoords.latitude.toFixed(5)}, ${selectedCoords.longitude.toFixed(5)} — ${language === "hy" ? "կոորդինատները ավտոմատ փոխանցվել են իրական գնահատիչին։" : language === "ru" ? "координаты переданы в калькулятор." : "coordinates synced to real valuation estimator."}`
-                      : (language === "hy" ? "Նշեք կետ քարտեզի վրա՝ կոորդինատները ավտոմատ կփոխանցվեն իրական WSE.AM գնահատիչին։" : language === "ru" ? "Выберите точку на карте, чтобы передать координаты в калькулятор." : "Click any point on the map to sync coordinates with the real WSE.AM estimator.")}
+                      ? `${selectedCoords.latitude.toFixed(5)}, ${selectedCoords.longitude.toFixed(5)} — ${language === "hy" ? "ընտրված կետի կոորդինատները։ Դրանք ավտոմատ կփոխանցվեն գնահատիչին։" : language === "ru" ? "выбранные координаты автоматически передаются в калькулятор." : "selected coordinates will be transferred to the estimator."}`
+                      : (language === "hy" ? "Նշեք կետ քարտեզի վրա՝ տեղանքի ուսումնասիրության համար։" : language === "ru" ? "Выберите точку на карте для изучения местоположения." : "Click a point on the map to explore the location.")}
                   </p>
                 </aside>
               </section>
             ) : (
-              <SyntheticResearch embedded language={language} view={id} />
+              id === "sr-estimate-title" ? (
+                <WseEstimator language={language} externalCoords={selectedCoords} />
+              ) : (
+                <SyntheticResearch embedded language={language} view={id} />
+              )
             )}
           </div>
         ))}

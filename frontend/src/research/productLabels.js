@@ -21,7 +21,7 @@ export const productLabels = {
     overview: 'Գլխավոր', workspace: 'Վերլուծության գործիքներ', location: 'Երևան · Հայաստան',
     headline: 'Երևանի վարձակալությունը', headlineAccent: 'թվերի լեզվով',
     description: 'Գնահատիր ամսական վարձավճարը, համեմատիր վարչական շրջանները և ուսումնասիրիր բնակարանի տեղադրության ու գնի կապը։',
-    estimateAction: 'Գնահատել վարձավճարը', mapAction: 'Բացել քարտեզը', demo: 'Սինթետիկ տվյալներ · ուսումնական ցուցադրում',
+    estimateAction: 'Գնահատել վարձավճարը', mapAction: 'Բացել քարտեզը', demo: 'WSE.AM · Կրթական հետազոտական նախագիծ',
     tools: [
       ['Վարձավճարի գնահատում', 'Ամսական կանխատեսում և անորոշության միջակայք'],
       ['Երևանի քարտեզ', 'Կոորդինատներ և մետրոյի հասանելիություն'],
@@ -49,7 +49,7 @@ export const productLabels = {
     overview: 'Overview', workspace: 'Analytics workspace', location: 'Yerevan · Armenia',
     headline: 'Yerevan rentals,', headlineAccent: 'explained.',
     description: 'Estimate monthly rent, compare neighborhoods, and explore how location and listing details shape a valuation.',
-    estimateAction: 'Estimate rent', mapAction: 'Explore the map', demo: 'Synthetic data · university demo',
+    estimateAction: 'Estimate rent', mapAction: 'Explore the map', demo: 'WSE.AM · Educational research project',
     tools: [
       ['Fair Rent Estimator', 'Monthly estimate and prediction interval'],
       ['Interactive Yerevan Map', 'Coordinate lookup and metro proximity'],
@@ -77,7 +77,7 @@ export const productLabels = {
     overview: 'Обзор', workspace: 'Инструменты аналитики', location: 'Ереван · Армения',
     headline: 'Аренда в Ереване', headlineAccent: 'в цифрах',
     description: 'Оцените месячную аренду, сравните районы и изучите, как расположение и параметры квартиры влияют на оценку.',
-    estimateAction: 'Оценить аренду', mapAction: 'Открыть карту', demo: 'Синтетические данные · учебный проект',
+    estimateAction: 'Оценить аренду', mapAction: 'Открыть карту', demo: 'WSE.AM · Учебный исследовательский проект',
     tools: [
       ['Оценка аренды', 'Месячный прогноз и интервал'],
       ['Интерактивная карта Еревана', 'Координаты и близость к метро'],

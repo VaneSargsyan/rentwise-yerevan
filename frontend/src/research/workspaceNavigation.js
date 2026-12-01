@@ -5,6 +5,7 @@ export const groupedViews = {
 };
 
 const destinations = new Map([
+  ['rw-real-estimator', 'sr-estimate-title'],
   ['sr-estimate-title', 'sr-estimate-title'],
   ['research-analysis', 'sr-estimate-title'],
   ['sr-main', 'sr-estimate-title'],
@@ -17,6 +18,9 @@ const destinations = new Map([
 export function workspaceRoute(hash) {
   const anchor = hash.slice(1);
   const view = destinations.get(anchor) ?? 'overview';
-  const group = Object.keys(groupedViews).find(id => groupedViews[id].includes(view)) ?? view;
+  const group = Object.keys(groupedViews).find(
+    id => groupedViews[id].includes(view)
+  ) ?? view;
+
   return { anchor, view, group };
 }

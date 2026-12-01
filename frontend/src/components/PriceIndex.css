@@ -176,3 +176,271 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RentWise Market Intelligence */
+
+.rw-market {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(18px, 3vw, 36px);
+  color: #e2e8f0;
+  background:
+    radial-gradient(ellipse at top right, #134e4a66, transparent 55%),
+    linear-gradient(145deg, #0f172a, #111827);
+  border-radius: 24px;
+  border: 1px solid #334155;
+}
+
+#published-aggregates {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.rw-market-heading > span {
+  color: #5eead4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rw-market-heading h2 {
+  color: #f8fafc;
+  font-size: clamp(24px, 3vw, 38px);
+  margin: 12px 0;
+  line-height: 1.3;
+}
+
+.rw-market-heading p,
+.rw-market-panel p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.rw-market-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.rw-market-kpi {
+  padding: 22px;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  background: #1e293b99;
+}
+
+.rw-market-kpi small {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.rw-market-kpi strong {
+  display: block;
+  color: #f8fafc;
+  font-size: clamp(20px, 2.3vw, 30px);
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rw-market-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.rw-market-panel {
+  min-width: 0;
+  padding: 22px;
+  background: #1e293b88;
+  border: 1px solid #334155;
+  border-radius: 18px;
+}
+
+.rw-market-panel h3 {
+  color: #f8fafc;
+  font-size: 17px;
+  margin: 0 0 20px;
+}
+
+.rw-market-bar {
+  margin: 18px 0;
+}
+
+.rw-market-bar-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.rw-market-bar-label strong {
+  color: #f8fafc;
+}
+
+.rw-market-track {
+  position: relative;
+  height: 11px;
+  border-radius: 10px;
+  background: #334155;
+}
+
+.rw-market-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0d9488, #5eead4);
+  transition: width 0.5s ease;
+}
+
+.rw-index-track > i {
+  position: absolute;
+  top: -4px;
+  height: 19px;
+  width: 2px;
+  background: #f8fafc;
+}
+
+.rw-room-track > div {
+  background: linear-gradient(90deg, #4f46e5, #a5b4fc);
+}
+
+.rw-market-bar small {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+}
+
+.rw-market-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.rw-market-toggle button {
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 8px 15px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.rw-market-toggle button.active {
+  background: #0d9488;
+  color: white;
+  border-color: #0d9488;
+}
+
+.rw-market-table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.rw-market-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 950px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.rw-market-table th,
+.rw-market-table td {
+  padding: 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+}
+
+.rw-market-table thead {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.rw-market-table tbody tr:hover {
+  background: #33415566;
+}
+
+.rw-market-tier {
+  display: inline-block;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: #cbd5e1;
+}
+
+.rw-market-tier.premium {
+  color: #fcd34d;
+  border-color: #a16207;
+}
+
+.rw-market-tier.below_baseline {
+  color: #5eead4;
+  border-color: #0d9488;
+}
+
+.rw-market-footer {
+  margin-top: 24px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .rw-market-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rw-market-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .rw-market-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .rw-market-panel {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-market-track > div {
+    transition: none;
+  }
+}
+
+/* Final analytics layout polish */
+
+#price-index .rw-market-heading h2 {
+  color: #f8fafc !important;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 750;
+  margin: 12px 0;
+}
+
+.rw-market-charts > .rw-market-panel:last-child {
+  grid-column: 1 / -1;
+}
+
+.rw-market-kpi {
+  transition: border-color 0.2s ease;
+}
+
+.rw-market-kpi:hover {
+  border-color: #2dd4bf;
+}
+
+.rw-market-table th,
+.rw-market-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.rw-market-table tbody tr:last-child > * {
+  border-bottom: none;
+}

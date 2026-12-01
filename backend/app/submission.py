@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from .api.public_listings import router as public_listings_router
 from .api.synthetic_reviews import local_only
 from .api.wse_statistics import router as wse_statistics_router
+from .api.wse_prediction import router as wse_prediction_router
 from .map_context import create_map_router
 from .research import create_research_app
 
@@ -33,6 +34,7 @@ def create_submission_app(*, dist_dir=None, amenity_provider=None, **research_op
     app.title = 'RentWise Yerevan submission'
     app.include_router(create_map_router(amenity_provider))
     app.include_router(wse_statistics_router)
+    app.include_router(wse_prediction_router)
     app.include_router(public_listings_router)
 
     @app.middleware('http')
