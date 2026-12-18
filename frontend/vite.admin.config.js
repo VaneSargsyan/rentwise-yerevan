@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/admin/',
   root: fileURLToPath(new URL('./admin', import.meta.url)),
   build: {
+    assetsInlineLimit: 0,
     outDir: '../dist-admin',
     emptyOutDir: true
   }

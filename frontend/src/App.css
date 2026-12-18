@@ -886,3 +886,26 @@ button, input, select, textarea { font: inherit; }
     margin-left: 0;
   }
 }
+
+/* RentWise visual identity */
+
+.brand-icon.rentwise-logo-icon {
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand img {
+  width: 46px;
+  height: 34px;
+  object-fit: contain;
+}

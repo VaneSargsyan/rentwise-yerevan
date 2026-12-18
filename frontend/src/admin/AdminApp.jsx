@@ -1,3 +1,4 @@
+import rentwiseIcon from '../assets/rentwise-icon.svg'
 import { useEffect, useState } from 'react'
 import { translations } from './translations'
 import { adminApi } from './api'
@@ -23,7 +24,7 @@ const sections = [
 function Brand({ t }) {
   return (
     <div className="admin-brand">
-      <span className="admin-brand-icon">R</span>
+      <img className="admin-brand-icon rentwise-logo-icon" src={rentwiseIcon} alt="" />
       <div>
         <strong>Rent<span>Wise</span></strong>
         <small>YEREVAN · {t.panel}</small>

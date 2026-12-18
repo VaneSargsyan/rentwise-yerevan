@@ -1,3 +1,4 @@
+import rentwiseIcon from "./assets/rentwise-icon.svg";
 import { useEffect, useLayoutEffect, useState } from "react";
 import ApartmentMap from "./components/ApartmentMap";
 import PublicListingsAvailability from "./components/PublicListingsAvailability.jsx";
@@ -85,7 +86,7 @@ function App() {
       <header className="app-header">
         <div className="navbar">
           <a className="brand" href="#main-content">
-            <span className="brand-icon" aria-hidden="true">R</span>
+            <img className="brand-icon rentwise-logo-icon" src={rentwiseIcon} alt="" />
             <span>Rent<span className="brand-accent">Wise</span><small>YEREVAN</small></span>
           </a>
           <div className="language-switcher" role="group" aria-label={ui.language}>
@@ -227,7 +228,10 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>© 2026 RentWise Yerevan</span>
+        <span className="footer-brand">
+          <img src={rentwiseIcon} alt="" />
+          © 2026 RentWise Yerevan
+        </span>
         <span className="bottom-note">{copy.demo}</span>
       </footer>
     </div>
