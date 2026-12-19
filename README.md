@@ -545,14 +545,20 @@ a validated professional real estate appraisal service.
 - Complete recurring automated workflow validation.
 - Improve interface performance and accessibility.
 
-## 19. Author
+## 19. Authors
 
-**Vane Sargsyan**
+RentWise Yerevan was jointly developed by:
 
-University Computer Science Research Project
+- **Vane Sargsyan**
+- **Knarik Papoyan**
 
-- GitHub: https://github.com/VaneSargsyan
-- Portfolio: https://vane-portfolio.vercel.app/
+### Academic Information
+
+- **University:** French University in Armenia (UFAR)
+- **Faculty:** Computer Science and Applied Mathematics
+- **Project:** Semester 5 Academic Research Project
+- **Academic Year:** 2026–2027
+
 
 ---
 
